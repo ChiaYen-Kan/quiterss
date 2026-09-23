@@ -17,6 +17,7 @@
 * ============================================================ */
 #include "newsview.h"
 #include "delegatewithoutfocus.h"
+#include <QApplication>
 
 NewsView::NewsView(QWidget * parent)
   : QTreeView(parent)

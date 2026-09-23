@@ -36,7 +36,7 @@
 #define DOWNLOADITEM_H
 
 #include <QtWidgets>
-#include "qftp.h"
+#include "qftp/qftp.h"
 #include <QTimer>
 #include <QNetworkReply>
 #include <QAuthenticator>

@@ -19,6 +19,8 @@
 #define NEWSHEADER_H
 
 #include <QtWidgets>
+#include <QPushButton>
+#include <QtGui>
 #include <QHeaderView>
 
 #include "newsmodel.h"

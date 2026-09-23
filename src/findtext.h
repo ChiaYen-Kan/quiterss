@@ -19,6 +19,9 @@
 #define FINDTEXT_H
 
 #include <QtWidgets>
+#include <QLineEdit>
+#include <QLabel>
+#include <QtGui>
 
 class FindTextContent : public QLineEdit
 {

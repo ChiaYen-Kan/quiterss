@@ -24,7 +24,7 @@ class SplashScreen : public QSplashScreen
 {
   Q_OBJECT
 public:
-  explicit SplashScreen(const QPixmap &pixmap = QPixmap(), Qt::WindowFlags flag = Qt::WindowFlags());
+  explicit SplashScreen(const QPixmap &pixmap = QPixmap(), Qt::WindowFlags flag = QFlags<Qt::WindowType>(0));
 
   void setProgress(int value);
 

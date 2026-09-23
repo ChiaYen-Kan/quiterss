@@ -25,7 +25,7 @@
 #include <QtSql/qsqlresult.h>
 
 class QVariant;
-template <typename T> class QVector;
+// template <typename T> class QVector;
 
 class SqlCachedResultPrivate;
 

@@ -984,9 +984,9 @@ void QFtpPI::readyRead()
             }
         }
         QString endOfMultiLine;
-        endOfMultiLine[0] = '0' + replyCode[0];
-        endOfMultiLine[1] = '0' + replyCode[1];
-        endOfMultiLine[2] = '0' + replyCode[2];
+        endOfMultiLine[0] = QChar('0' + replyCode[0]);
+        endOfMultiLine[1] = QChar('0' + replyCode[1]);
+        endOfMultiLine[2] = QChar('0' + replyCode[2]);
         endOfMultiLine[3] = QLatin1Char(' ');
         QString lineCont(endOfMultiLine);
         lineCont[3] = QLatin1Char('-');

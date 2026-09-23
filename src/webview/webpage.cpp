@@ -19,7 +19,6 @@
 
 #include "mainapplication.h"
 #include "networkmanagerproxy.h"
-#include "webpluginfactory.h"
 #include "adblockicon.h"
 #include "adblockmanager.h"
 
@@ -30,17 +29,16 @@
 QList<WebPage*> WebPage::livingPages_;
 
 WebPage::WebPage(QObject *parent)
-  : QWebPage(parent)
+  : QWebEnginePage(parent)
   , loadProgress_(-1)
 {
   networkManagerProxy_ = new NetworkManagerProxy(this, this);
-  setNetworkAccessManager(networkManagerProxy_);
+  // setNetworkAccessManager(networkManagerProxy_);
 
-  setPluginFactory(new WebPluginFactory(this));
-  setForwardUnsupportedContent(true);
+  // setForwardUnsupportedContent(true);
 
-  action(QWebPage::OpenFrameInNewWindow)->setVisible(false);
-  action(QWebPage::OpenImageInNewWindow)->setVisible(false);
+  //action(QWebEnginePage::OpenFrameInNewWindow)->setVisible(false);
+  //action(QWebEnginePage::OpenImageInNewWindow)->setVisible(false);
 
   connect(this, SIGNAL(loadProgress(int)), this, SLOT(progress(int)));
   connect(this, SIGNAL(loadFinished(bool)), this, SLOT(finished()));
@@ -68,17 +66,17 @@ void WebPage::disconnectObjects()
   networkManagerProxy_->disconnectObjects();
 }
 
-bool WebPage::acceptNavigationRequest(QWebFrame *frame,
+bool WebPage::acceptNavigationRequest(QWebEngineFrame *frame,
                                       const QNetworkRequest &request,
                                       NavigationType type)
 {
   lastRequestType_ = type;
   lastRequestUrl_ = request.url();
 
-  return QWebPage::acceptNavigationRequest(frame,request,type);
+  return QWebEnginePage::acceptNavigationRequest(frame->url(), type, true);
 }
 
-QWebPage *WebPage::createWindow(WebWindowType type)
+QWebEnginePage *WebPage::createWindow(WebWindowType type)
 {
   Q_UNUSED(type)
 
@@ -87,7 +85,7 @@ QWebPage *WebPage::createWindow(WebWindowType type)
 
 void WebPage::scheduleAdjustPage()
 {
-  WebView* webView = qobject_cast<WebView*>(view());
+  WebView* webView = nullptr;//qobject_cast<WebView*>(this->view());
   if (!webView) {
     return;
   }
@@ -129,12 +127,14 @@ void WebPage::finished()
   if (adjustingScheduled_) {
     adjustingScheduled_ = false;
 
+/*
     WebView* webView = qobject_cast<WebView*>(view());
     const QSize &originalSize = webView->size();
     QSize newSize(originalSize.width() - 1, originalSize.height() - 1);
 
     webView->resize(newSize);
     webView->resize(originalSize);
+*/
   }
 
   // AdBlock
@@ -151,10 +151,12 @@ void WebPage::handleUnsupportedContent(QNetworkReply* reply)
   if (!reply)
     return;
 
+/*
   WebView *webView = qobject_cast<WebView*>(view());
   if (webView) {
     webView->stop();
   }
+*/
 
   const QUrl &url = reply->url();
 
@@ -163,6 +165,7 @@ void WebPage::handleUnsupportedContent(QNetworkReply* reply)
     if (reply->header(QNetworkRequest::ContentTypeHeader).isValid()) {
       QString requestUrl = reply->request().url().toString(QUrl::RemoveFragment | QUrl::RemoveQuery);
       if (requestUrl.endsWith(QLatin1String(".swf"))) {
+/*
         const QWebElement &docElement = mainFrame()->documentElement();
         const QWebElement &object = docElement.findFirst(QString("object[src=\"%1\"]").arg(requestUrl));
         const QWebElement &embed = docElement.findFirst(QString("embed[src=\"%1\"]").arg(requestUrl));
@@ -172,6 +175,7 @@ void WebPage::handleUnsupportedContent(QNetworkReply* reply)
           reply->deleteLater();
           return;
         }
+*/
       }
       mainApp->downloadManager()->handleUnsupportedContent(reply, mainApp->mainWindow()->askDownloadLocation_);
       return;
@@ -239,6 +243,7 @@ void WebPage::cleanBlockedObjects()
     return;
   }
 
+#if 0
   const QWebElement docElement = mainFrame()->documentElement();
 
   foreach (const AdBlockedEntry &entry, adBlockedEntries_) {
@@ -287,9 +292,10 @@ void WebPage::cleanBlockedObjects()
   if (view() && !view()->isVisible() && !mainFrame()->url().fragment().isEmpty()) {
     mainFrame()->scrollToAnchor(mainFrame()->url().fragment());
   }
+#endif
 }
 
-void WebPage::slotFullScreenRequested(QWebFullScreenRequest fullScreenRequest)
+void WebPage::slotFullScreenRequested(QWebEngineFullScreenRequest fullScreenRequest)
 {
   fullScreenRequest.accept();
   mainApp->mainWindow()->webViewFullScreen(fullScreenRequest.toggleOn());

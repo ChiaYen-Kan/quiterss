@@ -538,7 +538,7 @@ void MainApplication::reloadUserStyleBrowser()
   Settings settings;
   settings.beginGroup("Settings");
   QString userStyleBrowser = settings.value("userStyleBrowser", QString()).toString();
-  QWebSettings::globalSettings()->setUserStyleSheetUrl(userStyleSheet(userStyleBrowser));
+  // QWebEngineProfile::defaultProfile()->settings()->setUserStyleSheetUrl(userStyleSheet(userStyleBrowser));
   settings.endGroup();
 }
 

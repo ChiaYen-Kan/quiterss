@@ -30,6 +30,7 @@
 #include "feedpropertiesdialog.h"
 #include "filterrulesdialog.h"
 #include "newsfiltersdialog.h"
+#include <QTextCodec>
 #include "webpage.h"
 #include "settings.h"
 
@@ -484,7 +485,7 @@ void MainWindow::createFeedsWidget()
 
 #define CATEGORIES_HEIGHT 210
   QList <int> sizes;
-  sizes << QApplication::desktop()->height() << CATEGORIES_HEIGHT;
+  sizes << QApplication::primaryScreen()->size().height() << CATEGORIES_HEIGHT;
   feedsSplitter_->setSizes(sizes);
 
   QVBoxLayout *feedsLayout = new QVBoxLayout();
@@ -701,7 +702,7 @@ void MainWindow::createCentralWidget()
 
 #define FEEDS_WIDTH 180
   QList <int> sizes;
-  sizes << FEEDS_WIDTH << QApplication::desktop()->width();
+  sizes << FEEDS_WIDTH << QApplication::primaryScreen()->size().width();
   mainSplitter_->setSizes(sizes);
 
   QHBoxLayout *mainLayout1 = new QHBoxLayout();
@@ -1379,15 +1380,15 @@ void MainWindow::createShortcut()
 {
   addFeedAct_->setShortcut(QKeySequence(QKeySequence::New));
   listActions_.append(addFeedAct_);
-  addFolderAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::SHIFT + Qt::Key_N));
+  addFolderAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_N));
   listActions_.append(addFolderAct_);
   listActions_.append(deleteFeedAct_);
   listActions_.append(createBackupAct_);
-  exitAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_Q));  // standart on other OS
+  exitAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Q));  // standart on other OS
   listActions_.append(exitAct_);
   updateFeedAct_->setShortcut(QKeySequence(Qt::Key_F5));
   listActions_.append(updateFeedAct_);
-  updateAllFeedsAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_F5));
+  updateAllFeedsAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_F5));
   listActions_.append(updateAllFeedsAct_);
   listActions_.append(stopUpdateAct_);
   listActions_.append(openHomeFeedAct_);
@@ -1399,13 +1400,13 @@ void MainWindow::createShortcut()
   listActions_.append(optionsAct_);
   deleteNewsAct_->setShortcut(QKeySequence(Qt::Key_Delete));
   listActions_.append(deleteNewsAct_);
-  deleteAllNewsAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_Delete));
+  deleteAllNewsAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Delete));
   listActions_.append(deleteAllNewsAct_);
-  feedProperties_->setShortcut(QKeySequence(Qt::CTRL+Qt::Key_E));
+  feedProperties_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_E));
   listActions_.append(feedProperties_);
-  feedKeyUpAct_->setShortcut(QKeySequence(Qt::CTRL+Qt::Key_Up));
+  feedKeyUpAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Up));
   listActions_.append(feedKeyUpAct_);
-  feedKeyDownAct_->setShortcut(QKeySequence(Qt::CTRL+Qt::Key_Down));
+  feedKeyDownAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Down));
   listActions_.append(feedKeyDownAct_);
   newsKeyUpAct_->setShortcut(QKeySequence(Qt::Key_Left));
   listActions_.append(newsKeyUpAct_);
@@ -1438,31 +1439,31 @@ void MainWindow::createShortcut()
   listActions_.append(openInBrowserAct_);
   openInBrowserAct_->setShortcut(QKeySequence(Qt::Key_Space));
   listActions_.append(openInExternalBrowserAct_);
-  openInExternalBrowserAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_O));
+  openInExternalBrowserAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_O));
   openNewsNewTabAct_->setShortcut(QKeySequence(Qt::Key_T));
   listActions_.append(openNewsNewTabAct_);
-  openNewsBackgroundTabAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_T));
+  openNewsBackgroundTabAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_T));
   listActions_.append(openNewsBackgroundTabAct_);
 
-  switchFocusAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_Tab));
+  switchFocusAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Tab));
   listActions_.append(switchFocusAct_);
-  switchFocusPrevAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::SHIFT + Qt::Key_Tab));
+  switchFocusPrevAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Tab));
   listActions_.append(switchFocusPrevAct_);
 
-  feedsWidgetVisibleAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_D));
+  feedsWidgetVisibleAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_D));
   listActions_.append(feedsWidgetVisibleAct_);
   listActions_.append(webWidgetVisibleAct_);
 
   listActions_.append(placeToTrayAct_);
 
-  zoomInAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_Plus));
+  zoomInAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Plus));
   listActions_.append(zoomInAct_);
-  zoomOutAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_Minus));
+  zoomOutAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Minus));
   listActions_.append(zoomOutAct_);
-  zoomTo100Act_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_0));
+  zoomTo100Act_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_0));
   listActions_.append(zoomTo100Act_);
 
-  savePageAsAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_S));
+  savePageAsAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_S));
   listActions_.append(savePageAsAct_);
   listActions_.append(savePageAsDescriptAct_);
 
@@ -1474,22 +1475,22 @@ void MainWindow::createShortcut()
 
   listActions_.append(layoutToggle_);
 
-  closeTabAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_W));
+  closeTabAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_W));
   listActions_.append(closeTabAct_);
   listActions_.append(closeOtherTabsAct_);
   listActions_.append(closeAllTabsAct_);
   listActions_.append(nextTabAct_);
   listActions_.append(prevTabAct_);
 
-  reduceNewsListAct_->setShortcut(QKeySequence(Qt::ALT+ Qt::Key_Up));
+  reduceNewsListAct_->setShortcut(QKeySequence(Qt::ALT | Qt::Key_Up));
   listActions_.append(reduceNewsListAct_);
-  increaseNewsListAct_->setShortcut(QKeySequence(Qt::ALT + Qt::Key_Down));
+  increaseNewsListAct_->setShortcut(QKeySequence(Qt::ALT | Qt::Key_Down));
   listActions_.append(increaseNewsListAct_);
 
-  restoreLastNewsAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_Z));
+  restoreLastNewsAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Z));
   listActions_.append(restoreLastNewsAct_);
 
-  findTextAct_->setShortcut(QKeySequence(Qt::CTRL + Qt::Key_F));
+  findTextAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_F));
   listActions_.append(findTextAct_);
 
   listActions_.append(findFeedAct_);
@@ -1853,46 +1854,46 @@ void MainWindow::loadSettings()
   notificationFontSize_ = settings.value("notificationFontSize", qApp->font().pointSize()).toInt();
 
   QString browserStandardFont = settings.value(
-        "browserStandardFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::StandardFont)).toString();
+        "browserStandardFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::StandardFont)).toString();
   QString browserFixedFont = settings.value(
-        "browserFixedFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::FixedFont)).toString();
+        "browserFixedFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::FixedFont)).toString();
   QString browserSerifFont = settings.value(
-        "browserSerifFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::SerifFont)).toString();
+        "browserSerifFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::SerifFont)).toString();
   QString browserSansSerifFont = settings.value(
-        "browserSansSerifFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::SansSerifFont)).toString();
+        "browserSansSerifFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::SansSerifFont)).toString();
   QString browserCursiveFont = settings.value(
-        "browserCursiveFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::CursiveFont)).toString();
+        "browserCursiveFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::CursiveFont)).toString();
   QString browserFantasyFont = settings.value(
-        "browserFantasyFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::FantasyFont)).toString();
+        "browserFantasyFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::FantasyFont)).toString();
   int browserDefaultFontSize = settings.value(
-        "browserDefaultFontSize", QWebSettings::globalSettings()->fontSize(QWebSettings::DefaultFontSize)).toInt();
+        "browserDefaultFontSize", QWebEngineProfile::defaultProfile()->settings()->fontSize(QWebEngineSettings::DefaultFontSize)).toInt();
   int browserFixedFontSize = settings.value(
-        "browserFixedFontSize", QWebSettings::globalSettings()->fontSize(QWebSettings::DefaultFixedFontSize)).toInt();
+        "browserFixedFontSize", QWebEngineProfile::defaultProfile()->settings()->fontSize(QWebEngineSettings::DefaultFixedFontSize)).toInt();
   int browserMinFontSize = settings.value(
-        "browserMinFontSize", QWebSettings::globalSettings()->fontSize(QWebSettings::MinimumFontSize)).toInt();
+        "browserMinFontSize", QWebEngineProfile::defaultProfile()->settings()->fontSize(QWebEngineSettings::MinimumFontSize)).toInt();
   int browserMinLogFontSize = settings.value(
-        "browserMinLogFontSize", QWebSettings::globalSettings()->fontSize(QWebSettings::MinimumLogicalFontSize)).toInt();
+        "browserMinLogFontSize", QWebEngineProfile::defaultProfile()->settings()->fontSize(QWebEngineSettings::MinimumLogicalFontSize)).toInt();
 
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::StandardFont, browserStandardFont);
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::FixedFont, browserFixedFont);
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::SerifFont, browserSerifFont);
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::SansSerifFont, browserSansSerifFont);
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::CursiveFont, browserCursiveFont);
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::FantasyFont, browserFantasyFont);
-  QWebSettings::globalSettings()->setFontSize(
-        QWebSettings::DefaultFontSize, browserDefaultFontSize);
-  QWebSettings::globalSettings()->setFontSize(
-        QWebSettings::DefaultFixedFontSize, browserFixedFontSize);
-  QWebSettings::globalSettings()->setFontSize(
-        QWebSettings::MinimumFontSize, browserMinFontSize);
-  QWebSettings::globalSettings()->setFontSize(
-        QWebSettings::MinimumLogicalFontSize, browserMinLogFontSize);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::StandardFont, browserStandardFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::FixedFont, browserFixedFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::SerifFont, browserSerifFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::SansSerifFont, browserSansSerifFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::CursiveFont, browserCursiveFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::FantasyFont, browserFantasyFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontSize(
+        QWebEngineSettings::DefaultFontSize, browserDefaultFontSize);
+  QWebEngineProfile::defaultProfile()->settings()->setFontSize(
+        QWebEngineSettings::DefaultFixedFontSize, browserFixedFontSize);
+  QWebEngineProfile::defaultProfile()->settings()->setFontSize(
+        QWebEngineSettings::MinimumFontSize, browserMinFontSize);
+  QWebEngineProfile::defaultProfile()->settings()->setFontSize(
+        QWebEngineSettings::MinimumLogicalFontSize, browserMinLogFontSize);
 
   updateFeedsEnable_ = settings.value("autoUpdatefeeds", false).toBool();
   updateFeedsInterval_ = settings.value("autoUpdatefeedsTime", 10).toInt();
@@ -1951,17 +1952,17 @@ void MainWindow::loadSettings()
   defaultZoomPages_ = settings.value("defaultZoomPages", 100).toInt();
   autoLoadImages_ = settings.value("autoLoadImages", true).toBool();
 
-  QWebSettings::globalSettings()->setAttribute(
-        QWebSettings::JavascriptEnabled, javaScriptEnable_);
-  QWebSettings::globalSettings()->setAttribute(
-        QWebSettings::PluginsEnabled, pluginsEnable_);
-  QWebSettings::globalSettings()->setMaximumPagesInCache(maxPagesInCache_);
+  QWebEngineProfile::defaultProfile()->settings()->setAttribute(
+        QWebEngineSettings::JavascriptEnabled, javaScriptEnable_);
+  QWebEngineProfile::defaultProfile()->settings()->setAttribute(
+        QWebEngineSettings::PluginsEnabled, pluginsEnable_);
+  //QWebEngineProfile::defaultProfile()->settings()->setMaximumPagesInCache(maxPagesInCache_);
 #ifdef WEBKIT_ALPHA
-  QWebSettings::globalSettings()->setAttribute(
-        QWebSettings::ErrorPageEnabled, false);
+  QWebEngineProfile::defaultProfile()->settings()->setAttribute(
+        QWebEngineSettings::ErrorPageEnabled, false);
 #endif
-  QWebSettings::globalSettings()->setOfflineStorageDefaultQuota(0);
-  QWebSettings::globalSettings()->setOfflineStoragePath(mainApp->dataDir());
+  //QWebEngineProfile::defaultProfile()->settings()->setOfflineStorageDefaultQuota(0);
+  //QWebEngineProfile::defaultProfile()->settings()->setOfflineStoragePath(mainApp->dataDir());
 
   soundNewNews_ = settings.value("soundNewNews", true).toBool();
   soundNotifyPath_ = settings.value("soundNotifyPath", mainApp->soundNotifyDefaultFile()).toString();
@@ -2165,7 +2166,7 @@ void MainWindow::loadSettings()
     showCategoriesButton_->setIcon(QIcon(":/images/images/panel_show.png"));
     showCategoriesButton_->setToolTip(tr("Show Categories"));
     QList <int> sizes;
-    sizes << QApplication::desktop()->height() << 20;
+    sizes << QApplication::primaryScreen()->size().height() << 20;
     feedsSplitter_->setSizes(sizes);
   }
   bool expandCategories = settings.value("categoriesTreeExpanded", true).toBool();
@@ -3362,25 +3363,25 @@ void MainWindow::showOptionDlg(int index)
 
   settings.beginGroup("Settings");
   QString browserStandardFont = settings.value(
-        "browserStandardFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::StandardFont)).toString();
+        "browserStandardFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::StandardFont)).toString();
   QString browserFixedFont = settings.value(
-        "browserFixedFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::FixedFont)).toString();
+        "browserFixedFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::FixedFont)).toString();
   QString browserSerifFont = settings.value(
-        "browserSerifFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::SerifFont)).toString();
+        "browserSerifFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::SerifFont)).toString();
   QString browserSansSerifFont = settings.value(
-        "browserSansSerifFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::SansSerifFont)).toString();
+        "browserSansSerifFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::SansSerifFont)).toString();
   QString browserCursiveFont = settings.value(
-        "browserCursiveFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::CursiveFont)).toString();
+        "browserCursiveFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::CursiveFont)).toString();
   QString browserFantasyFont = settings.value(
-        "browserFantasyFont", QWebSettings::globalSettings()->fontFamily(QWebSettings::FantasyFont)).toString();
+        "browserFantasyFont", QWebEngineProfile::defaultProfile()->settings()->fontFamily(QWebEngineSettings::FantasyFont)).toString();
   int browserDefaultFontSize = settings.value(
-        "browserDefaultFontSize", QWebSettings::globalSettings()->fontSize(QWebSettings::DefaultFontSize)).toInt();
+        "browserDefaultFontSize", QWebEngineProfile::defaultProfile()->settings()->fontSize(QWebEngineSettings::DefaultFontSize)).toInt();
   int browserFixedFontSize = settings.value(
-        "browserFixedFontSize", QWebSettings::globalSettings()->fontSize(QWebSettings::DefaultFixedFontSize)).toInt();
+        "browserFixedFontSize", QWebEngineProfile::defaultProfile()->settings()->fontSize(QWebEngineSettings::DefaultFixedFontSize)).toInt();
   int browserMinFontSize = settings.value(
-        "browserMinFontSize", QWebSettings::globalSettings()->fontSize(QWebSettings::MinimumFontSize)).toInt();
+        "browserMinFontSize", QWebEngineProfile::defaultProfile()->settings()->fontSize(QWebEngineSettings::MinimumFontSize)).toInt();
   int browserMinLogFontSize = settings.value(
-        "browserMinLogFontSize", QWebSettings::globalSettings()->fontSize(QWebSettings::MinimumLogicalFontSize)).toInt();
+        "browserMinLogFontSize", QWebEngineProfile::defaultProfile()->settings()->fontSize(QWebEngineSettings::MinimumLogicalFontSize)).toInt();
   settings.endGroup();
 
   optionsDialog_->browserStandardFont_->setCurrentFont(QFont(browserStandardFont));
@@ -3483,20 +3484,20 @@ void MainWindow::showOptionDlg(int index)
   optionsDialog_->colorsTree_->topLevelItem(22)->setText(1, notifierBackgroundColor_);
 
   NewsTabWidget *widget = (NewsTabWidget*)stackedWidget_->widget(TAB_WIDGET_PERMANENT);
-  backWebPageAct_->setText(widget->webView_->page()->action(QWebPage::Back)->text());
-  backWebPageAct_->setToolTip(widget->webView_->page()->action(QWebPage::Back)->toolTip() + " " + tr("(Browser)"));
-  backWebPageAct_->setIcon(widget->webView_->page()->action(QWebPage::Back)->icon());
-  backWebPageAct_->setShortcut(widget->webView_->page()->action(QWebPage::Back)->shortcut());
+  backWebPageAct_->setText(widget->webView_->page()->action(QWebEnginePage::Back)->text());
+  backWebPageAct_->setToolTip(widget->webView_->page()->action(QWebEnginePage::Back)->toolTip() + " " + tr("(Browser)"));
+  backWebPageAct_->setIcon(widget->webView_->page()->action(QWebEnginePage::Back)->icon());
+  backWebPageAct_->setShortcut(widget->webView_->page()->action(QWebEnginePage::Back)->shortcut());
 
-  forwardWebPageAct_->setText(widget->webView_->page()->action(QWebPage::Forward)->text());
-  forwardWebPageAct_->setToolTip(widget->webView_->page()->action(QWebPage::Forward)->toolTip() + " " + tr("(Browser)"));
-  forwardWebPageAct_->setIcon(widget->webView_->page()->action(QWebPage::Forward)->icon());
-  forwardWebPageAct_->setShortcut(widget->webView_->page()->action(QWebPage::Forward)->shortcut());
+  forwardWebPageAct_->setText(widget->webView_->page()->action(QWebEnginePage::Forward)->text());
+  forwardWebPageAct_->setToolTip(widget->webView_->page()->action(QWebEnginePage::Forward)->toolTip() + " " + tr("(Browser)"));
+  forwardWebPageAct_->setIcon(widget->webView_->page()->action(QWebEnginePage::Forward)->icon());
+  forwardWebPageAct_->setShortcut(widget->webView_->page()->action(QWebEnginePage::Forward)->shortcut());
 
-  reloadWebPageAct_->setText(widget->webView_->page()->action(QWebPage::Reload)->text());
-  reloadWebPageAct_->setToolTip(widget->webView_->page()->action(QWebPage::Reload)->toolTip() + " " + tr("(Browser)"));
-  reloadWebPageAct_->setIcon(widget->webView_->page()->action(QWebPage::Reload)->icon());
-  reloadWebPageAct_->setShortcut(widget->webView_->page()->action(QWebPage::Reload)->shortcut());
+  reloadWebPageAct_->setText(widget->webView_->page()->action(QWebEnginePage::Reload)->text());
+  reloadWebPageAct_->setToolTip(widget->webView_->page()->action(QWebEnginePage::Reload)->toolTip() + " " + tr("(Browser)"));
+  reloadWebPageAct_->setIcon(widget->webView_->page()->action(QWebEnginePage::Reload)->icon());
+  reloadWebPageAct_->setShortcut(widget->webView_->page()->action(QWebEnginePage::Reload)->shortcut());
 
   optionsDialog_->loadActionShortcut(listActions_, &listDefaultShortcut_);
 
@@ -3665,11 +3666,11 @@ void MainWindow::showOptionDlg(int index)
   maxPagesInCache_ = optionsDialog_->maxPagesInCache_->value();
   defaultZoomPages_ = optionsDialog_->defaultZoomPages_->value();
 
-  QWebSettings::globalSettings()->setAttribute(
-        QWebSettings::JavascriptEnabled, javaScriptEnable_);
-  QWebSettings::globalSettings()->setAttribute(
-        QWebSettings::PluginsEnabled, pluginsEnable_);
-  QWebSettings::globalSettings()->setMaximumPagesInCache(maxPagesInCache_);
+  QWebEngineProfile::defaultProfile()->settings()->setAttribute(
+        QWebEngineSettings::JavascriptEnabled, javaScriptEnable_);
+  QWebEngineProfile::defaultProfile()->settings()->setAttribute(
+        QWebEngineSettings::PluginsEnabled, pluginsEnable_);
+  // QWebEngineProfile::defaultProfile()->settings()->setMaximumPagesInCache(maxPagesInCache_);
 
   settings.beginGroup("Settings");
 
@@ -3821,26 +3822,26 @@ void MainWindow::showOptionDlg(int index)
   browserMinFontSize = optionsDialog_->browserMinFontSize_->value();
   browserMinLogFontSize = optionsDialog_->browserMinLogFontSize_->value();
 
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::StandardFont, browserStandardFont);
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::FixedFont, browserFixedFont);
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::SerifFont, browserSerifFont);
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::SansSerifFont, browserSansSerifFont);
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::CursiveFont, browserCursiveFont);
-  QWebSettings::globalSettings()->setFontFamily(
-        QWebSettings::FantasyFont, browserFantasyFont);
-  QWebSettings::globalSettings()->setFontSize(
-        QWebSettings::DefaultFontSize, browserDefaultFontSize);
-  QWebSettings::globalSettings()->setFontSize(
-        QWebSettings::DefaultFixedFontSize, browserFixedFontSize);
-  QWebSettings::globalSettings()->setFontSize(
-        QWebSettings::MinimumFontSize, browserMinFontSize);
-  QWebSettings::globalSettings()->setFontSize(
-        QWebSettings::MinimumLogicalFontSize, browserMinLogFontSize);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::StandardFont, browserStandardFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::FixedFont, browserFixedFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::SerifFont, browserSerifFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::SansSerifFont, browserSansSerifFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::CursiveFont, browserCursiveFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontFamily(
+        QWebEngineSettings::FantasyFont, browserFantasyFont);
+  QWebEngineProfile::defaultProfile()->settings()->setFontSize(
+        QWebEngineSettings::DefaultFontSize, browserDefaultFontSize);
+  QWebEngineProfile::defaultProfile()->settings()->setFontSize(
+        QWebEngineSettings::DefaultFixedFontSize, browserFixedFontSize);
+  QWebEngineProfile::defaultProfile()->settings()->setFontSize(
+        QWebEngineSettings::MinimumFontSize, browserMinFontSize);
+  QWebEngineProfile::defaultProfile()->settings()->setFontSize(
+        QWebEngineSettings::MinimumLogicalFontSize, browserMinLogFontSize);
 
   settings.beginGroup("Settings");
   settings.setValue("browserStandardFont", browserStandardFont);
@@ -6283,7 +6284,7 @@ void MainWindow::setBrowserPosition(QAction *action)
 
 /** @brief Create tab with browser only (without news list)
  *---------------------------------------------------------------------------*/
-QWebPage *MainWindow::createWebTab(QUrl url)
+QWebEnginePage *MainWindow::createWebTab(QUrl url)
 {
   NewsTabWidget *widget = new NewsTabWidget(this, NewsTabWidget::TabTypeWeb);
   int indexTab = addTab(widget);
@@ -7455,16 +7456,24 @@ void MainWindow::slotSavePageAs()
   }
   QFileInfo fileInfo(fileName);
   if (fileInfo.suffix() == "txt") {
-    file.write(currentNewsTab->webView_->page()->mainFrame()->toPlainText().toUtf8());
+    // file.write(currentNewsTab->webView_->page()->mainFrame()->toPlainText().toUtf8());
+    currentNewsTab->webView_->page()->mainFrame().runJavaScript(QString("document.body.innerText"),
+                                                [&](QVariant v){
+                                                    file.write(v.toString().toUtf8());
+                                                });
   } else {
-    QString html = currentNewsTab->webView_->page()->mainFrame()->toHtml();
-    QzRegExp reg("news_descriptions", Qt::CaseInsensitive);
-    html = html.replace(reg, title);
-    reg.setPattern("<img class=\"quiterss-img\"[^>]+\\>");
-    html = html.remove(reg);
-    QTextCodec *codec = QTextCodec::codecForHtml(html.toUtf8(),
-                                                 QTextCodec::codecForName("UTF-8"));
-    file.write(codec->fromUnicode(html));
+      currentNewsTab->webView_->page()->mainFrame().runJavaScript(QString("document.body.innerHTML"),
+                                                  [&](QVariant v){
+                                                      QString html = v.toString();
+                                                      QzRegExp reg("news_descriptions", Qt::CaseInsensitive);
+                                                      html = html.replace(reg, title);
+                                                      reg.setPattern("<img class=\"quiterss-img\"[^>]+\\>");
+                                                      html = html.remove(reg);
+                                                      QTextCodec *codec = QTextCodec::codecForHtml(html.toUtf8(),
+                                                                                                   QTextCodec::codecForName("UTF-8"));
+                                                      file.write(codec->fromUnicode(html));
+                                                  });
+
   }
   file.close();
 }
