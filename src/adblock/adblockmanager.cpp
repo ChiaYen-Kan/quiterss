@@ -124,7 +124,7 @@ QNetworkReply* AdBlockManager::block(const QNetworkRequest &request)
     QVariant v = request.attribute((QNetworkRequest::Attribute)(QNetworkRequest::User + 100));
     WebPage* webPage = static_cast<WebPage*>(v.value<void*>());
     if (WebPage::isPointerSafeToUse(webPage)) {
-      if (!canBeBlocked(webPage->mainFrame()->url())) {
+      if (!canBeBlocked(webPage->mainFrame().url())) {
         return 0;
       }
 
@@ -260,7 +260,7 @@ void AdBlockManager::load()
     }
 
     QTextStream textStream(&file);
-    textStream.setCodec("UTF-8");
+    textStream.setEncoding(QStringConverter::Utf8);// setCodec("UTF-8");
     QString title = textStream.readLine(1024).remove(QLatin1String("Title: "));
     QUrl url = QUrl(textStream.readLine(1024).remove(QLatin1String("Url: ")));
 

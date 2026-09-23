@@ -22,6 +22,7 @@
 #include "settings.h"
 
 #include <QDebug>
+#include <QTextCodec>
 #include <qzregexp.h>
 
 #define UPDATE_INTERVAL 3000

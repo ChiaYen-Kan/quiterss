@@ -25,6 +25,7 @@
 #include <QDebug>
 #include <QDesktopServices>
 #include <QTextDocumentFragment>
+#include <QTextCodec>
 #if defined(Q_OS_WIN)
 #include <windows.h>
 #endif
@@ -510,10 +511,10 @@ void ParseObject::addAtomNewsIntoBase(NewsItemStruct *newsItem)
   // Verify old news before a date to avoid adding them to base
   bool isOld = false;
   QDateTime pubDate_ = QDateTime::fromString(newsItem->updated, "yyyy-MM-ddTHH:mm:ss");
-  QDateTime avoidedDate_ = mainApp->mainWindow()->avoidedOldNewsDate_.startOfDay();
+  QDateTime avoidedDate_ = QDateTime(mainApp->mainWindow()->avoidedOldNewsDate_, QTime{});
   if (!addSingleNewsAnyDate_) {      //
     if (avoidedOldSingleNews_ ) {     // avoid adding old single news
-      if (avoidedOldSingleNewsDate_.startOfDay() > pubDate_)
+      if (QDateTime(avoidedOldSingleNewsDate_, QTime{}) > pubDate_)
         isOld = true;
       } else if (mainApp->mainWindow()->avoidOldNews_ && avoidedDate_ > pubDate_) {   // avoid adding old news
         isOld = true;
@@ -822,10 +823,10 @@ void ParseObject::addRssNewsIntoBase(NewsItemStruct *newsItem)
   // Verify old news before a date to avoid adding them to base
   bool isOld = false;
   QDateTime pubDate_ = QDateTime::fromString(newsItem->updated, "yyyy-MM-ddTHH:mm:ss");
-  QDateTime avoidedDate_ = mainApp->mainWindow()->avoidedOldNewsDate_.startOfDay();
+  QDateTime avoidedDate_ = QDateTime(mainApp->mainWindow()->avoidedOldNewsDate_, QTime{});
   if (!addSingleNewsAnyDate_) {      //
     if (avoidedOldSingleNews_ ) {     // avoid adding old single news
-      if (avoidedOldSingleNewsDate_.startOfDay() > pubDate_)
+      if (QDateTime(avoidedOldSingleNewsDate_, QTime{}) > pubDate_)
         isOld = true;
       } else if (mainApp->mainWindow()->avoidOldNews_ && avoidedDate_ > pubDate_) {   // avoid adding old news
               isOld = true;

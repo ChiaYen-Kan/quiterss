@@ -356,8 +356,8 @@ void RequestFeed::slotRequestTimeout()
       int replyIndex = requestUrl_.indexOf(url);
       if (replyIndex >= 0) {
         QUrl replyUrl = requestUrl_.takeAt(replyIndex);
-        QNetworkReply *reply = networkReply_.takeAt(replyIndex);
-        reply->deleteLater();
+        // QNetworkReply *reply = networkReply_.takeAt(replyIndex);
+        // reply->deleteLater();
 
         if (count < numberRepeats_) {
           emit signalGet(replyUrl, feedId, feedUrl, feedDate, count);

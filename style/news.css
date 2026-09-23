@@ -112,7 +112,7 @@ a.enclosure {
   text-align: %14;
   width: 100%;
   padding: 5px;
-  position: -webkit-sticky;
+  position: sticky;
   top: 0;
   z-index: 1;
 }

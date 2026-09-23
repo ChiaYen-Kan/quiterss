@@ -19,6 +19,10 @@
 #define FINDFEED_H
 
 #include <QtWidgets>
+#include <QLabel>
+#include <QToolButton>
+#include <QLineEdit>
+#include <QtGui>
 
 class FindFeed : public QLineEdit
 {

@@ -18,6 +18,7 @@
 #ifndef NEWSMODEL_H
 #define NEWSMODEL_H
 
+#include <QTreeView>
 #include <QtWidgets>
 #include <QtSql>
 

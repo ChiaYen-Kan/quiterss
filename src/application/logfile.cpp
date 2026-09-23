@@ -51,7 +51,7 @@ void LogFile::msgHandler(QtMsgType type, const QMessageLogContext &, const QStri
 
   QTextStream stream;
   stream.setDevice(&file);
-  stream.setCodec("UTF-8");
+  stream.setEncoding(QStringConverter::Encoding::Utf8);// setCodec("UTF-8");
 
   if (file.isOpen()) {
     QString currentDateTime = QDateTime::currentDateTime().toString("dd.MM.yyyy hh:mm:ss.zzz");

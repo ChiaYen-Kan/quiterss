@@ -33,18 +33,18 @@ exists(.git) {
   }
 }
 
-isEqual(QT_MAJOR_VERSION, 5) {
-  !versionAtLeast(QT_VERSION, 5.15.0) {
+isEqual(QT_MAJOR_VERSION, 6) {
+  !versionAtLeast(QT_VERSION, 6.8.0) {
     message("Cannot use Qt $${QT_VERSION}")
-    error("Please use Qt 5.15")
+    error("Please use Qt 6.8.0")
   }
 }
 else {
   message("Cannot use Qt $${QT_VERSION}")
-  error("Please use Qt 5.15")
+  error("Please use Qt 6")
 }
 
-QT += widgets webkitwidgets network xml sql multimedia
+QT += widgets webenginewidgets network xml sql multimedia core5compat
 
 equals(WEBKIT_ALPHA, true) {
     DEFINES += WEBKIT_ALPHA
@@ -74,7 +74,6 @@ HEADERS += \
     src/labeldialog.h \
     src/faviconobject.h \
     src/customizetoolbardialog.h \
-    src/plugins/webpluginfactory.h \
     src/downloads/downloadmanager.h \
     src/downloads/downloaditem.h \
     src/tabbar.h \
@@ -141,7 +140,6 @@ SOURCES += \
     src/labeldialog.cpp \
     src/faviconobject.cpp \
     src/customizetoolbardialog.cpp \
-    src/plugins/webpluginfactory.cpp \
     src/downloads/downloadmanager.cpp \
     src/downloads/downloaditem.cpp \
     src/tabbar.cpp \
@@ -201,7 +199,6 @@ INCLUDEPATH +=  $$PWD/src \
                 $$PWD/src/newsfilters \
                 $$PWD/src/newsview \
                 $$PWD/src/notifications \
-                $$PWD/src/plugins \
                 $$PWD/src/adblock \
                 $$PWD/src/network \
                 $$PWD/src/webview \

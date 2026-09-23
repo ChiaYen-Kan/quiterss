@@ -18,13 +18,14 @@
 #ifndef DIALOG_H
 #define DIALOG_H
 
+#include <QDialog>
 #include <QtWidgets>
 
 class Dialog : public QDialog
 {
   Q_OBJECT
 public:
-  explicit Dialog(QWidget *parent, Qt::WindowFlags flag = Qt::WindowFlags());
+  explicit Dialog(QWidget *parent, Qt::WindowFlags flag = Qt::WindowFlags::fromInt(0));
 
   QVBoxLayout *mainLayout;
   QVBoxLayout *pageLayout;

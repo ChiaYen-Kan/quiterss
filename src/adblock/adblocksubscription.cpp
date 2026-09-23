@@ -71,7 +71,7 @@
 #include <QTimer>
 #include <QNetworkReply>
 #include <QDebug>
-#include <QWebPage>
+#include <QWebEnginePage>
 
 AdBlockSubscription::AdBlockSubscription(const QString &title, QObject* parent)
   : QObject(parent)
@@ -127,7 +127,7 @@ void AdBlockSubscription::loadSubscription(const QStringList &disabledRules)
   }
 
   QTextStream textStream(&file);
-  textStream.setCodec("UTF-8");
+  textStream.setEncoding(QStringConverter::Utf8);// setCodec("UTF-8");
   // Header is on 3rd line
   textStream.readLine(1024);
   textStream.readLine(1024);
@@ -350,7 +350,7 @@ void AdBlockCustomList::loadSubscription(const QStringList &disabledRules)
 
   if (file.open(QFile::WriteOnly | QFile::Append)) {
     QTextStream stream(&file);
-    stream.setCodec("UTF-8");
+      stream.setEncoding(QStringConverter::Utf8);// .setCodec("UTF-8");
 
     if (!rules.contains(ddg1 + QLatin1String("\n")))
       stream << ddg1 << Qt::endl;
@@ -373,7 +373,7 @@ void AdBlockCustomList::saveSubscription()
   }
 
   QTextStream textStream(&file);
-  textStream.setCodec("UTF-8");
+  textStream.setEncoding(QStringConverter::Utf8);// .setCodec("UTF-8");
   textStream << "Title: " << title() << Qt::endl;
   textStream << "Url: " << url().toString() << Qt::endl;
   textStream << "[Adblock Plus 1.1.1]" << Qt::endl;

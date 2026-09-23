@@ -18,6 +18,7 @@
 #ifndef CATEGORIESTREEWIDGET_H
 #define CATEGORIESTREEWIDGET_H
 
+#include <QtGui>
 #include <QtWidgets>
 
 class CategoriesTreeWidget : public QTreeWidget

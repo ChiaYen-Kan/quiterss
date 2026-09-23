@@ -77,7 +77,7 @@ private:
   QList<int> idNewsList_;
   QTimer *showTimer_;
   int timeShowNews_;
-  int screen_;
+  QScreen *screen_;
   int position_;
   int transparency_;
   int cntAllNews_;
