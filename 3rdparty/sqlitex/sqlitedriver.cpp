@@ -58,21 +58,21 @@ static QString _q_escapeIdentifier(const QString &identifier)
   return res;
 }
 
-static QVariant::Type qGetColumnType(const QString &tpName)
+static QMetaType::Type qGetColumnType(const QString &tpName)
 {
   const QString typeName = tpName.toLower();
 
   if (typeName == QLatin1String("integer")
       || typeName == QLatin1String("int"))
-    return QVariant::Int;
+    return QMetaType::Int;
   if (typeName == QLatin1String("double")
       || typeName == QLatin1String("float")
       || typeName == QLatin1String("real")
       || typeName.startsWith(QLatin1String("numeric")))
-    return QVariant::Double;
+    return QMetaType::Double;
   if (typeName == QLatin1String("blob"))
-    return QVariant::ByteArray;
-  return QVariant::String;
+    return QMetaType::QByteArray;
+  return QMetaType::QString;
 }
 
 static QSqlError qMakeError(sqlite3 *access, const QString &descr, QSqlError::ErrorType type,
@@ -166,34 +166,35 @@ void SQLiteResultPrivate::initColumns(bool emptyResultset)
     // sqlite3_column_type is documented to have undefined behavior if the result set is empty
     int stp = emptyResultset ? -1 : sqlite3_column_type(stmt, i);
 
-    QVariant::Type fieldType;
+    QMetaType fieldType;
 
     if (!typeName.isEmpty()) {
-      fieldType = qGetColumnType(typeName);
+      fieldType = QMetaType(qGetColumnType(typeName));
     } else {
       // Get the proper type for the field based on stp value
-      switch (stp) {
-      case SQLITE_INTEGER:
-        fieldType = QVariant::Int;
-        break;
-      case SQLITE_FLOAT:
-        fieldType = QVariant::Double;
-        break;
-      case SQLITE_BLOB:
-        fieldType = QVariant::ByteArray;
-        break;
-      case SQLITE_TEXT:
-        fieldType = QVariant::String;
-        break;
-      case SQLITE_NULL:
-      default:
-        fieldType = QVariant::Invalid;
-        break;
+      switch (stp)
+      {
+        case SQLITE_INTEGER:
+          fieldType = QMetaType::fromType<int>();
+          break;
+        case SQLITE_FLOAT:
+          fieldType = QMetaType::fromType<double>();
+          break;
+        case SQLITE_BLOB:
+          fieldType = QMetaType::fromType<QByteArray>();
+          break;
+        case SQLITE_TEXT:
+          fieldType = QMetaType::fromType<QString>();
+          break;
+        case SQLITE_NULL:
+        default:
+          fieldType = QMetaType();
+          break;
       }
     }
 
     QSqlField fld(colName, fieldType);
-    fld.setSqlType(stp);
+
     rInf.append(fld);
   }
 }
@@ -260,7 +261,7 @@ bool SQLiteResultPrivate::fetchNext(SqlCachedResult::ValueCache &values, int idx
         };
         break;
       case SQLITE_NULL:
-        values[i + idx] = QVariant(QVariant::String);
+        values[i + idx] = QVariant(QMetaType::fromType<QString>());
         break;
       default:
         values[i + idx] = QString(reinterpret_cast<const QChar *>(
@@ -392,34 +393,40 @@ bool SQLiteResult::exec()
       if (value.isNull()) {
         res = sqlite3_bind_null(d->stmt, i + 1);
       } else {
-        switch (value.type()) {
-        case QVariant::ByteArray: {
-          const QByteArray *ba = static_cast<const QByteArray*>(value.constData());
-          res = sqlite3_bind_blob(d->stmt, i + 1, ba->constData(),
-                                  ba->size(), SQLITE_STATIC);
-          break; }
-        case QVariant::Int:
-          res = sqlite3_bind_int(d->stmt, i + 1, value.toInt());
-          break;
-        case QVariant::Double:
-          res = sqlite3_bind_double(d->stmt, i + 1, value.toDouble());
-          break;
-        case QVariant::UInt:
-        case QVariant::LongLong:
-          res = sqlite3_bind_int64(d->stmt, i + 1, value.toLongLong());
-          break;
-        case QVariant::String: {
-          // lifetime of string == lifetime of its qvariant
-          const QString *str = static_cast<const QString*>(value.constData());
-          res = sqlite3_bind_text16(d->stmt, i + 1, str->utf16(),
-                                    (str->size()) * sizeof(QChar), SQLITE_STATIC);
-          break; }
-        default: {
-          QString str = value.toString();
-          // SQLITE_TRANSIENT makes sure that sqlite buffers the data
-          res = sqlite3_bind_text16(d->stmt, i + 1, str.utf16(),
-                                    (str.size()) * sizeof(QChar), SQLITE_TRANSIENT);
-          break; }
+        switch (value.typeId()) {
+          case QMetaType::QByteArray:
+          {
+            const QByteArray *ba = static_cast<const QByteArray*>(value.constData());
+            res = sqlite3_bind_blob(d->stmt, i + 1, ba->constData(),
+                                    ba->size(), SQLITE_STATIC);
+            break;
+          }
+          case QMetaType::Int:
+            res = sqlite3_bind_int(d->stmt, i + 1, value.toInt());
+            break;
+          case QMetaType::Double:
+            res = sqlite3_bind_double(d->stmt, i + 1, value.toDouble());
+            break;
+          case QMetaType::UInt:
+          case QMetaType::LongLong:
+            res = sqlite3_bind_int64(d->stmt, i + 1, value.toLongLong());
+            break;
+          case QMetaType::QString:
+          {
+            // lifetime of string == lifetime of its qvariant
+            const QString *str = static_cast<const QString*>(value.constData());
+            res = sqlite3_bind_text16(d->stmt, i + 1, str->utf16(),
+                                      (str->size()) * sizeof(QChar), SQLITE_STATIC);
+            break;
+          }
+          default:
+          {
+            QString str = value.toString();
+            // SQLITE_TRANSIENT makes sure that sqlite buffers the data
+            res = sqlite3_bind_text16(d->stmt, i + 1, str.utf16(),
+                                      (str.size()) * sizeof(QChar), SQLITE_TRANSIENT);
+            break;
+          }
         }
       }
       if (res != SQLITE_OK) {
@@ -706,7 +713,7 @@ static QSqlIndex qGetTableInfo(QSqlQuery &q, const QString &tableName, bool only
     if (onlyPIndex && !isPk)
       continue;
     QString typeName = q.value(2).toString().toLower();
-    QSqlField fld(q.value(1).toString(), qGetColumnType(typeName));
+    QSqlField fld(q.value(1).toString(), QMetaType(qGetColumnType(typeName)));
     if (isPk && (typeName == QLatin1String("integer")))
       // INTEGER PRIMARY KEY fields are auto-generated in sqlite
       // INT PRIMARY KEY is not the same as INTEGER PRIMARY KEY!
