@@ -1385,7 +1385,7 @@ void NewsTabWidget::updateWebView(QModelIndex index)
       QString dateString = newsModel_->dataField(index.row(), "published").toString();
       if (!dateString.isNull()) {
         QDateTime dtLocalTime = QDateTime::currentDateTime();
-        QDateTime dtUTC = QDateTime(dtLocalTime.date(), dtLocalTime.time(), Qt::UTC);
+        QDateTime dtUTC = QDateTime(dtLocalTime.date(), dtLocalTime.time(), QTimeZone::UTC);
         int nTimeShift = dtLocalTime.secsTo(dtUTC);
 
         QDateTime dt = QDateTime::fromString(dateString, Qt::ISODate);

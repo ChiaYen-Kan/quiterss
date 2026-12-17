@@ -939,7 +939,7 @@ QString ParseObject::parseDate(const QString &dateString, const QString &urlStri
   if (dateString.isEmpty()) return QString();
 
   QDateTime dtLocalTime = QDateTime::currentDateTime();
-  QDateTime dtUTC = QDateTime(dtLocalTime.date(), dtLocalTime.time(), Qt::UTC);
+  QDateTime dtUTC = QDateTime(dtLocalTime.date(), dtLocalTime.time(), QTimeZone::UTC);
   int nTimeShift = dtLocalTime.secsTo(dtUTC)/3600;
 
   QString ds = dateString.simplified();
