@@ -24,12 +24,15 @@ void FeedsProxyModel::setFilter(const QString &filterAct, const QList<int> &idLi
 {
   if ((filterAct_ != filterAct) || (filterAct != "filterFeedsAll_") ||
       (findAct_ != findAct) || (findText_ != findText) || (idList_ != idList)) {
+
+    beginFilterChange();
+
     filterAct_ = filterAct;
     findAct_ = findAct;
     findText_ = findText;
     idList_ = idList;
 
-    invalidateFilter();
+    endFilterChange();
   }
 }
 
