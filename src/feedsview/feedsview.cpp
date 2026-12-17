@@ -498,7 +498,7 @@ void FeedsView::mouseReleaseEvent(QMouseEvent *event)
 void FeedsView::dragEnterEvent(QDragEnterEvent *event)
 {
   event->accept();
-  dragPos_ = event->pos();
+  dragPos_ = event->position().toPoint();
   viewport()->update();
 }
 
@@ -519,7 +519,7 @@ void FeedsView::dragMoveEvent(QDragMoveEvent *event)
     return;
   }
 
-  dragPos_ = event->pos();
+  dragPos_ = event->position().toPoint();
   QModelIndex dragIndex = indexAt(dragPos_);
 
   // Process categories
@@ -569,7 +569,7 @@ void FeedsView::dragMoveEvent(QDragMoveEvent *event)
 
   viewport()->update();
 
-  if (shouldAutoScroll(event->pos()))
+  if (shouldAutoScroll(event->position().toPoint()))
     startAutoScroll();
 }
 
@@ -703,15 +703,15 @@ void FeedsView::updateCurrentIndex(const QModelIndex &index)
 // ----------------------------------------------------------------------------
 void FeedsView::handleDrop(QDropEvent *e)
 {
-  QModelIndex dropIndex = indexAt(e->pos());
+  QModelIndex dropIndex = indexAt(e->position().toPoint());
 
   QModelIndex indexWhere = dropIndex;
 
   int how = 0;
   QRect rectText = visualRect(dropIndex);
-  if (qAbs(rectText.top() - e->pos().y()) < 3) {
+  if (qAbs(rectText.top() - e->position().toPoint().y()) < 3) {
     how = 0;
-  } else if (qAbs(rectText.bottom() - e->pos().y()) < 3) {
+  } else if (qAbs(rectText.bottom() - e->position().toPoint().y()) < 3) {
     how = 1;
   } else {
     if (isFolder(dropIndex)) {
