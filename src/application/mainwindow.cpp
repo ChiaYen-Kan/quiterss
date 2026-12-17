@@ -1946,14 +1946,12 @@ void MainWindow::loadSettings()
   autoLoadImages_ = settings.value("autoLoadImages", true).toBool();
 
   QWebEngineProfile::defaultProfile()->settings()->setAttribute(
-        QWebEngineSettings::JavascriptEnabled, javaScriptEnable_);
+    QWebEngineSettings::JavascriptEnabled, javaScriptEnable_);
   QWebEngineProfile::defaultProfile()->settings()->setAttribute(
-        QWebEngineSettings::PluginsEnabled, pluginsEnable_);
+    QWebEngineSettings::PluginsEnabled, pluginsEnable_);
   //QWebEngineProfile::defaultProfile()->settings()->setMaximumPagesInCache(maxPagesInCache_);
-#ifdef WEBKIT_ALPHA
   QWebEngineProfile::defaultProfile()->settings()->setAttribute(
-        QWebEngineSettings::ErrorPageEnabled, false);
-#endif
+    QWebEngineSettings::ErrorPageEnabled, false);
   //QWebEngineProfile::defaultProfile()->settings()->setOfflineStorageDefaultQuota(0);
   //QWebEngineProfile::defaultProfile()->settings()->setOfflineStoragePath(mainApp->dataDir());
 
