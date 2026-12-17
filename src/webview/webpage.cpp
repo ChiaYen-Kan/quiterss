@@ -18,101 +18,81 @@
 #include "webpage.h"
 
 #include "mainapplication.h"
-#include "networkmanagerproxy.h"
-#include "adblockicon.h"
-#include "adblockmanager.h"
 
 #include <QAction>
 #include <QDesktopServices>
 #include <QNetworkRequest>
-
-QList<WebPage*> WebPage::livingPages_;
+#include "WebView.h"
 
 WebPage::WebPage(QObject *parent)
   : QWebEnginePage(parent)
   , loadProgress_(-1)
 {
-  networkManagerProxy_ = new NetworkManagerProxy(this, this);
-  // setNetworkAccessManager(networkManagerProxy_);
-
-  // setForwardUnsupportedContent(true);
-
-  //action(QWebEnginePage::OpenFrameInNewWindow)->setVisible(false);
-  //action(QWebEnginePage::OpenImageInNewWindow)->setVisible(false);
+  action(QWebEnginePage::Forward)->setVisible(false);
+  action(QWebEnginePage::Back)->setVisible(false);
+  action(QWebEnginePage::OpenLinkInThisWindow)->setVisible(false);
+  action(QWebEnginePage::OpenLinkInThisWindow)->setVisible(false);
+  action(QWebEnginePage::OpenLinkInNewWindow)->setVisible(false);
+  action(QWebEnginePage::OpenLinkInNewTab)->setVisible(false);
+  action(QWebEnginePage::OpenLinkInNewBackgroundTab)->setVisible(false);
+  action(QWebEnginePage::ViewSource)->setVisible(false);
+  action(QWebEnginePage::DownloadLinkToDisk)->setVisible(false);
+  action(QWebEnginePage::DownloadImageToDisk)->setVisible(false);
 
   connect(this, SIGNAL(loadProgress(int)), this, SLOT(progress(int)));
   connect(this, SIGNAL(loadFinished(bool)), this, SLOT(finished()));
-
-  connect(this, SIGNAL(unsupportedContent(QNetworkReply*)),
-          this, SLOT(handleUnsupportedContent(QNetworkReply*)));
-  connect(this, SIGNAL(downloadRequested(QNetworkRequest)),
-          this, SLOT(downloadRequested(QNetworkRequest)));
-  connect(this, SIGNAL(fullScreenRequested(QWebFullScreenRequest)),
-          this, SLOT(slotFullScreenRequested(QWebFullScreenRequest)));
-
-  livingPages_.append(this);
 }
 
 WebPage::~WebPage()
 {
-  livingPages_.removeOne(this);
 }
 
 void WebPage::disconnectObjects()
 {
-  livingPages_.removeOne(this);
-
   disconnect(this);
-  networkManagerProxy_->disconnectObjects();
 }
 
-bool WebPage::acceptNavigationRequest(QWebEngineFrame *frame,
-                                      const QNetworkRequest &request,
-                                      NavigationType type)
+bool WebPage::acceptNavigationRequest(QUrl const &url, QWebEnginePage::NavigationType type, bool isMainFrame)
 {
-  lastRequestType_ = type;
-  lastRequestUrl_ = request.url();
+  if (isDummyPage)
+  {
+    emit linkClicked(url);
+    this->deleteLater();
+    return false;
+  }
 
-  return QWebEnginePage::acceptNavigationRequest(frame->url(), type, true);
+  if (type == QWebEnginePage::NavigationTypeLinkClicked)
+  {
+    QTimer::singleShot(500, this, [=]() {
+      emit linkClicked(url);
+    });
+
+    return false;
+  }
+
+  return QWebEnginePage::acceptNavigationRequest(url, type, isMainFrame);
 }
 
 QWebEnginePage *WebPage::createWindow(WebWindowType type)
 {
-  Q_UNUSED(type)
+  Q_UNUSED(type);
 
-  return mainApp->mainWindow()->createWebTab();
-}
+  auto p = this->parent();
+  auto page = new WebPage(this);
+  page->isDummyPage = true;
 
-void WebPage::scheduleAdjustPage()
-{
-  WebView* webView = nullptr;//qobject_cast<WebView*>(this->view());
-  if (!webView) {
-    return;
-  }
+  connect(page, &WebPage::linkClicked, this, [this, page](const QUrl& url) {
+     emit linkClicked(url);
+     page->deleteLater();
+   });
 
-  if (webView->isLoading()) {
-    adjustingScheduled_ = true;
-  } else {
-    const QSize &originalSize = webView->size();
-    QSize newSize(originalSize.width() - 1, originalSize.height() - 1);
 
-    webView->resize(newSize);
-    webView->resize(originalSize);
-  }
+  return page;
 }
 
 bool WebPage::isLoading() const
 {
   return loadProgress_ < 100;
-}
-
-void WebPage::urlChanged(const QUrl &url)
-{
-  Q_UNUSED(url)
-
-  if (isLoading()) {
-    adBlockedEntries_.clear();
-  }
 }
 
 void WebPage::progress(int prog)
@@ -123,176 +103,6 @@ void WebPage::progress(int prog)
 void WebPage::finished()
 {
   progress(100);
-
-  if (adjustingScheduled_) {
-    adjustingScheduled_ = false;
-
-/*
-    WebView* webView = qobject_cast<WebView*>(view());
-    const QSize &originalSize = webView->size();
-    QSize newSize(originalSize.width() - 1, originalSize.height() - 1);
-
-    webView->resize(newSize);
-    webView->resize(originalSize);
-*/
-  }
-
-  // AdBlock
-  cleanBlockedObjects();
-}
-
-void WebPage::downloadRequested(const QNetworkRequest &request)
-{
-  mainApp->downloadManager()->download(request);
-}
-
-void WebPage::handleUnsupportedContent(QNetworkReply* reply)
-{
-  if (!reply)
-    return;
-
-/*
-  WebView *webView = qobject_cast<WebView*>(view());
-  if (webView) {
-    webView->stop();
-  }
-*/
-
-  const QUrl &url = reply->url();
-
-  switch (reply->error()) {
-  case QNetworkReply::NoError:
-    if (reply->header(QNetworkRequest::ContentTypeHeader).isValid()) {
-      QString requestUrl = reply->request().url().toString(QUrl::RemoveFragment | QUrl::RemoveQuery);
-      if (requestUrl.endsWith(QLatin1String(".swf"))) {
-/*
-        const QWebElement &docElement = mainFrame()->documentElement();
-        const QWebElement &object = docElement.findFirst(QString("object[src=\"%1\"]").arg(requestUrl));
-        const QWebElement &embed = docElement.findFirst(QString("embed[src=\"%1\"]").arg(requestUrl));
-
-        if (!object.isNull() || !embed.isNull()) {
-          qDebug() << "WebPage::UnsupportedContent" << url << "Attempt to download flash object on site!";
-          reply->deleteLater();
-          return;
-        }
-*/
-      }
-      mainApp->downloadManager()->handleUnsupportedContent(reply, mainApp->mainWindow()->askDownloadLocation_);
-      return;
-    } // fall through
-
-  case QNetworkReply::ProtocolUnknownError: {
-    qDebug() << "WebPage::UnsupportedContent" << url << "ProtocolUnknowError";
-    QDesktopServices::openUrl(url);
-
-    reply->deleteLater();
-    return;
-  }
-  default:
-    break;
-  }
-
-  qDebug() << "WebPage::UnsupportedContent error" << url << reply->errorString();
-  reply->deleteLater();
-}
-
-bool WebPage::isPointerSafeToUse(WebPage* page)
-{
-  // Pointer to WebPage is passed with every QNetworkRequest casted to void*
-  // So there is no way to test whether pointer is still valid or not, except
-  // this hack.
-
-  return page == 0 ? false : livingPages_.contains(page);
-}
-
-void WebPage::populateNetworkRequest(QNetworkRequest &request)
-{
-  WebPage* pagePointer = this;
-
-  QVariant variant = QVariant::fromValue((void*) pagePointer);
-  request.setAttribute((QNetworkRequest::Attribute)(QNetworkRequest::User + 100), variant);
-
-  if (lastRequestUrl_ == request.url()) {
-    request.setAttribute((QNetworkRequest::Attribute)(QNetworkRequest::User + 101), lastRequestType_);
-    if (lastRequestType_ == NavigationTypeLinkClicked) {
-      request.setRawHeader("X-QuiteRSS-UserLoadAction", QByteArray("1"));
-    }
-  }
-}
-
-void WebPage::addAdBlockRule(const AdBlockRule* rule, const QUrl &url)
-{
-  AdBlockedEntry entry;
-  entry.rule = rule;
-  entry.url = url;
-
-  if (!adBlockedEntries_.contains(entry)) {
-    adBlockedEntries_.append(entry);
-  }
-}
-
-QVector<WebPage::AdBlockedEntry> WebPage::adBlockedEntries() const
-{
-  return adBlockedEntries_;
-}
-
-void WebPage::cleanBlockedObjects()
-{
-  AdBlockManager* manager = AdBlockManager::instance();
-  if (!manager->isEnabled()) {
-    return;
-  }
-
-#if 0
-  const QWebElement docElement = mainFrame()->documentElement();
-
-  foreach (const AdBlockedEntry &entry, adBlockedEntries_) {
-    const QString urlString = entry.url.toString();
-    if (urlString.endsWith(QLatin1String(".js")) || urlString.endsWith(QLatin1String(".css"))) {
-      continue;
-    }
-
-    QString urlEnd;
-
-    int pos = urlString.lastIndexOf(QLatin1Char('/'));
-    if (pos > 8) {
-      urlEnd = urlString.mid(pos + 1);
-    }
-
-    if (urlString.endsWith(QLatin1Char('/'))) {
-      urlEnd = urlString.left(urlString.size() - 1);
-    }
-
-    QString selector("img[src$=\"%1\"], iframe[src$=\"%1\"],embed[src$=\"%1\"]");
-    QWebElementCollection elements = docElement.findAll(selector.arg(urlEnd));
-
-    foreach (QWebElement element, elements) {
-      QString src = element.attribute("src");
-      src.remove(QLatin1String("../"));
-
-      if (urlString.contains(src)) {
-        element.setStyleProperty("display", "none");
-      }
-    }
-  }
-
-  // Apply domain-specific element hiding rules
-  QString elementHiding = manager->elementHidingRulesForDomain(mainFrame()->url());
-  if (elementHiding.isEmpty()) {
-    return;
-  }
-
-  elementHiding.append(QLatin1String("\n</style>"));
-
-  QWebElement bodyElement = docElement.findFirst("body");
-  bodyElement.appendInside("<style type=\"text/css\">\n/* AdBlock */\n" + elementHiding);
-
-  // When hiding some elements, scroll position of page will change
-  // If user loaded anchor link in background tab (and didn't show it yet), fix the scroll position
-  if (view() && !view()->isVisible() && !mainFrame()->url().fragment().isEmpty()) {
-    mainFrame()->scrollToAnchor(mainFrame()->url().fragment());
-  }
-#endif
 }
 
 void WebPage::slotFullScreenRequested(QWebEngineFullScreenRequest fullScreenRequest)

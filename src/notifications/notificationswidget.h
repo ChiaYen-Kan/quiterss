@@ -50,7 +50,7 @@ signals:
 protected:
   void showEvent(QShowEvent*);
   bool eventFilter(QObject *obj, QEvent *event);
-  void enterEvent(QEvent*);
+  void enterEvent(QEnterEvent*);
   void leaveEvent(QEvent*);
 
 private slots:

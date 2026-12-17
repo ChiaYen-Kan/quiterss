@@ -21,7 +21,7 @@
 #include <QWebEngineView>
 #include <QWebEngineHistory>
 #include <QWebEnginePage>
-#include <QWebEngineFrame>
+//#include <QWebEngineFrame>
 
 #define LEFT_BUTTON 0
 #define MIDDLE_BUTTON 1
@@ -41,32 +41,18 @@ public:
   int buttonClick_;
 
   bool isLoading() { return isLoading_; }
-  bool hasRss() { return hasRss_; }
 
-signals:
-  void showContextMenu(const QPoint &);
-  void signalGoHome();
-  void rssChanged(bool);
+  //QWebEngineView *createWindow(QWebEnginePage::WebWindowType type);
 
 protected:
-  virtual void mousePressEvent(QMouseEvent*);
-  virtual void mouseReleaseEvent(QMouseEvent*);
-  virtual void wheelEvent(QWheelEvent*);
-  void mouseMoveEvent(QMouseEvent* event);
 
 private slots:
   void slotLoadStarted();
   void slotLoadProgress(int value);
   void slotLoadFinished();
-  void checkRss();
 
 private:
   bool isLoading_;
-  bool rssChecked_;
-  bool hasRss_;
-  int posX_;
-  QPoint dragStartPos_;
-
 };
 
 #endif // WEBVIEW_H

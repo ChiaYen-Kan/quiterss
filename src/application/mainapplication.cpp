@@ -22,11 +22,14 @@
 #include "database.h"
 #include "globals.h"
 #include "networkmanager.h"
-#include "adblockmanager.h"
 #include "settings.h"
 #include "splashscreen.h"
 #include "updatefeeds.h"
 #include "VersionNo.h"
+
+#if defined(Q_OS_WIN)
+#include <windows.h>
+#endif
 
 MainApplication::MainApplication(int &argc, char **argv)
   : QtSingleApplication(argc, argv)
@@ -564,8 +567,6 @@ QUrl MainApplication::userStyleSheet(const QString &filePath) const
 #endif
   userStyle += QString("::selection {background: %1; color: %2;} ").arg(highlightColor, highlightedTextColor);
 #endif
-
-  userStyle += AdBlockManager::instance()->elementHidingRules();
 
   QFile file(filePath);
   if (!filePath.isEmpty() && file.open(QFile::ReadOnly)) {
