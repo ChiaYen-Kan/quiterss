@@ -63,7 +63,7 @@ bool WebPage::acceptNavigationRequest(QUrl const &url, QWebEnginePage::Navigatio
 
   if (type == QWebEnginePage::NavigationTypeLinkClicked)
   {
-    QTimer::singleShot(500, this, [=]() {
+    QTimer::singleShot(500, this, [this, url]() {
       emit linkClicked(url);
     });
 
