@@ -77,7 +77,6 @@ QWebEnginePage *WebPage::createWindow(WebWindowType type)
 {
   Q_UNUSED(type);
 
-  auto p = this->parent();
   auto page = new WebPage(this);
   page->isDummyPage = true;
 
@@ -85,7 +84,6 @@ QWebEnginePage *WebPage::createWindow(WebWindowType type)
      emit linkClicked(url);
      page->deleteLater();
    });
-
 
   return page;
 }
