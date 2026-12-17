@@ -160,7 +160,7 @@ bool NewsHeader::eventFilter(QObject *obj, QEvent *event)
     if (hoverEvent->position().x() >= width() - buttonColumnView_->width()) {
       if ((event->type() == QEvent::HoverMove) && !(QApplication::mouseButtons() & Qt::LeftButton)) {
         QHoverEvent* pe =
-            new QHoverEvent(QEvent::HoverLeave, hoverEvent->oldPos(), hoverEvent->pos());
+            new QHoverEvent(QEvent::HoverLeave, hoverEvent->oldPos(), hoverEvent->position());
         QApplication::sendEvent(this, pe);
       }
       return true;
