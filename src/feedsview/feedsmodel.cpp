@@ -166,7 +166,7 @@ QVariant FeedsModel::data(const QModelIndex &index, int role) const
 
       if (!strDate.isNull()) {
         QDateTime dtLocalTime = QDateTime::currentDateTime();
-        QDateTime dtUTC = QDateTime(dtLocalTime.date(), dtLocalTime.time(), Qt::UTC);
+        QDateTime dtUTC = QDateTime(dtLocalTime.date(), dtLocalTime.time(), QTimeZone::UTC);
         int nTimeShift = dtLocalTime.secsTo(dtUTC);
 
         QDateTime dt = QDateTime::fromString(strDate, Qt::ISODate);
