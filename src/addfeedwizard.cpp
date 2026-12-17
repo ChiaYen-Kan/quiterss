@@ -462,14 +462,17 @@ void AddFeedWizard::getUrlDone(int result, int feedId, QString feedUrlStr,
 {
   if (!data.isEmpty()) {
     bool isFeed = false;
-    QString errorStr;
-    int errorLine;
-    int errorColumn;
+
     QDomDocument doc("parseDoc");
-    if (!doc.setContent(data, false, &errorStr, &errorLine, &errorColumn)) {
-      qWarning() << QString("Parse data error (1): url %1, id %2, line %3, column %4: %5").
-                    arg(feedUrlStr).arg(feedId).
-                    arg(errorLine).arg(errorColumn).arg(errorStr);
+
+    QDomDocument::ParseOptions options;
+    const QDomDocument::ParseResult parseResult = doc.setContent(data, options);
+    if (!parseResult) {
+      qWarning() << QString("Parse data error (1): url %1, id %2, line %3, column %4: %5")
+          .arg(feedUrlStr).arg(feedId)
+          .arg(parseResult.errorLine)
+          .arg(parseResult.errorColumn)
+          .arg(parseResult.errorMessage);
     } else {
       QDomElement docElem = doc.documentElement();
       if ((docElem.tagName() == "rss") || (docElem.tagName() == "feed") ||
