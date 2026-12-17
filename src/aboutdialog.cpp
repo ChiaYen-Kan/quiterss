@@ -74,7 +74,7 @@ AboutDialog::AboutDialog(const QString &lang, QWidget *parent) :
   authorsTextEdit->setReadOnly(true);
   QFile file;
   file.setFileName(":/file/AUTHORS");
-  file.open(QFile::ReadOnly);
+  (void) file.open(QFile::ReadOnly);
   authorsTextEdit->setText(QString::fromUtf8(file.readAll()));
   file.close();
 
@@ -89,7 +89,7 @@ AboutDialog::AboutDialog(const QString &lang, QWidget *parent) :
     file.setFileName(":/file/HISTORY_RU");
   else
     file.setFileName(":/file/HISTORY_EN");
-  file.open(QFile::ReadOnly);
+  (void) file.open(QFile::ReadOnly);
   historyTextBrowser->setHtml(QString::fromUtf8(file.readAll()));
   file.close();
 
@@ -101,7 +101,7 @@ AboutDialog::AboutDialog(const QString &lang, QWidget *parent) :
   QTextEdit *licenseTextEdit = new QTextEdit();
   licenseTextEdit->setReadOnly(true);
   file.setFileName(":/file/COPYING");
-  file.open(QFile::ReadOnly);
+  (void) file.open(QFile::ReadOnly);
   QString str = QString(QString::fromUtf8(file.readAll())).section("-----", 1, 1);
   licenseTextEdit->setText(str);
   file.close();
