@@ -103,7 +103,10 @@ void ParseObject::slotParse(const QByteArray &xmlData, const int &feedId,
 {
   if (mainApp->isSaveDataLastFeed()) {
     QFile file(mainApp->dataDir()  + "/lastfeed.dat");
-    file.open(QIODevice::WriteOnly);
+    if (!file.open(QIODevice::WriteOnly))
+    {
+      return;
+    }
     file.write(xmlData);
     file.close();
   }
@@ -158,9 +161,6 @@ void ParseObject::slotParse(const QByteArray &xmlData, const int &feedId,
   QString convertData(xmlData);
   QString feedType;
   QDomDocument doc;
-  QString errorStr;
-  int errorLine;
-  int errorColumn;
 
   QzRegExp rx("encoding=\"([^\"]+)", Qt::CaseInsensitive);
   int pos = rx.indexIn(xmlData);
@@ -212,10 +212,15 @@ void ParseObject::slotParse(const QByteArray &xmlData, const int &feedId,
     }
   }
 
-  if (!doc.setContent(convertData, false, &errorStr, &errorLine, &errorColumn)) {
-    qWarning() << QString("Parse data error (2): url %1, id %2, line %3, column %4: %5").
-                  arg(feedUrl).arg(parseFeedId_).
-                  arg(errorLine).arg(errorColumn).arg(errorStr);
+  QDomDocument::ParseOptions options;
+  const QDomDocument::ParseResult parseResult = doc.setContent(QAnyStringView(convertData), options);
+  if (!parseResult) {
+    qWarning() << QString("Parse data error (2): url %1, id %2, line %3, column %4: %5")
+        .arg(feedUrl)
+        .arg(parseFeedId_)
+        .arg(parseResult.errorLine)
+        .arg(parseResult.errorColumn)
+        .arg(parseResult.errorMessage);
   } else {
     QDomElement rootElem = doc.documentElement();
     feedType = rootElem.tagName();
