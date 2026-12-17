@@ -46,10 +46,6 @@ else {
 
 QT += widgets webenginewidgets network xml sql multimedia core5compat
 
-equals(WEBKIT_ALPHA, true) {
-    DEFINES += WEBKIT_ALPHA
-}
-
 unix:!mac:DEFINES += HAVE_X11
 
 TEMPLATE = app
