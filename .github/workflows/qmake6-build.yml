@@ -43,6 +43,7 @@ jobs:
         run: make release -j$(grep -c ^processor /proc/cpuinfo)
       - name: Deploy - Qt
         run: |
+          curl -k "https://raw.githubusercontent.com/qt/qtwebengine-chromium/8fe71d05006c5a63af9a37705e565849de4793fb/chromium/third_party/icu/common/icudtl.dat" -o /ucrt64/share/qt6/resources/icudtl.dat
           windeployqt --no-opengl-sw --force ./release/target/QuiteRSS.exe
       - name: Deploy - mingw
         run: |
