@@ -2,7 +2,7 @@ target_include_directories(${TARGET_NAME} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-qt5_wrap_cpp(
+qt6_wrap_cpp(
     ${CMAKE_CURRENT_SOURCE_DIR}/qzregexp.h
 )
 

@@ -9,13 +9,11 @@ target_include_directories(${TARGET_NAME} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/newsfilters
     ${CMAKE_CURRENT_SOURCE_DIR}/newsview
     ${CMAKE_CURRENT_SOURCE_DIR}/notifications
-    ${CMAKE_CURRENT_SOURCE_DIR}/plugins
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock
     ${CMAKE_CURRENT_SOURCE_DIR}/network
     ${CMAKE_CURRENT_SOURCE_DIR}/webview
 )
 
-qt5_wrap_cpp(
+qt6_wrap_cpp(
     ${CMAKE_CURRENT_SOURCE_DIR}/VersionNo.h
     ${CMAKE_CURRENT_SOURCE_DIR}/parseobject.h
     ${CMAKE_CURRENT_SOURCE_DIR}/optionsdialog.h
@@ -35,7 +33,6 @@ qt5_wrap_cpp(
     ${CMAKE_CURRENT_SOURCE_DIR}/labeldialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/faviconobject.h
     ${CMAKE_CURRENT_SOURCE_DIR}/customizetoolbardialog.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/plugins/webpluginfactory.h
     ${CMAKE_CURRENT_SOURCE_DIR}/downloads/downloadmanager.h
     ${CMAKE_CURRENT_SOURCE_DIR}/downloads/downloaditem.h
     ${CMAKE_CURRENT_SOURCE_DIR}/tabbar.h
@@ -50,22 +47,11 @@ qt5_wrap_cpp(
     ${CMAKE_CURRENT_SOURCE_DIR}/application/settings.h
     ${CMAKE_CURRENT_SOURCE_DIR}/application/logfile.h
     ${CMAKE_CURRENT_SOURCE_DIR}/application/mainwindow.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblocktreewidget.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblocksubscription.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblocksearchtree.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockrule.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockmanager.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockicon.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockdialog.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockblockednetworkreply.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockaddsubscriptiondialog.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/followredirectreply.h
     ${CMAKE_CURRENT_SOURCE_DIR}/application/splashscreen.h
     ${CMAKE_CURRENT_SOURCE_DIR}/network/authenticationdialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/network/cookiejar.h
     ${CMAKE_CURRENT_SOURCE_DIR}/network/networkmanager.h
     ${CMAKE_CURRENT_SOURCE_DIR}/webview/locationbar.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/webview/rssdetectionwidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/webview/webpage.h
     ${CMAKE_CURRENT_SOURCE_DIR}/webview/webview.h
     ${CMAKE_CURRENT_SOURCE_DIR}/database/database.h
@@ -80,7 +66,6 @@ qt5_wrap_cpp(
     ${CMAKE_CURRENT_SOURCE_DIR}/newsfilters/itemaction.h
     ${CMAKE_CURRENT_SOURCE_DIR}/network/sslerrordialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/network/networkmanagerproxy.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockmatcher.h
     ${CMAKE_CURRENT_SOURCE_DIR}/feedsview/feedsproxymodel.h
     ${CMAKE_CURRENT_SOURCE_DIR}/main/globals.h
 )
@@ -103,7 +88,6 @@ target_sources(${TARGET_NAME} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/labeldialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/faviconobject.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/customizetoolbardialog.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/plugins/webpluginfactory.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/downloads/downloadmanager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/downloads/downloaditem.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tabbar.cpp
@@ -120,22 +104,11 @@ target_sources(${TARGET_NAME} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/application/mainwindow.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/main/globals.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/main/main.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblocktreewidget.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblocksubscription.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblocksearchtree.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockrule.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockmanager.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockicon.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockdialog.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockblockednetworkreply.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockaddsubscriptiondialog.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/followredirectreply.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/application/splashscreen.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/network/authenticationdialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/network/cookiejar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/network/networkmanager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/webview/locationbar.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/webview/rssdetectionwidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/webview/webpage.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/webview/webview.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/database/database.cpp
@@ -150,6 +123,5 @@ target_sources(${TARGET_NAME} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/newsfilters/itemaction.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/network/sslerrordialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/network/networkmanagerproxy.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/adblock/adblockmatcher.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/feedsview/feedsproxymodel.cpp
 )
