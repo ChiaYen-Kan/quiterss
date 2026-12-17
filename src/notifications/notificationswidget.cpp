@@ -434,7 +434,7 @@ bool NotificationWidget::eventFilter(QObject *obj, QEvent *event)
   }
 }
 
-void NotificationWidget::enterEvent(QEvent*)
+void NotificationWidget::enterEvent(QEnterEvent*)
 {
   showTimer_->stop();
 }

@@ -21,8 +21,6 @@
 #include "mainapplication.h"
 #include "database.h"
 #include "aboutdialog.h"
-#include "adblockmanager.h"
-#include "adblockicon.h"
 #include "addfeedwizard.h"
 #include "addfolderdialog.h"
 #include "cleanupwizard.h"
@@ -595,9 +593,6 @@ void MainWindow::createStatusBar()
   stopUpdateButton_->move(progressBar_->rect().right() - stopUpdateButton_->sizeHint().width(),
                           progressBar_->rect().top());
 
-
-  adblockIcon_ = new AdBlockIcon(this);
-
   QToolButton *loadImagesButton = new QToolButton(this);
   loadImagesButton->setFocusPolicy(Qt::NoFocus);
   loadImagesButton->setIconSize(QSize(16,16));
@@ -618,7 +613,6 @@ void MainWindow::createStatusBar()
   statusAll_ = new QLabel(this);
   statusAll_->hide();
   statusBar()->addPermanentWidget(statusAll_);
-  statusBar()->addPermanentWidget(adblockIcon_);
   statusBar()->addPermanentWidget(loadImagesButton);
   statusBar()->addPermanentWidget(fullScreenButton);
   statusBar()->setVisible(true);
@@ -1727,7 +1721,6 @@ void MainWindow::createMenu()
   browserMenu_->addSeparator();
   browserMenu_->addAction(savePageAsAct_);
   browserMenu_->addSeparator();
-  browserMenu_->addAction(tr("&AdBlock"), AdBlockManager::instance(), SLOT(showDialog()));
 
   toolsMenu_ = new QMenu(this);
   toolsMenu_->addAction(showDownloadManagerAct_);
@@ -2174,8 +2167,6 @@ void MainWindow::loadSettings()
     categoriesTree_->expandAll();
 
   showMenuBar();
-
-  adblockIcon_->setEnabled(settings.value("AdBlock/enabled", true).toBool());
 }
 
 /** @brief Save settings in ini-file
@@ -2389,7 +2380,6 @@ void MainWindow::saveSettings()
                     newsFilterGroup_->checkedAction()->objectName());
 
   mainApp->cookieJar()->saveCookies();
-  AdBlockManager::instance()->save();
 }
 
 void MainWindow::showMainMenu()
@@ -5008,7 +4998,6 @@ void MainWindow::retranslateStrings()
   }
   findFeeds_->retranslateStrings();
   mainApp->downloadManager()->retranslateStrings();
-  adblockIcon_->retranslateStrings();
   QApplication::translate("AdBlockCustomList", "Custom Rules");
 
 
@@ -7445,37 +7434,28 @@ void MainWindow::slotSavePageAs()
   fileName = QDir::toNativeSeparators(QDir::homePath() + "/" + fileName);
   fileName = QFileDialog::getSaveFileName(this, tr("Save As"),
                                           fileName,
-                                          QString(tr("HTML-Files (*.%1)") + ";;" + tr("Text files (*.%2)"))
-                                          .arg("html").arg("txt"));
+                                          QString(tr("HTML-Files (*.%1)")).arg("html"));
   if (fileName.isNull()) return;
 
-  QFile file(fileName);
-  if (!file.open(QIODevice::WriteOnly)) {
-    statusBar()->showMessage(tr("Save As: can't open a file"), 3000);
-    return;
-  }
-  QFileInfo fileInfo(fileName);
-  if (fileInfo.suffix() == "txt") {
-    // file.write(currentNewsTab->webView_->page()->mainFrame()->toPlainText().toUtf8());
-    currentNewsTab->webView_->page()->mainFrame().runJavaScript(QString("document.body.innerText"),
-                                                [&](QVariant v){
-                                                    file.write(v.toString().toUtf8());
-                                                });
-  } else {
-      currentNewsTab->webView_->page()->mainFrame().runJavaScript(QString("document.body.innerHTML"),
-                                                  [&](QVariant v){
-                                                      QString html = v.toString();
-                                                      QzRegExp reg("news_descriptions", Qt::CaseInsensitive);
-                                                      html = html.replace(reg, title);
-                                                      reg.setPattern("<img class=\"quiterss-img\"[^>]+\\>");
-                                                      html = html.remove(reg);
-                                                      QTextCodec *codec = QTextCodec::codecForHtml(html.toUtf8(),
-                                                                                                   QTextCodec::codecForName("UTF-8"));
-                                                      file.write(codec->fromUnicode(html));
-                                                  });
+  auto page = currentNewsTab->webView_->page();
+  page->runJavaScript(QStringLiteral("document.documentElement.outerHTML"), [statusBar = statusBar(), fileName, title](const QVariant &result) {
 
-  }
-  file.close();
+    QFile file(fileName);
+    if (!file.open(QIODevice::WriteOnly)) {
+      statusBar->showMessage(tr("Save As: can't open a file"), 3000);
+      return;
+    }
+
+    QString html = result.toString();
+    QzRegExp reg("news_descriptions", Qt::CaseInsensitive);
+    html = html.replace(reg, title);
+    reg.setPattern("<img class=\"quiterss-img\"[^>]+\\>");
+    html = html.remove(reg);
+    QTextCodec *codec = QTextCodec::codecForHtml(html.toUtf8(),
+                                                 QTextCodec::codecForName("UTF-8"));
+    file.write(codec->fromUnicode(html));
+    file.close();
+  });
 }
 
 void MainWindow::slotSavePageAsDescript()

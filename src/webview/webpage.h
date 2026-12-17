@@ -23,66 +23,33 @@
 #include <QWebEnginePage>
 #include <QSslCertificate>
 
-class NetworkManagerProxy;
-class AdBlockRule;
-
 class WebPage : public QWebEnginePage
 {
   Q_OBJECT
 public:
-  struct AdBlockedEntry {
-    const AdBlockRule* rule;
-    QUrl url;
-
-    bool operator==(const AdBlockedEntry &other) const {
-      return (this->rule == other.rule && this->url == other.url);
-    }
-  };
-
   explicit WebPage(QObject *parent);
   ~WebPage();
 
   void disconnectObjects();
 
-  bool acceptNavigationRequest(QWebEngineFrame *frame,
-                               const QNetworkRequest &request,
-                               NavigationType type);
-  void populateNetworkRequest(QNetworkRequest &request);
+  virtual bool acceptNavigationRequest(QUrl const &url, QWebEnginePage::NavigationType type, bool isMainFrame);
 
-  void scheduleAdjustPage();
   bool isLoading() const;
 
-  static bool isPointerSafeToUse(WebPage* page);
-  void addAdBlockRule(const AdBlockRule* rule, const QUrl &url);
-  QVector<AdBlockedEntry> adBlockedEntries() const;
-
-  void addRejectedCerts(const QList<QSslCertificate> &certs);
-  bool containsRejectedCerts(const QList<QSslCertificate> &certs);
+signals:
+  void linkClicked(QUrl);
 
 protected slots:
-  QWebEnginePage *createWindow(WebWindowType type);
-  void handleUnsupportedContent(QNetworkReply* reply);
+  QWebEnginePage *createWindow(QWebEnginePage::WebWindowType type);
 
 private slots:
   void progress(int prog);
   void finished();
-  void downloadRequested(const QNetworkRequest &request);
-  void cleanBlockedObjects();
-  void urlChanged(const QUrl &url);
   void slotFullScreenRequested(QWebEngineFullScreenRequest fullScreenRequest);
 
 private:
-  NetworkManagerProxy *networkManagerProxy_;
-
-  QWebEnginePage::NavigationType lastRequestType_;
-  QUrl lastRequestUrl_;
-
-  bool adjustingScheduled_;
-  static QList<WebPage*> livingPages_;
-  QVector<AdBlockedEntry> adBlockedEntries_;
-
   int loadProgress_;
-
+  bool isDummyPage = false;
 };
 
 #endif // WEBPAGE_H

@@ -31,10 +31,8 @@ public:
 
 public slots:
   void updateTextMargins();
-  void showRssIcon(bool show);
 
 private slots:
-  void rssIconClicked();
 
 private:
   void mouseReleaseEvent(QMouseEvent*);
@@ -43,8 +41,6 @@ private:
   WebView *view_;
   bool focus_;
   QWidget *rightWidget_;
-  QToolButton *rssButton_;
-
 };
 
 #endif // LOCATIONBAR_H

@@ -16,7 +16,6 @@
 * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 * =========================================================================== */
 #include "locationbar.h"
-#include "rssdetectionwidget.h"
 
 #include <QEvent>
 #include <QLayout>
@@ -38,22 +37,8 @@ LocationBar::LocationBar(WebView *view, QWidget *parent)
   QHBoxLayout *rightLayout = new QHBoxLayout(rightWidget_);
   rightLayout->setContentsMargins(0, 0, 2, 0);
 
-  rssButton_ = new QToolButton(this);
-  rssButton_->setToolTip("RSS");
-  rssButton_->setFocusPolicy(Qt::NoFocus);
-  rssButton_->setCursor(Qt::ArrowCursor);
-  rssButton_->setFocusPolicy(Qt::ClickFocus);
-  rssButton_->setStyleSheet("QToolButton { border: none; padding: 0px; }");
-  QPixmap pixmap(":/images/feed");
-  rssButton_->setIcon(QIcon(pixmap));
-  rightLayout->addWidget(rssButton_, 0, Qt::AlignVCenter | Qt::AlignRight);
-
   mainLayout->addStretch(1);
   mainLayout->addWidget(rightWidget_, 0, Qt::AlignVCenter | Qt::AlignRight);
-
-  rssButton_->hide();
-
-  connect(rssButton_, SIGNAL(clicked()), this, SLOT(rssIconClicked()));
 }
 
 void LocationBar::mouseReleaseEvent(QMouseEvent *event)
@@ -78,17 +63,4 @@ void LocationBar::updateTextMargins()
   int top = 0;
   int bottom = 0;
   setTextMargins(left, top, right, bottom);
-}
-
-void LocationBar::showRssIcon(bool show)
-{
-  rssButton_->setVisible(show);
-
-  updateTextMargins();
-}
-
-void LocationBar::rssIconClicked()
-{
-  RSSDetectionWidget *rssWidget = new RSSDetectionWidget(view_, parentWidget());
-  rssWidget->showAt(parentWidget());
 }

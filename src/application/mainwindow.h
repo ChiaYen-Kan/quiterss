@@ -239,8 +239,6 @@ public:
   bool closeNotify_;
   QList<int> idFeedsNotifyList_;
 
-  AdBlockIcon *adBlockIcon() { return adblockIcon_; }
-
   void webViewFullScreen(bool on);
 
 public slots:
@@ -720,8 +718,6 @@ private:
   bool recountCategoryCountsOn_;
 
   OptionsDialog *optionsDialog_;
-
-  AdBlockIcon* adblockIcon_;
 
 };
 

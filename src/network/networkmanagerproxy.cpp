@@ -72,11 +72,6 @@ QNetworkReply* NetworkManagerProxy::createRequest(QNetworkAccessManager::Operati
                                                   const QNetworkRequest &request,
                                                   QIODevice* outgoingData)
 {
-  if (page_) {
-    QNetworkRequest pageRequest = request;
-    page_->populateNetworkRequest(pageRequest);
-    return mainApp->networkManager()->createRequest(op, pageRequest, outgoingData);
-  }
   return QNetworkAccessManager::createRequest(op, request, outgoingData);
 }
 
