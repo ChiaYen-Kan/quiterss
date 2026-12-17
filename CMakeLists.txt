@@ -43,19 +43,20 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # find pacakge
-set(QT5_MIN_VERSION 5.15.0)
-find_package(Qt5 REQUIRED COMPONENTS
+set(QT6_MIN_VERSION 5.15.0)
+find_package(Qt6 REQUIRED COMPONENTS
     Core
     Gui
     Widgets
     Sql
     Multimedia
     Xml
+    WebEngineWidgets
+    Core5Compat
 )
-find_package(Qt5WebKitWidgets REQUIRED)
-find_package(Qt5LinguistTools REQUIRED)
+find_package(Qt6LinguistTools REQUIRED)
 find_package(SQLite3 REQUIRED)
-find_package(Qt5 COMPONENTS LinguistTools REQUIRED)
+find_package(Qt6 COMPONENTS LinguistTools REQUIRED)
 
 # complier and linker flags
 add_compile_options(-Wall -Wextra)
@@ -89,8 +90,8 @@ target_link_libraries(${TARGET_NAME}
     Qt::Sql
     Qt::Multimedia
     Qt::Xml
-    Qt5::WebKit
-    Qt5::WebKitWidgets
+    Qt::WebEngineWidgets
+    Qt6::Core5Compat
     SQLite3
 )
 
@@ -148,11 +149,12 @@ foreach(ts ${LANG_TS})
     add_custom_command(
         POST_BUILD
         TARGET ${TARGET_NAME}
-        COMMAND lrelease-qt5 ${CMAKE_CURRENT_SOURCE_DIR}/lang/${ts}.ts -qm ${CMAKE_CURRENT_BINARY_DIR}/lang/${ts}.qm
+        COMMAND lrelease ${CMAKE_CURRENT_SOURCE_DIR}/lang/${ts}.ts -qm ${CMAKE_CURRENT_BINARY_DIR}/lang/${ts}.qm
     )
 endforeach(ts)
 
 #  source code
+include_directories(3rdparty)
 add_subdirectory(3rdparty/qtsingleapplication)
 add_subdirectory(3rdparty/qupzilla)
 add_subdirectory(3rdparty/qftp)
