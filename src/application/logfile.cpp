@@ -47,7 +47,10 @@ void LogFile::msgHandler(QtMsgType type, const QMessageLogContext &, const QStri
     openMode |= QIODevice::Append;
   }
 
-  file.open(openMode);
+  if (!file.open(openMode))
+  {
+    return;
+  }
 
   QTextStream stream;
   stream.setDevice(&file);

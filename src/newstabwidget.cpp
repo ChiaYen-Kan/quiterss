@@ -238,23 +238,23 @@ void NewsTabWidget::createNewsList()
 
   QFile htmlFile;
   htmlFile.setFileName(":/html/newspaper_head");
-  htmlFile.open(QFile::ReadOnly);
+  (void) htmlFile.open(QFile::ReadOnly);
   newspaperHeadHtml_ = QString::fromUtf8(htmlFile.readAll());
   htmlFile.close();
   htmlFile.setFileName(":/html/newspaper_description");
-  htmlFile.open(QFile::ReadOnly);
+  (void) htmlFile.open(QFile::ReadOnly);
   newspaperHtml_ = QString::fromUtf8(htmlFile.readAll());
   htmlFile.close();
   htmlFile.setFileName(":/html/newspaper_description_rtl");
-  htmlFile.open(QFile::ReadOnly);
+  (void) htmlFile.open(QFile::ReadOnly);
   newspaperHtmlRtl_ = QString::fromUtf8(htmlFile.readAll());
   htmlFile.close();
   htmlFile.setFileName(":/html/description");
-  htmlFile.open(QFile::ReadOnly);
+  (void) htmlFile.open(QFile::ReadOnly);
   htmlString_ = QString::fromUtf8(htmlFile.readAll());
   htmlFile.close();
   htmlFile.setFileName(":/html/description_rtl");
-  htmlFile.open(QFile::ReadOnly);
+  (void) htmlFile.open(QFile::ReadOnly);
   htmlRtlString_ = QString::fromUtf8(htmlFile.readAll());
   htmlFile.close();
 
@@ -499,7 +499,7 @@ void NewsTabWidget::setSettings(bool init, bool newTab)
       QFile file(styleSheetNews);
       if (!file.open(QFile::ReadOnly)) {
         file.setFileName(":/style/newsStyle");
-        file.open(QFile::ReadOnly);
+        (void) file.open(QFile::ReadOnly);
       }
       cssString_ = QString::fromUtf8(file.readAll()).
           arg(mainWindow_->newsTextFontFamily_).
@@ -518,12 +518,12 @@ void NewsTabWidget::setSettings(bool init, bool newTab)
       file.close();
 
       file.setFileName(":/html/audioplayer");
-      file.open(QFile::ReadOnly);
+      (void) file.open(QFile::ReadOnly);
       audioPlayerHtml_ = QString::fromUtf8(file.readAll());
       file.close();
 
       file.setFileName(":/html/videoplayer");
-      file.open(QFile::ReadOnly);
+      (void) file.open(QFile::ReadOnly);
       videoPlayerHtml_ = QString::fromUtf8(file.readAll());
       file.close();
     }

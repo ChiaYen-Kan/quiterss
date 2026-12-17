@@ -6013,7 +6013,7 @@ void MainWindow::setStyleApp(QAction *pAct)
   QFile file(fileName);
   if (!file.open(QFile::ReadOnly)) {
     file.setFileName(":/style/systemStyle");
-    file.open(QFile::ReadOnly);
+    (void) file.open(QFile::ReadOnly);
   }
   qApp->setStyleSheet(QLatin1String(file.readAll()));
   file.close();

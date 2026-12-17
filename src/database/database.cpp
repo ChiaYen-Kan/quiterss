@@ -411,7 +411,7 @@ void Database::createLabels(QSqlDatabase &db)
     q.bindValue(":name", MainWindow::nameLabels().at(i));
 
     QFile file(QString(":/images/label_%1").arg(i+1));
-    file.open(QFile::ReadOnly);
+    (void) file.open(QFile::ReadOnly);
     q.bindValue(":image", file.readAll());
     file.close();
 

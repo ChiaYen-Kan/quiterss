@@ -366,7 +366,7 @@ void MainApplication::setStyleApplication()
   QFile file(fileName);
   if (!file.open(QFile::ReadOnly)) {
     file.setFileName(":/style/systemStyle");
-    file.open(QFile::ReadOnly);
+    (void) file.open(QFile::ReadOnly);
   }
   setStyleSheet(QLatin1String(file.readAll()));
   file.close();
@@ -379,7 +379,7 @@ void MainApplication::setTranslateApplication()
   if (!translator_)
     translator_ = new QTranslator(this);
   removeTranslator(translator_);
-  translator_->load(resourcesDir() + QString("/lang/quiterss_%1").arg(langFileName_));
+  (void) translator_->load(resourcesDir() + QString("/lang/quiterss_%1").arg(langFileName_));
   installTranslator(translator_);
 
   if (!qt_translator_)
@@ -388,7 +388,7 @@ void MainApplication::setTranslateApplication()
 #if defined(HAVE_X11)
   qt_translator_->load(QLibraryInfo::location (QLibraryInfo::TranslationsPath) + "/qtbase_" + langFileName_);
 #elif defined(Q_OS_WIN)
-  qt_translator_->load(resourcesDir() + "/translations/qt_" + langFileName_);
+  (void) qt_translator_->load(resourcesDir() + "/translations/qt_" + langFileName_);
 #else
   qt_translator_->load(resourcesDir() + "/lang/qtbase_" + langFileName_);
 #endif
