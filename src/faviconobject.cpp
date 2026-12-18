@@ -226,11 +226,16 @@ void FaviconObject::finished(QNetworkReply *reply)
     qCritical() << "Request Url error: " << reply->url().toString() << reply->errorString();
   }
 
-  int replyIndex = requestUrl_.indexOf(reply->url());
+  int replyIndex = networkReply_.indexOf(reply);
   if (replyIndex >= 0) {
     requestUrl_.removeAt(replyIndex);
     networkReply_.removeAt(replyIndex);
   }
+  else
+  {
+    qWarning() << __PRETTY_FUNCTION__ << "Can't find reply in list";
+  }
+
   reply->abort();
   reply->deleteLater();
 }
