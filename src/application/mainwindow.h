@@ -102,16 +102,12 @@ public:
   NewsTabWidget *currentNewsTab;
 
   QAction *newsToolbarToggle_;
-  QAction *browserToolbarToggle_;
   QAction *webWidgetVisibleAct_;
   QAction *categoriesPanelToggle_;
   QAction *statusBarToggle_;
   QAction *newsFilter_;
   QAction *openDescriptionNewsAct_;
-  QAction *openInBrowserAct_;
   QAction *openInExternalBrowserAct_;
-  QAction *openNewsNewTabAct_;
-  QAction *openNewsBackgroundTabAct_;
   QAction *markNewsRead_;
   QAction *markAllNewsRead_;
   QAction *markStarAct_;
@@ -143,9 +139,6 @@ public:
   QAction *closeOtherTabsAct_;
   QAction *closeAllTabsAct_;
   QAction *settingPageLabelsAct_;
-  QAction *backWebPageAct_;
-  QAction *forwardWebPageAct_;
-  QAction *reloadWebPageAct_;
 
   QActionGroup *newsFilterGroup_;
   QActionGroup *newsLabelGroup_;
@@ -271,7 +264,6 @@ public slots:
   void slotUpdateStatus(int feedId, bool changed = true);
   void setNewsFilter(QAction*, bool clicked = true);
   void slotCloseTab(int index);
-  QWebEnginePage *createWebTab(QUrl url = QUrl());
   void feedsModelReload(bool checkFilter = false);
   void setStatusFeed(int feedId, QString status);
 
@@ -361,10 +353,7 @@ private slots:
   void deleteNews();
   void deleteAllNewsList();
   void restoreNews();
-  void openInBrowserNews();
   void openInExternalBrowserNews();
-  void slotOpenNewsNewTab();
-  void slotOpenNewsBackgroundTab();
   void slotCopyLinkNews();
   void slotShowLabelsMenu();
   void slotPageUpWebView();

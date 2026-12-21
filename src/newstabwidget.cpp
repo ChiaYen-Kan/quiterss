@@ -83,25 +83,19 @@ NewsTabWidget::NewsTabWidget(QWidget *parent, TabType type, int feedId, int feed
   }
 
   if (type_ != TabTypeDownloads) {
-    if (type_ != TabTypeWeb) {
-      createNewsList();
-    } else {
-      autoLoadImages_ = mainWindow_->autoLoadImages_;
-    }
+    createNewsList();
     createWebWidget();
 
-    if (type_ != TabTypeWeb) {
-      newsTabWidgetSplitter_ = new QSplitter(this);
-      newsTabWidgetSplitter_->setObjectName("newsTabWidgetSplitter");
+    newsTabWidgetSplitter_ = new QSplitter(this);
+    newsTabWidgetSplitter_->setObjectName("newsTabWidgetSplitter");
 
-      if ((mainWindow_->browserPosition_ == TOP_POSITION) ||
-          (mainWindow_->browserPosition_ == LEFT_POSITION)) {
-        newsTabWidgetSplitter_->addWidget(webWidget_);
-        newsTabWidgetSplitter_->addWidget(newsWidget_);
-      } else {
-        newsTabWidgetSplitter_->addWidget(newsWidget_);
-        newsTabWidgetSplitter_->addWidget(webWidget_);
-      }
+    if ((mainWindow_->browserPosition_ == TOP_POSITION) ||
+        (mainWindow_->browserPosition_ == LEFT_POSITION)) {
+      newsTabWidgetSplitter_->addWidget(webWidget_);
+      newsTabWidgetSplitter_->addWidget(newsWidget_);
+    } else {
+      newsTabWidgetSplitter_->addWidget(newsWidget_);
+      newsTabWidgetSplitter_->addWidget(webWidget_);
     }
   }
 
@@ -110,13 +104,11 @@ NewsTabWidget::NewsTabWidget(QWidget *parent, TabType type, int feedId, int feed
   layout->setSpacing(0);
   if (type_ == TabTypeDownloads)
     layout->addWidget(mainApp->downloadManager());
-  else if (type_ != TabTypeWeb)
-    layout->addWidget(newsTabWidgetSplitter_);
   else
-    layout->addWidget(webWidget_);
+    layout->addWidget(newsTabWidgetSplitter_);
   setLayout(layout);
 
-  if (type_ < TabTypeWeb) {
+  if (type_ <= TabTypeLabel) {
     newsTabWidgetSplitter_->setHandleWidth(1);
 
     if ((mainWindow_->browserPosition_ == RIGHT_POSITION) ||
@@ -312,9 +304,7 @@ void NewsTabWidget::showContextMenuNews(const QPoint &pos)
   QMenu menu;
   menu.addAction(mainWindow_->restoreNewsAct_);
   menu.addSeparator();
-  menu.addAction(mainWindow_->openInBrowserAct_);
   menu.addAction(mainWindow_->openInExternalBrowserAct_);
-  menu.addAction(mainWindow_->openNewsNewTabAct_);
   menu.addSeparator();
   menu.addAction(mainWindow_->markNewsRead_);
   menu.addAction(mainWindow_->markAllNewsRead_);
@@ -354,54 +344,10 @@ void NewsTabWidget::createWebWidget()
   progressLayout->addWidget(webViewProgressLabel_, 0, Qt::AlignLeft|Qt::AlignVCenter);
   webViewProgress_->setLayout(progressLayout);
 
-  //! Create web control panel
-  webToolBar_ = new QToolBar(this);
-  webToolBar_->setStyleSheet("QToolBar { border: none; padding: 0px; }");
-  webToolBar_->setIconSize(QSize(18, 18));
-
-  webHomePageAct_ = new QAction(this);
-  webHomePageAct_->setIcon(QIcon(":/images/homePage"));
-
-  webToolBar_->addAction(webHomePageAct_);
-  QAction *webAction = webView_->pageAction(QWebEnginePage::Back);
-  webToolBar_->addAction(webAction);
-  webAction = webView_->pageAction(QWebEnginePage::Forward);
-  webToolBar_->addAction(webAction);
-  webAction = webView_->pageAction(QWebEnginePage::Reload);
-  webToolBar_->addAction(webAction);
-  webAction = webView_->pageAction(QWebEnginePage::Stop);
-  webToolBar_->addAction(webAction);
-  webToolBar_->addSeparator();
-
-  webExternalBrowserAct_ = new QAction(this);
-  webExternalBrowserAct_->setIcon(QIcon(":/images/openBrowser"));
-  webToolBar_->addAction(webExternalBrowserAct_);
-
-  locationBar_ = new LocationBar(webView_, this);
-
-  QHBoxLayout *webControlPanelLayout = new QHBoxLayout();
-  webControlPanelLayout->setContentsMargins(2, 2, 2, 2);
-  webControlPanelLayout->setSpacing(2);
-  webControlPanelLayout->addWidget(webToolBar_);
-  webControlPanelLayout->addWidget(locationBar_, 1);
-
-  webControlPanel_ = new QWidget(this);
-  webControlPanel_->setObjectName("webControlPanel_");
-  webControlPanel_->setStyleSheet(
-        QString("#webControlPanel_ {border-bottom: 1px solid %1;}").
-        arg(qApp->palette().color(QPalette::Dark).name()));
-  webControlPanel_->setLayout(webControlPanelLayout);
-
-  if (type_ != TabTypeWeb)
-    setWebToolbarVisible(false, false);
-  else
-    setWebToolbarVisible(true, false);
-
   //! Create web layout
   QVBoxLayout *webLayout = new QVBoxLayout();
   webLayout->setContentsMargins(0, 0, 0, 0);
   webLayout->setSpacing(0);
-  webLayout->addWidget(webControlPanel_);
   webLayout->addWidget(webView_, 1);
   webLayout->addWidget(webViewProgress_);
 
@@ -415,15 +361,6 @@ void NewsTabWidget::createWebWidget()
   webView_->page()->action(QWebEnginePage::OpenLinkInThisWindow)->disconnect();
   webView_->page()->action(QWebEnginePage::OpenLinkInNewWindow)->disconnect();
 
-  urlExternalBrowserAct_ = new QAction(this);
-  urlExternalBrowserAct_->setIcon(QIcon(":/images/openBrowser"));
-
-  connect(webHomePageAct_, SIGNAL(triggered()),
-          this, SLOT(webHomePage()));
-  connect(webExternalBrowserAct_, SIGNAL(triggered()),
-          this, SLOT(openPageInExternalBrowser()));
-  connect(urlExternalBrowserAct_, SIGNAL(triggered()),
-          this, SLOT(openUrlInExternalBrowser()));
   connect(this, SIGNAL(signalSetHtmlWebView(QString)),
           SLOT(slotSetHtmlWebView(QString)), Qt::QueuedConnection);
   connect(webView_, SIGNAL(loadStarted()), this, SLOT(slotLoadStarted()));
@@ -431,23 +368,13 @@ void NewsTabWidget::createWebWidget()
   connect(webView_->page(), SIGNAL(linkClicked(QUrl)), this, SLOT(slotLinkClicked(QUrl)));
   connect(webView_, SIGNAL(loadProgress(int)), this, SLOT(slotSetValue(int)), Qt::QueuedConnection);
 
-  connect(webView_, SIGNAL(titleChanged(QString)),
-          this, SLOT(webTitleChanged(QString)));
   connect(webView_->page()->action(QWebEnginePage::OpenLinkInThisWindow), SIGNAL(triggered()),
           this, SLOT(openLink()));
-  connect(webView_->page()->action(QWebEnginePage::OpenLinkInNewWindow), SIGNAL(triggered()),
-          this, SLOT(openLinkInNewTab()));
 
   connect(mainWindow_->autoLoadImagesToggle_, SIGNAL(triggered()),
           this, SLOT(setAutoLoadImages()));
-  connect(mainWindow_->browserToolbarToggle_, SIGNAL(triggered()),
-          this, SLOT(setWebToolbarVisible()));
   connect(mainWindow_->webWidgetVisibleAct_, SIGNAL(triggered()),
           this, SLOT(setWebWidgetVisible()));
-
-  connect(locationBar_, SIGNAL(returnPressed()),this, SLOT(slotUrlEnter()));
-  connect(webView_, SIGNAL(urlChanged(QUrl)),
-          this, SLOT(slotUrlChanged(QUrl)), Qt::QueuedConnection);
 
   connect(webView_->page()->action(QWebEnginePage::SavePage), SIGNAL(triggered(void)), mainWindow_, SLOT(slotSavePageAs(void)));
 }
@@ -467,7 +394,7 @@ void NewsTabWidget::setSettings(bool init, bool newTab)
     newsIconMovie_->setFileName(":/images/loading");
 
   if (newTab) {
-    if (type_ < TabTypeWeb) {
+    if (type_ <= TabTypeLabel) {
       newsTabWidgetSplitter_->restoreState(settings.value("NewsTabSplitterState").toByteArray());
       QString iconStr = settings.value("Settings/newsToolBarIconSize", "toolBarIconSmall_").toString();
       mainWindow_->setToolBarIconSize(newsToolBar_, iconStr);
@@ -518,11 +445,6 @@ void NewsTabWidget::setSettings(bool init, bool newTab)
       videoPlayerHtml_ = QString::fromUtf8(file.readAll());
       file.close();
     }
-
-    webView_->page()->action(QWebEnginePage::Back)->setShortcut(mainWindow_->backWebPageAct_->shortcut());
-    webView_->page()->action(QWebEnginePage::Forward)->setShortcut(mainWindow_->forwardWebPageAct_->shortcut());
-    webView_->page()->action(QWebEnginePage::Reload)->setShortcut(mainWindow_->reloadWebPageAct_->shortcut());
-
   }
 
   QModelIndex feedIndex = feedsModel_->indexById(feedId_);
@@ -567,7 +489,7 @@ void NewsTabWidget::setSettings(bool init, bool newTab)
     webView_->settings()->setAttribute(QWebEngineSettings::JavascriptEnabled, mainWindow_->javaScriptEnable_);
   }
 
-  if (type_ < TabTypeWeb) {
+  if (type_ <= TabTypeLabel) {
     newsView_->setAlternatingRowColors(mainWindow_->alternatingRowColorsNews_);
 
     QPalette palette = newsView_->palette();
@@ -592,14 +514,8 @@ void NewsTabWidget::retranslateStrings() {
   if (type_ != TabTypeDownloads) {
     webViewProgress_->setFormat(tr("Loading... (%p%)"));
 
-    webHomePageAct_->setText(tr("Home"));
-    webExternalBrowserAct_->setText(tr("Open Page in External Browser"));
-    urlExternalBrowserAct_->setText(tr("Open Link in External Browser"));
-
-    if (type_ != TabTypeWeb) {
-      findText_->retranslateStrings();
-      newsHeader_->retranslateStrings();
-    }
+    findText_->retranslateStrings();
+    newsHeader_->retranslateStrings();
 
     if (mainWindow_->currentNewsTab == this) {
       if (autoLoadImages_) {
@@ -740,7 +656,7 @@ void NewsTabWidget::slotNewsMiddleClicked(QModelIndex index)
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::slotNewsUpPressed(QModelIndex index)
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   int row;
   if (!index.isValid()) {
@@ -768,7 +684,7 @@ void NewsTabWidget::slotNewsUpPressed(QModelIndex index)
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::slotNewsDownPressed(QModelIndex index)
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   int row;
   if (!index.isValid()) {
@@ -908,7 +824,7 @@ void NewsTabWidget::slotMarkReadTimeout()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::markNewsRead()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
   markNewsReadTimer_->stop();
 
   QModelIndex curIndex;
@@ -967,7 +883,7 @@ void NewsTabWidget::markNewsRead()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::markAllNewsRead()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
   markNewsReadTimer_->stop();
 
   int cnt = newsModel_->rowCount();
@@ -1006,7 +922,7 @@ void NewsTabWidget::markAllNewsRead()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::markNewsStar()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   QModelIndex curIndex;
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(
@@ -1052,7 +968,7 @@ void NewsTabWidget::markNewsStar()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::deleteNews()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   QModelIndex curIndex;
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(newsModel_->fieldIndex("deleted"));
@@ -1150,7 +1066,7 @@ void NewsTabWidget::deleteNews()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::deleteAllNewsList()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   int cnt = newsModel_->rowCount();
   if (cnt == 0) return;
@@ -1201,7 +1117,7 @@ void NewsTabWidget::deleteAllNewsList()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::restoreNews()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   QModelIndex curIndex;
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(newsModel_->fieldIndex("deleted"));
@@ -1260,7 +1176,7 @@ void NewsTabWidget::restoreNews()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::slotCopyLinkNews()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(0);
 
@@ -1327,19 +1243,8 @@ void NewsTabWidget::updateWebView(QModelIndex index)
     showDescriptionNews_ = !displayNews.toInt();
 
   if (!showDescriptionNews_) {
-    if (mainWindow_->externalBrowserOn_ <= 0) {
-      locationBar_->setText(newsUrl.toString());
-      setWebToolbarVisible(true, false);
-
-      // webView_->history()->setMaximumItemCount(0);
-      webView_->load(newsUrl);
-      // webView_->history()->setMaximumItemCount(100);
-    } else {
-      openUrl(newsUrl);
-    }
+    openUrl(newsUrl);
   } else {
-    setWebToolbarVisible(false, false);
-
     QString htmlStr;
     QString content = newsModel_->dataField(index.row(), "content").toString();
     if (!content.contains(QzRegExp("<html(.*)</html>", Qt::CaseInsensitive))) {
@@ -1545,63 +1450,28 @@ void NewsTabWidget::slotSetHtmlWebView(const QString &html)
 void NewsTabWidget::hideWebContent()
 {
   emit signalSetHtmlWebView();
-  setWebToolbarVisible(false, false);
 }
 
 void NewsTabWidget::slotLinkClicked(QUrl url)
 {
-//  if (url.scheme() == QLatin1String("quiterss")) {
-//    actionNewspaper(url);
-//    return;
-//  }
-//
-//  if (url.scheme() == QLatin1String("mailto")) {
-//    QDesktopServices::openUrl(url);
-//    return;
-//  }
-//
-//  if (type_ != TabTypeWeb) {
-//    if ((url.host().isEmpty() || (QUrl(url).host().indexOf('.') == -1)) && newsView_->currentIndex().isValid()) {
-//      int row = newsView_->currentIndex().row();
-//      int feedId = newsModel_->dataField(row, "feedId").toInt();
-//      QModelIndex feedIndex = feedsModel_->indexById(feedId);
-//      QUrl hostUrl = feedsModel_->dataField(feedIndex, "htmlUrl").toString();
-//
-//      url.setScheme(hostUrl.scheme());
-//      url.setHost(hostUrl.host());
-//    }
-//  }
-//
-//  if ((mainWindow_->externalBrowserOn_ <= 0) &&
-//      (webView_->buttonClick_ != LEFT_BUTTON_ALT)) {
-//    if (webView_->buttonClick_ == LEFT_BUTTON) {
-//      if (!webControlPanel_->isVisible()) {
-//        locationBar_->setText(url.toString());
-//        setWebToolbarVisible(true, false);
-//      }
-//      webView_->load(url);
-//    } else {
-//      if ((webView_->buttonClick_ == MIDDLE_BUTTON) ||
-//          (webView_->buttonClick_ == LEFT_BUTTON_CTRL)) {
-//        mainWindow_->openNewsTab_ = NEW_TAB_BACKGROUND;
-//      } else {
-//        mainWindow_->openNewsTab_ = NEW_TAB_FOREGROUND;
-//      }
-//      if (!mainWindow_->openLinkInBackgroundEmbedded_) {
-//        if (mainWindow_->openNewsTab_ == NEW_TAB_BACKGROUND)
-//          mainWindow_->openNewsTab_ = NEW_TAB_FOREGROUND;
-//        else
-//          mainWindow_->openNewsTab_ = NEW_TAB_BACKGROUND;
-//      }
-//
-//      mainWindow_->createWebTab(url);
-//    }
-//  } else {
-//    openUrl(url);
-//  }
-//
-//  webView_->buttonClick_ = 0;
+  if (url.scheme() == QLatin1String("mailto")) {
+    QDesktopServices::openUrl(url);
+    return;
+  }
+
+  if ((url.host().isEmpty() || (QUrl(url).host().indexOf('.') == -1)) && newsView_->currentIndex().isValid()) {
+    int row = newsView_->currentIndex().row();
+    int feedId = newsModel_->dataField(row, "feedId").toInt();
+    QModelIndex feedIndex = feedsModel_->indexById(feedId);
+    QUrl hostUrl = feedsModel_->dataField(feedIndex, "htmlUrl").toString();
+
+    url.setScheme(hostUrl.scheme());
+    url.setHost(hostUrl.host());
+  }
+
   openUrl(url);
+
+  webView_->buttonClick_ = 0;
 }
 //----------------------------------------------------------------------------
 void NewsTabWidget::slotSetValue(int value)
@@ -1615,74 +1485,13 @@ void NewsTabWidget::slotSetValue(int value)
 //----------------------------------------------------------------------------
 void NewsTabWidget::slotLoadStarted()
 {
-  if (type_ == TabTypeWeb) {
-    newsIconTitle_->setMovie(newsIconMovie_);
-    newsIconMovie_->start();
-  }
-
   webViewProgress_->setValue(0);
   webViewProgress_->show();
 }
 //----------------------------------------------------------------------------
 void NewsTabWidget::slotLoadFinished(bool)
 {
-  if (type_ == TabTypeWeb) {
-    newsIconMovie_->stop();
-    QPixmap iconTab;
-    iconTab.load(":/images/webPage");
-    newsIconTitle_->setPixmap(iconTab);
-  }
-
   webViewProgress_->hide();
-}
-
-void NewsTabWidget::slotUrlEnter()
-{
-  webView_->setFocus();
-
-  if (!locationBar_->text().startsWith("http://") &&
-      !locationBar_->text().startsWith("https://")) {
-    locationBar_->setText("http://" + locationBar_->text());
-  }
-  locationBar_->setCursorPosition(0);
-
-  webView_->load(QUrl(locationBar_->text()));
-}
-
-void NewsTabWidget::slotUrlChanged(const QUrl &url)
-{
-  locationBar_->setText(url.toString());
-  locationBar_->setCursorPosition(0);
-}
-
-/** @brief Go to short news content
- *----------------------------------------------------------------------------*/
-void NewsTabWidget::webHomePage()
-{
-  if (type_ != TabTypeWeb) {
-    updateWebView(newsView_->currentIndex());
-  } else {
-    webView_->history()->goToItem(webView_->history()->itemAt(0));
-  }
-}
-
-/** @brief Open current web page in external browser
- *----------------------------------------------------------------------------*/
-void NewsTabWidget::openPageInExternalBrowser()
-{
-  openUrl(webView_->url());
-}
-
-/** @brief Open news in browser
- *----------------------------------------------------------------------------*/
-void NewsTabWidget::openInBrowserNews()
-{
-  if (type_ >= TabTypeWeb) return;
-
-  int externalBrowserOn_ = mainWindow_->externalBrowserOn_;
-  mainWindow_->externalBrowserOn_ = 0;
-  slotNewsViewDoubleClicked(newsView_->currentIndex());
-  mainWindow_->externalBrowserOn_ = externalBrowserOn_;
 }
 
 /** @brief Open news in external browser
@@ -1691,52 +1500,48 @@ void NewsTabWidget::openInExternalBrowserNews()
 {
   if (type_ == TabTypeDownloads) return;
 
-  if (type_ != TabTypeWeb) {
-    QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(0);
-    QStringList feedIdList;
+  QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(0);
+  QStringList feedIdList;
 
-    int cnt = indexes.count();
-    if (cnt == 0) return;
+  int cnt = indexes.count();
+  if (cnt == 0) return;
 
-    for (int i = cnt-1; i >= 0; --i) {
-      QSqlQuery q;
-      QModelIndex curIndex = indexes.at(i);
-      if (newsModel_->dataField(curIndex.row(), "read").toInt() == 0) {
-        newsModel_->setData(
-              newsModel_->index(curIndex.row(), newsModel_->fieldIndex("new")),
-              0);
-        newsModel_->setData(
-              newsModel_->index(curIndex.row(), newsModel_->fieldIndex("read")),
-              1);
+  for (int i = cnt-1; i >= 0; --i) {
+    QSqlQuery q;
+    QModelIndex curIndex = indexes.at(i);
+    if (newsModel_->dataField(curIndex.row(), "read").toInt() == 0) {
+      newsModel_->setData(
+            newsModel_->index(curIndex.row(), newsModel_->fieldIndex("new")),
+            0);
+      newsModel_->setData(
+            newsModel_->index(curIndex.row(), newsModel_->fieldIndex("read")),
+            1);
 
-        int newsId = newsModel_->dataField(curIndex.row(), "id").toInt();
-        q.exec(QString("UPDATE news SET new=0, read=1 WHERE id=='%2'").arg(newsId));
-        QString feedId = newsModel_->dataField(curIndex.row(), "feedId").toString();
-        if (!feedIdList.contains(feedId)) feedIdList.append(feedId);
-      }
-
-      QUrl url = QUrl::fromEncoded(getLinkNews(indexes.at(i).row()).toUtf8());
-      if (url.host().isEmpty() || (QUrl(url).host().indexOf('.') == -1)) {
-        QString feedId = newsModel_->dataField(indexes.at(i).row(), "feedId").toString();
-        QModelIndex feedIndex = feedsModel_->indexById(feedId.toInt());
-        QUrl hostUrl = feedsModel_->dataField(feedIndex, "htmlUrl").toString();
-
-        url.setScheme(hostUrl.scheme());
-        url.setHost(hostUrl.host());
-      }
-
-      openUrl(url);
+      int newsId = newsModel_->dataField(curIndex.row(), "id").toInt();
+      q.exec(QString("UPDATE news SET new=0, read=1 WHERE id=='%2'").arg(newsId));
+      QString feedId = newsModel_->dataField(curIndex.row(), "feedId").toString();
+      if (!feedIdList.contains(feedId)) feedIdList.append(feedId);
     }
 
-    if (!feedIdList.isEmpty()) {
-      foreach (QString feedId, feedIdList) {
-        mainWindow_->slotUpdateStatus(feedId.toInt());
-      }
-      mainWindow_->recountCategoryCounts();
-      newsView_->viewport()->update();
+    QUrl url = QUrl::fromEncoded(getLinkNews(indexes.at(i).row()).toUtf8());
+    if (url.host().isEmpty() || (QUrl(url).host().indexOf('.') == -1)) {
+      QString feedId = newsModel_->dataField(indexes.at(i).row(), "feedId").toString();
+      QModelIndex feedIndex = feedsModel_->indexById(feedId.toInt());
+      QUrl hostUrl = feedsModel_->dataField(feedIndex, "htmlUrl").toString();
+
+      url.setScheme(hostUrl.scheme());
+      url.setHost(hostUrl.host());
     }
-  } else {
-    openUrl(webView_->url());
+
+    openUrl(url);
+  }
+
+  if (!feedIdList.isEmpty()) {
+    foreach (QString feedId, feedIdList) {
+      mainWindow_->slotUpdateStatus(feedId.toInt());
+    }
+    mainWindow_->recountCategoryCounts();
+    newsView_->viewport()->update();
   }
 }
 
@@ -1744,7 +1549,7 @@ void NewsTabWidget::openInExternalBrowserNews()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::setBrowserPosition()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   int idx = newsTabWidgetSplitter_->indexOf(webWidget_);
 
@@ -1783,68 +1588,11 @@ void NewsTabWidget::slotTabClose()
   mainWindow_->slotCloseTab(mainWindow_->stackedWidget_->indexOf(this));
 }
 
-/** @brief Display browser open page title on tab
- *----------------------------------------------------------------------------*/
-void NewsTabWidget::webTitleChanged(QString title)
-{
-  if ((type_ == TabTypeWeb) && !title.isEmpty()) {
-    setTextTab(title);
-  }
-}
-
-/** @brief Open news in new tab
- *----------------------------------------------------------------------------*/
-void NewsTabWidget::openNewsNewTab()
-{
-  if (type_ >= TabTypeWeb) return;
-
-  QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(0);
-
-  int cnt = indexes.count();
-  if (cnt == 0) return;
-
-  for (int i = cnt-1; i >= 0; --i) {
-    QModelIndex index = indexes.at(i);
-    int row = index.row();
-    if (mainWindow_->markNewsReadOn_ && mainWindow_->markCurNewsRead_)
-      slotSetItemRead(index, 1);
-
-    QUrl url = QUrl::fromEncoded(getLinkNews(row).toUtf8());
-    if (url.host().isEmpty() || (QUrl(url).host().indexOf('.') == -1)) {
-      int feedId = newsModel_->dataField(row, "feedId").toInt();
-      QModelIndex feedIndex = feedsModel_->indexById(feedId);
-      QUrl hostUrl = feedsModel_->dataField(feedIndex, "htmlUrl").toString();
-
-      url.setScheme(hostUrl.scheme());
-      url.setHost(hostUrl.host());
-    }
-
-    mainWindow_->createWebTab(url);
-  }
-}
-
 /** @brief Open link
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::openLink()
 {
   slotLinkClicked(linkUrl_);
-}
-
-/** @brief Open link in new tab
- *----------------------------------------------------------------------------*/
-void NewsTabWidget::openLinkInNewTab()
-{
-//  int externalBrowserOn_ = mainWindow_->externalBrowserOn_;
-//  mainWindow_->externalBrowserOn_ = 0;
-//
-//  if (QApplication::keyboardModifiers() == Qt::NoModifier) {
-//    webView_->buttonClick_ = MIDDLE_BUTTON;
-//  } else {
-//    webView_->buttonClick_ = MIDDLE_BUTTON_MOD;
-//  }
-//
-//  slotLinkClicked(linkUrl_);
-//  mainWindow_->externalBrowserOn_ = externalBrowserOn_;
 }
 
 /** @brief Open link in browser
@@ -1954,39 +1702,9 @@ void NewsTabWidget::slotSelectFind()
     slotFindText(findText_->text());
 }
 
-/** @brief Open link in external browser
- *----------------------------------------------------------------------------*/
-void NewsTabWidget::openUrlInExternalBrowser()
-{
-  if (linkUrl_.scheme() == QLatin1String("mailto")) {
-    QDesktopServices::openUrl(linkUrl_);
-    return;
-  }
-
-  if (type_ != TabTypeWeb) {
-    if (linkUrl_.host().isEmpty() && newsView_->currentIndex().isValid()) {
-      int row = newsView_->currentIndex().row();
-      int feedId = newsModel_->dataField(row, "feedId").toInt();
-      QModelIndex feedIndex = feedsModel_->indexById(feedId);
-      QUrl hostUrl = feedsModel_->dataField(feedIndex, "htmlUrl").toString();
-
-      linkUrl_.setScheme(hostUrl.scheme());
-      linkUrl_.setHost(hostUrl.host());
-    }
-  }
-  openUrl(linkUrl_);
-}
-
-void NewsTabWidget::setWebToolbarVisible(bool show, bool checked)
-{
-  if (!checked) webToolbarShow_ = show;
-  webControlPanel_->setVisible(webToolbarShow_ &
-                               mainWindow_->browserToolbarToggle_->isChecked());
-}
-
 void NewsTabWidget::setWebWidgetVisible()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   webWidget_->setVisible(mainWindow_->webWidgetVisibleAct_->isChecked());
 }
@@ -1995,7 +1713,7 @@ void NewsTabWidget::setWebWidgetVisible()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::setLabelNews(int labelId)
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(
         newsModel_->fieldIndex("label"));
@@ -2142,7 +1860,7 @@ void NewsTabWidget::slotNewslLabelClicked(QModelIndex index)
 
 void NewsTabWidget::showLabelsMenu()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
   if (!newsView_->currentIndex().isValid()) return;
 
   for (int i = newsHeader_->count()-1; i >= 0; i--) {
@@ -2157,7 +1875,7 @@ void NewsTabWidget::showLabelsMenu()
 
 void NewsTabWidget::reduceNewsList()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   QList <int> sizes = newsTabWidgetSplitter_->sizes();
   sizes.insert(0, sizes.takeAt(0) - RESIZESTEP);
@@ -2166,7 +1884,7 @@ void NewsTabWidget::reduceNewsList()
 
 void NewsTabWidget::increaseNewsList()
 {
-  if (type_ >= TabTypeWeb) return;
+  if (type_ >= TabTypeDownloads) return;
 
   QList <int> sizes = newsTabWidgetSplitter_->sizes();
   sizes.insert(0, sizes.takeAt(0) + RESIZESTEP);
@@ -2259,110 +1977,4 @@ QString NewsTabWidget::getHtmlLabels(int row)
     }
   }
   return labelsString;
-}
-
-void NewsTabWidget::actionNewspaper(QUrl url)
-{
-  QString newsId = url.fragment();
-  QModelIndex startIndex = newsModel_->index(0, newsModel_->fieldIndex("id"));
-  QModelIndexList indexList = newsModel_->match(startIndex, Qt::EditRole, newsId);
-  if (!indexList.isEmpty()) {
-    QString iconStr;
-    if (url.host() == "read.action.ui") {
-      QString titleStyle;
-      if (newsModel_->dataField(indexList.first().row(), "read").toInt() == 0) {
-        slotSetItemRead(indexList.first(), 1);
-        iconStr = "qrc:/images/bulletRead";
-        titleStyle = "read";
-      } else {
-        slotSetItemRead(indexList.first(), 0);
-        iconStr = "qrc:/images/bulletUnread";
-        titleStyle = "unread";
-      }
-
-      webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, true);
-      webView_->page()->runJavaScript(QString("document.findElementById('newsItem%1').findElementById('readAction%2').setAttribute('src', '%3')").arg(newsId).arg(newsId).arg(iconStr));
-      webView_->page()->runJavaScript(QString("document.findElementById('newsItem%1').findElementById('title%2').setAttribute('class', '%3')").arg(newsId).arg(newsId).arg(titleStyle));
-      webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, autoLoadImages_);
-/*
-      QWebElement document = webView_->page()->mainFrame()->documentElement();
-      QWebElement newsItem = document.findFirst(QString("div[id=newsItem%1]").arg(newsId));
-      if (!newsItem.isNull()) {
-        webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, true);
-        QWebElement element = newsItem.findFirst(QString("img[id=readAction%1]").arg(newsId));
-        if (!element.isNull())
-          element.setAttribute("src", iconStr);
-        element = newsItem.findFirst(QString("a[id=title%1]").arg(newsId));
-        if (!element.isNull())
-          element.setAttribute("class", titleStyle);
-        webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, autoLoadImages_);
-      }
-*/
-    } else if (url.host() == "star.action.ui") {
-      int row = indexList.first().row();
-      if (newsModel_->dataField(row, "starred").toInt() == 0) {
-        slotSetItemStar(newsModel_->index(row, newsModel_->fieldIndex("starred")), 1);
-        iconStr = "qrc:/images/starOn";
-      } else {
-        slotSetItemStar(newsModel_->index(row, newsModel_->fieldIndex("starred")), 0);
-        iconStr = "qrc:/images/starOff";
-      }
-
-      webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, true);
-      webView_->page()->runJavaScript(QString("document.findElementById('newsItem%1').findElementById('starAction%2').setAttribute('src', '%3')").arg(newsId).arg(newsId).arg(iconStr));
-      webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, autoLoadImages_);
-/*
-      QWebElement document = webView_->page()->mainFrame()->documentElement();
-      QWebElement newsItem = document.findFirst(QString("div[id=newsItem%1]").arg(newsId));
-      if (!newsItem.isNull()) {
-        QWebElement element = newsItem.findFirst(QString("img[id=starAction%1]").arg(newsId));
-        if (!element.isNull()) {
-          webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, true);
-          element.setAttribute("src", iconStr);
-          webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, autoLoadImages_);
-        }
-      }
-*/
-    } else if (url.host() == "labels.menu.ui") {
-      newsView_->selectionModel()->clearSelection();
-      newsView_->selectionModel()->select(
-            indexList.first(), QItemSelectionModel::Select|QItemSelectionModel::Rows);
-      currentNewsIdOld = newsId.toInt();
-      mainWindow_->newsLabelMenu_->popup(QCursor::pos());
-    } else if (url.host() == "open.browser.ui") {
-      QUrl url = QUrl::fromEncoded(getLinkNews(indexList.first().row()).toUtf8());
-      if (url.host().isEmpty() || (QUrl(url).host().indexOf('.') == -1)) {
-        QString feedId = newsModel_->dataField(indexList.first().row(), "feedId").toString();
-        QModelIndex feedIndex = feedsModel_->indexById(feedId.toInt());
-        QUrl hostUrl = feedsModel_->dataField(feedIndex, "htmlUrl").toString();
-
-        url.setScheme(hostUrl.scheme());
-        url.setHost(hostUrl.host());
-      }
-      openUrl(url);
-    } else if (url.host() == "delete.action.ui") {
-      newsView_->selectionModel()->clearSelection();
-      newsView_->selectionModel()->select(
-            indexList.first(), QItemSelectionModel::Select|QItemSelectionModel::Rows);
-      deleteNews();
-
-      webView_->page()->runJavaScript(QString("document.findElementById('newsItem%1').remove()").arg(newsId));
-
-      /*
-      QWebElement document = webView_->page()->mainFrame()->documentElement();
-      QWebElement newsItem = document.findFirst(QString("div[id=newsItem%1]").arg(newsId));
-
-
-      if (!newsItem.isNull()) {
-        newsItem.removeFromDocument();
-      }
-      */
-    } else if (url.host() == "open.home.ui") {
-      QString feedId = newsModel_->dataField(indexList.first().row(), "feedId").toString();
-      QModelIndex feedIndex = feedsModel_->indexById(feedId.toInt());
-      QString homePage = feedsModel_->dataField(feedIndex, "htmlUrl").toString();
-      QDesktopServices::openUrl(homePage);
-      qWarning() << homePage;
-    }
-  }
 }

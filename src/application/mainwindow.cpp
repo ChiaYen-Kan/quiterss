@@ -785,8 +785,6 @@ void MainWindow::createActions()
   feedsToolbarToggle_->setCheckable(true);
   newsToolbarToggle_ = new QAction(this);
   newsToolbarToggle_->setCheckable(true);
-  browserToolbarToggle_ = new QAction(this);
-  browserToolbarToggle_->setCheckable(true);
   categoriesPanelToggle_ = new QAction(this);
   categoriesPanelToggle_->setCheckable(true);
   statusBarToggle_ = new QAction(this);
@@ -1040,22 +1038,10 @@ void MainWindow::createActions()
   reportProblemAct_->setObjectName("reportProblemAct_");
   connect(reportProblemAct_, SIGNAL(triggered()), this, SLOT(slotReportProblem()));
 
-  openInBrowserAct_ = new QAction(this);
-  openInBrowserAct_->setObjectName("openInBrowserAct");
-  this->addAction(openInBrowserAct_);
-
   openInExternalBrowserAct_ = new QAction(this);
   openInExternalBrowserAct_->setObjectName("openInExternalBrowserAct");
   openInExternalBrowserAct_->setIcon(QIcon(":/images/openBrowser"));
   this->addAction(openInExternalBrowserAct_);
-
-  openNewsNewTabAct_ = new QAction(this);
-  openNewsNewTabAct_->setObjectName("openInNewTabAct");
-  openNewsNewTabAct_->setIcon(QIcon(":/images/images/tab_go.png"));
-  this->addAction(openNewsNewTabAct_);
-  openNewsBackgroundTabAct_ = new QAction(this);
-  openNewsBackgroundTabAct_->setObjectName("openInBackgroundTabAct");
-  this->addAction(openNewsBackgroundTabAct_);
 
   markStarAct_ = new QAction(this);
   markStarAct_->setObjectName("markStarAct");
@@ -1307,13 +1293,6 @@ void MainWindow::createActions()
   this->addAction(settingPageLabelsAct_);
   connect(settingPageLabelsAct_, SIGNAL(triggered()), this, SLOT(showSettingPageLabels()));
 
-  backWebPageAct_ = new QAction(this);
-  backWebPageAct_->setObjectName("backWebPageAct");
-  forwardWebPageAct_ = new QAction(this);
-  forwardWebPageAct_->setObjectName("forwardWebPageAct");
-  reloadWebPageAct_ = new QAction(this);
-  reloadWebPageAct_->setObjectName("reloadWebPageAct");
-
   connect(markNewsRead_, SIGNAL(triggered()),
           this, SLOT(markNewsRead()));
   connect(markAllNewsRead_, SIGNAL(triggered()),
@@ -1336,14 +1315,8 @@ void MainWindow::createActions()
   connect(newsKeyPageDownAct_, SIGNAL(triggered()),
           this, SLOT(slotNewsPageDownPressed()));
 
-  connect(openInBrowserAct_, SIGNAL(triggered()),
-          this, SLOT(openInBrowserNews()));
   connect(openInExternalBrowserAct_, SIGNAL(triggered()),
           this, SLOT(openInExternalBrowserNews()));
-  connect(openNewsNewTabAct_, SIGNAL(triggered()),
-          this, SLOT(slotOpenNewsNewTab()));
-  connect(openNewsBackgroundTabAct_, SIGNAL(triggered()),
-          this, SLOT(slotOpenNewsBackgroundTab()));
 }
 // ---------------------------------------------------------------------------
 void MainWindow::createShortcut()
@@ -1406,14 +1379,8 @@ void MainWindow::createShortcut()
 
   listActions_.append(openDescriptionNewsAct_);
   openDescriptionNewsAct_->setShortcut(QKeySequence(Qt::Key_Return));
-  listActions_.append(openInBrowserAct_);
-  openInBrowserAct_->setShortcut(QKeySequence(Qt::Key_Space));
   listActions_.append(openInExternalBrowserAct_);
   openInExternalBrowserAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_O));
-  openNewsNewTabAct_->setShortcut(QKeySequence(Qt::Key_T));
-  listActions_.append(openNewsNewTabAct_);
-  openNewsBackgroundTabAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_T));
-  listActions_.append(openNewsBackgroundTabAct_);
 
   switchFocusAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Tab));
   listActions_.append(switchFocusAct_);
@@ -1464,9 +1431,6 @@ void MainWindow::createShortcut()
 
   listActions_.append(copyLinkAct_);
 
-  listActions_.append(backWebPageAct_);
-  listActions_.append(forwardWebPageAct_);
-  listActions_.append(reloadWebPageAct_);
   listActions_.append(pageUpWebViewAct_);
   listActions_.append(pageDownWebViewAct_);
 
@@ -1545,7 +1509,6 @@ void MainWindow::createMenu()
   toolbarsMenu_->addAction(mainToolbarToggle_);
   toolbarsMenu_->addAction(feedsToolbarToggle_);
   toolbarsMenu_->addAction(newsToolbarToggle_);
-  toolbarsMenu_->addAction(browserToolbarToggle_);
   toolbarsMenu_->addAction(categoriesPanelToggle_);
   toolbarsMenu_->addAction(statusBarToggle_);
 
@@ -1900,7 +1863,12 @@ void MainWindow::loadSettings()
 
   saveDBMemFileMiniSystemTray_ = settings.value("saveDBMemFileMiniSystemTray", true).toBool();
 
-  externalBrowserOn_ = settings.value("externalBrowserOn", 0).toInt();
+  externalBrowserOn_ = settings.value("externalBrowserOn", 1).toInt();
+  if (externalBrowserOn_ <= 0)
+  {
+    externalBrowserOn_ = 1;
+  }
+
   externalBrowser_ = settings.value("externalBrowser", "").toString();
   javaScriptEnable_ = settings.value("javaScriptEnable", true).toBool();
   pluginsEnable_ = settings.value("pluginsEnable", true).toBool();
@@ -1946,7 +1914,6 @@ void MainWindow::loadSettings()
   mainToolbarToggle_->setChecked(settings.value("mainToolbarShow2", false).toBool());
   feedsToolbarToggle_->setChecked(settings.value("feedsToolbarShow2", true).toBool());
   newsToolbarToggle_->setChecked(settings.value("newsToolbarShow", true).toBool());
-  browserToolbarToggle_->setChecked(settings.value("browserToolbarShow", true).toBool());
   categoriesPanelToggle_->setChecked(settings.value("categoriesPanelShow", true).toBool());
   categoriesWidget_->setVisible(categoriesPanelToggle_->isChecked());
   statusBarToggle_->setChecked(settings.value("statusBarShow", true).toBool());
@@ -2235,7 +2202,6 @@ void MainWindow::saveSettings()
   settings.setValue("mainToolbarShow2", mainToolbarToggle_->isChecked());
   settings.setValue("feedsToolbarShow2", feedsToolbarToggle_->isChecked());
   settings.setValue("newsToolbarShow", newsToolbarToggle_->isChecked());
-  settings.setValue("browserToolbarShow", browserToolbarToggle_->isChecked());
   settings.setValue("categoriesPanelShow", categoriesPanelToggle_->isChecked());
   settings.setValue("statusBarShow", statusBarToggle_->isChecked());
 
@@ -2311,7 +2277,7 @@ void MainWindow::saveSettings()
 
   if (stackedWidget_->count()) {
     NewsTabWidget *widget;
-    if (currentNewsTab->type_ < NewsTabWidget::TabTypeWeb)
+    if (currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel)
       widget = currentNewsTab;
     else
       widget = (NewsTabWidget*)stackedWidget_->widget(TAB_WIDGET_PERMANENT);
@@ -2835,7 +2801,7 @@ void MainWindow::slotRecountCategoryCounts(QList<int> deletedList, QList<int> st
   categoriesTree_->topLevelItem(CategoriesTreeWidget::LabelsItem)->setFont(0, font);
 
   NewsTabWidget *widget = (NewsTabWidget*)stackedWidget_->widget(stackedWidget_->currentIndex());
-  if ((widget->type_ > NewsTabWidget::TabTypeFeed) && (widget->type_ < NewsTabWidget::TabTypeWeb)
+  if ((widget->type_ > NewsTabWidget::TabTypeFeed) && (widget->type_ <= NewsTabWidget::TabTypeLabel)
       && categoriesTree_->currentIndex().isValid()) {
     int unreadCount = widget->getUnreadCount(categoriesTree_->currentItem()->text(4));
     int allCount = widget->newsModel_->rowCount();
@@ -2963,7 +2929,7 @@ void MainWindow::slotFeedClicked(QModelIndex index)
 
   int feedIdCur = feedsModel_->idByIndex(feedsProxyModel_->mapToSource(index));
 
-  if (stackedWidget_->count() && currentNewsTab->type_ < NewsTabWidget::TabTypeWeb) {
+  if (stackedWidget_->count() && currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel) {
     currentNewsTab->newsHeader_->saveStateColumns(currentNewsTab);
   }
 
@@ -3157,8 +3123,6 @@ void MainWindow::showOptionDlg(int index)
   optionsDialog_->numberRequests_->setValue(numberRequests);
   optionsDialog_->numberRepeats_->setValue(numberRepeats);
 
-  optionsDialog_->embeddedBrowserOn_->setChecked(externalBrowserOn_ <= 0);
-  optionsDialog_->externalBrowserOn_->setChecked(externalBrowserOn_ >= 1);
   optionsDialog_->defaultExternalBrowserOn_->setChecked((externalBrowserOn_ == 0) ||
                                                         (externalBrowserOn_ == 1));
   optionsDialog_->otherExternalBrowserOn_->setChecked((externalBrowserOn_ == -1) ||
@@ -3420,22 +3384,6 @@ void MainWindow::showOptionDlg(int index)
   optionsDialog_->colorsTree_->topLevelItem(22)->setIcon(0, pixmapColor);
   optionsDialog_->colorsTree_->topLevelItem(22)->setText(1, notifierBackgroundColor_);
 
-  NewsTabWidget *widget = (NewsTabWidget*)stackedWidget_->widget(TAB_WIDGET_PERMANENT);
-  backWebPageAct_->setText(widget->webView_->page()->action(QWebEnginePage::Back)->text());
-  backWebPageAct_->setToolTip(widget->webView_->page()->action(QWebEnginePage::Back)->toolTip() + " " + tr("(Browser)"));
-  backWebPageAct_->setIcon(widget->webView_->page()->action(QWebEnginePage::Back)->icon());
-  backWebPageAct_->setShortcut(widget->webView_->page()->action(QWebEnginePage::Back)->shortcut());
-
-  forwardWebPageAct_->setText(widget->webView_->page()->action(QWebEnginePage::Forward)->text());
-  forwardWebPageAct_->setToolTip(widget->webView_->page()->action(QWebEnginePage::Forward)->toolTip() + " " + tr("(Browser)"));
-  forwardWebPageAct_->setIcon(widget->webView_->page()->action(QWebEnginePage::Forward)->icon());
-  forwardWebPageAct_->setShortcut(widget->webView_->page()->action(QWebEnginePage::Forward)->shortcut());
-
-  reloadWebPageAct_->setText(widget->webView_->page()->action(QWebEnginePage::Reload)->text());
-  reloadWebPageAct_->setToolTip(widget->webView_->page()->action(QWebEnginePage::Reload)->toolTip() + " " + tr("(Browser)"));
-  reloadWebPageAct_->setIcon(widget->webView_->page()->action(QWebEnginePage::Reload)->icon());
-  reloadWebPageAct_->setShortcut(widget->webView_->page()->action(QWebEnginePage::Reload)->shortcut());
-
   optionsDialog_->loadActionShortcut(listActions_, &listDefaultShortcut_);
 
   // Display setting dialog
@@ -3582,17 +3530,10 @@ void MainWindow::showOptionDlg(int index)
   settings.setValue("Settings/userAgent", userAgent);
   globals.setUserAgent(userAgent);
 
-  if (optionsDialog_->embeddedBrowserOn_->isChecked()) {
-    if (optionsDialog_->defaultExternalBrowserOn_->isChecked())
-      externalBrowserOn_ = 0;
-    else
-      externalBrowserOn_ = -1;
-  } else {
-    if (optionsDialog_->defaultExternalBrowserOn_->isChecked())
-      externalBrowserOn_ = 1;
-    else
-      externalBrowserOn_ = 2;
-  }
+  if (optionsDialog_->defaultExternalBrowserOn_->isChecked())
+    externalBrowserOn_ = 1;
+  else
+    externalBrowserOn_ = 2;
 
   externalBrowser_ = optionsDialog_->otherExternalBrowserEdit_->text();
   autoLoadImages_ = optionsDialog_->autoLoadImages_->isChecked();
@@ -3830,7 +3771,7 @@ void MainWindow::showOptionDlg(int index)
   mainApp->reloadUserStyleBrowser();
 
   if (currentNewsTab != NULL) {
-    if (currentNewsTab->type_ < NewsTabWidget::TabTypeWeb)
+    if (currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel)
       currentNewsTab->newsHeader_->saveStateColumns(currentNewsTab);
     currentNewsTab->setSettings(false);
   }
@@ -4162,7 +4103,7 @@ void MainWindow::setFeedsFilter(bool clicked)
 void MainWindow::setNewsFilter(QAction* pAct, bool clicked)
 {
   if (currentNewsTab == NULL) return;
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeWeb) {
+  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) {
     filterNewsAll_->setChecked(true);
     return;
   }
@@ -4278,7 +4219,7 @@ void MainWindow::setNewsFilter(QAction* pAct, bool clicked)
 void MainWindow::setFeedRead(int type, int feedId, FeedReedType feedReadType,
                              NewsTabWidget *widgetTab, int idException)
 {
-  if ((type >= NewsTabWidget::TabTypeWeb) || (type == NewsTabWidget::TabTypeDel))
+  if ((type >= NewsTabWidget::TabTypeDownloads) || (type == NewsTabWidget::TabTypeDel))
     return;
 
   if ((type == NewsTabWidget::TabTypeFeed) && (feedReadType != FeedReadSwitchingTab)) {
@@ -4303,7 +4244,7 @@ void MainWindow::setFeedRead(int type, int feedId, FeedReedType feedReadType,
     }
     for (int i = 0; i < stackedWidget_->count(); i++) {
       NewsTabWidget *widget = (NewsTabWidget*)stackedWidget_->widget(i);
-      if ((widget->type_ < NewsTabWidget::TabTypeWeb) &&
+      if ((widget->type_ <= NewsTabWidget::TabTypeLabel) &&
           !((feedReadType == FeedReadSwitchingFeed) && (i == TAB_WIDGET_PERMANENT))) {
         int row = widget->newsView_->currentIndex().row();
         int newsId = widget->newsModel_->index(row, widget->newsModel_->fieldIndex("id")).data().toInt();
@@ -4703,13 +4644,8 @@ void MainWindow::retranslateStrings()
 
   openDescriptionNewsAct_->setText(tr("Open News"));
   openDescriptionNewsAct_->setToolTip(tr("Open News Description"));
-  openInBrowserAct_->setText(tr("Open in Browser"));
   openInExternalBrowserAct_->setText(tr("Open in External Browser"));
   openInExternalBrowserAct_->setToolTip(tr("Open News in External Browser"));
-  openNewsNewTabAct_->setText(tr("Open in New Tab"));
-  openNewsNewTabAct_->setToolTip(tr("Open News in New Tab"));
-  openNewsBackgroundTabAct_->setText(tr("Open in Background Tab"));
-  openNewsBackgroundTabAct_->setToolTip(tr("Open News in Background Tab"));
   markStarAct_->setText(tr("Star"));
   markStarAct_->setToolTip(tr("Mark News Star"));
   deleteNewsAct_->setText(tr("Delete"));
@@ -4817,7 +4753,6 @@ void MainWindow::retranslateStrings()
   mainToolbarToggle_->setText(tr("Main Toolbar"));
   feedsToolbarToggle_->setText(tr("Feeds Toolbar"));
   newsToolbarToggle_->setText(tr("News Toolbar"));
-  browserToolbarToggle_->setText(tr("Browser Toolbar"));
   categoriesPanelToggle_->setText(tr("Panel Categories"));
   statusBarToggle_->setText(tr("Status Bar"));
 
@@ -5664,7 +5599,7 @@ void MainWindow::slotIconFeedUpdate(int feedId, QByteArray faviconData)
       widget->newsIconTitle_->setPixmap(iconTab);
     }
   }
-  if (currentNewsTab->type_ < NewsTabWidget::TabTypeWeb)
+  if (currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel)
     currentNewsTab->newsView_->viewport()->update();
 }
 // ----------------------------------------------------------------------------
@@ -5965,7 +5900,7 @@ void MainWindow::setStyleApp(QAction *pAct)
 
   mainApp->reloadUserStyleBrowser();
   if (currentNewsTab != NULL) {
-    if (currentNewsTab->type_ < NewsTabWidget::TabTypeWeb)
+    if (currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel)
       currentNewsTab->newsHeader_->saveStateColumns(currentNewsTab);
     currentNewsTab->setSettings(false);
   }
@@ -6001,7 +5936,7 @@ void MainWindow::slotSwitchPrevFocus()
  *---------------------------------------------------------------------------*/
 void MainWindow::slotOpenFeedNewTab()
 {
-  if (stackedWidget_->count() && currentNewsTab->type_ < NewsTabWidget::TabTypeWeb) {
+  if (stackedWidget_->count() && currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel) {
     setFeedRead(currentNewsTab->type_, currentNewsTab->feedId_, FeedReadSwitchingTab, currentNewsTab);
     currentNewsTab->newsHeader_->saveStateColumns(currentNewsTab);
     Settings settings;
@@ -6056,7 +5991,7 @@ void MainWindow::slotTabCurrentChanged(int index)
 
   NewsTabWidget *widget = (NewsTabWidget*)stackedWidget_->widget(index);
 
-  if ((widget->type_ == NewsTabWidget::TabTypeFeed) || (widget->type_ >= NewsTabWidget::TabTypeWeb))
+  if ((widget->type_ == NewsTabWidget::TabTypeFeed) || (widget->type_ >= NewsTabWidget::TabTypeDownloads))
     categoriesTree_->setCurrentIndex(QModelIndex());
   if (widget->type_ != NewsTabWidget::TabTypeFeed) {
     feedsView_->setCurrentIndex(QModelIndex());
@@ -6077,7 +6012,7 @@ void MainWindow::slotTabCurrentChanged(int index)
 
   if (!updateCurrentTab_) return;
 
-  if ((tabBar_->closingTabState_ == TabBar::CloseTabIdle) && (currentNewsTab->type_ < NewsTabWidget::TabTypeWeb)) {
+  if ((tabBar_->closingTabState_ == TabBar::CloseTabIdle) && (currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel)) {
     setFeedRead(currentNewsTab->type_, currentNewsTab->feedId_, FeedReadSwitchingTab, currentNewsTab);
 
     currentNewsTab->newsHeader_->saveStateColumns(currentNewsTab);
@@ -6110,13 +6045,6 @@ void MainWindow::slotTabCurrentChanged(int index)
 
     statusUnread_->setVisible(widget->feedId_);
     statusAll_->setVisible(widget->feedId_);
-  } else if (widget->type_ == NewsTabWidget::TabTypeWeb) {
-    statusUnread_->setVisible(false);
-    statusAll_->setVisible(false);
-    currentNewsTab = widget;
-    currentNewsTab->setSettings(false);
-    currentNewsTab->retranslateStrings();
-    currentNewsTab->webView_->setFocus();
   } else if (widget->type_ == NewsTabWidget::TabTypeDownloads) {
     statusUnread_->setVisible(false);
     statusAll_->setVisible(false);
@@ -6185,31 +6113,6 @@ void MainWindow::setBrowserPosition(QAction *action)
   currentNewsTab->setBrowserPosition();
 }
 
-/** @brief Create tab with browser only (without news list)
- *---------------------------------------------------------------------------*/
-QWebEnginePage *MainWindow::createWebTab(QUrl url)
-{
-  NewsTabWidget *widget = new NewsTabWidget(this, NewsTabWidget::TabTypeWeb);
-  int indexTab = addTab(widget);
-  widget->setTextTab(tr("Loading..."));
-
-  if (openNewsTab_ == NEW_TAB_FOREGROUND) {
-    currentNewsTab = widget;
-    emit signalSetCurrentTab(indexTab);
-  }
-
-  widget->setSettings();
-  widget->retranslateStrings();
-
-  openNewsTab_ = 0;
-
-  if (!url.isEmpty()) {
-      widget->locationBar_->setText(url.toString());
-      widget->webView_->load(url);
-    }
-
-  return widget->webView_->page();
-}
 // ----------------------------------------------------------------------------
 void MainWindow::creatFeedTab(int feedId, int feedParId)
 {
@@ -6356,26 +6259,9 @@ void MainWindow::restoreNews()
   currentNewsTab->restoreNews();
 }
 // ----------------------------------------------------------------------------
-void MainWindow::openInBrowserNews()
-{
-  currentNewsTab->openInBrowserNews();
-}
-// ----------------------------------------------------------------------------
 void MainWindow::openInExternalBrowserNews()
 {
   currentNewsTab->openInExternalBrowserNews();
-}
-// ----------------------------------------------------------------------------
-void MainWindow::slotOpenNewsNewTab()
-{
-  openNewsTab_ = NEW_TAB_FOREGROUND;
-  currentNewsTab->openNewsNewTab();
-}
-// ----------------------------------------------------------------------------
-void MainWindow::slotOpenNewsBackgroundTab()
-{
-  openNewsTab_ = NEW_TAB_BACKGROUND;
-  currentNewsTab->openNewsNewTab();
 }
 
 /** @brief Copy news URL-link
@@ -6437,7 +6323,7 @@ void MainWindow::setCurrentTab(int index, bool updateCurrentTab)
  *---------------------------------------------------------------------------*/
 void MainWindow::findText()
 {
-  if (currentNewsTab->type_ < NewsTabWidget::TabTypeWeb) {
+  if (currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel) {
     if (!currentNewsTab->findText_->hasFocus())
       currentNewsTab->findText_->setFocus();
     else
@@ -6566,7 +6452,7 @@ void MainWindow::slotOpenNew(int feedId, int newsId)
   feedsModel_->setData(feedsModel_->indexSibling(feedIndex, "currentNews"),
                            newsId);
 
-  if (stackedWidget_->count() && currentNewsTab->type_ < NewsTabWidget::TabTypeWeb) {
+  if (stackedWidget_->count() && currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel) {
     currentNewsTab->newsHeader_->saveStateColumns(currentNewsTab);
   }
 
@@ -6626,7 +6512,7 @@ void MainWindow::slotMarkReadNewsInNotification(int feedId, int newsId, int read
 {
   QSqlQuery q;
   bool showNews = false;
-  if (currentNewsTab->type_ < NewsTabWidget::TabTypeWeb) {
+  if (currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel) {
     int cnt = newsModel_->rowCount();
     for (int i = 0; i < cnt; ++i) {
       if (newsId == newsModel_->index(i, newsModel_->fieldIndex("id")).data().toInt()) {
@@ -6674,7 +6560,7 @@ void MainWindow::slotDeleteNewsInNotification(int feedId, int newsId)
                arg(QDateTime::currentDateTime().toString(Qt::ISODate)).
                arg(newsId));
 
-  if (currentNewsTab->type_ < NewsTabWidget::TabTypeWeb) {
+  if (currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel) {
     for (int i = 0; i < newsModel_->rowCount(); ++i) {
       if (newsId == newsModel_->index(i, newsModel_->fieldIndex("id")).data().toInt()) {
         newsModel_->setData(newsModel_->index(i, newsModel_->fieldIndex("new")), 0);
@@ -6712,7 +6598,7 @@ void MainWindow::slotMarkAllReadNewsInNotification()
     QList<int> idFeedList = notificationWidget->idFeedList();
     QList<int> idNewsList = notificationWidget->idNewsList();
 
-    if (currentNewsTab->type_ < NewsTabWidget::TabTypeWeb) {
+    if (currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel) {
       for (int i = 0; i < newsModel_->rowCount(); ++i) {
         if (idNewsList.contains(newsModel_->index(i, newsModel_->fieldIndex("id")).data().toInt())) {
           newsModel_->setData(
@@ -6965,7 +6851,7 @@ void MainWindow::slotMoveIndex(const QModelIndex &indexWhere, int how)
  *---------------------------------------------------------------------------*/
 void MainWindow::slotCategoriesClicked(QTreeWidgetItem *item, int, bool createTab)
 {
-  if (stackedWidget_->count() && currentNewsTab->type_ < NewsTabWidget::TabTypeWeb) {
+  if (stackedWidget_->count() && currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel) {
     currentNewsTab->newsHeader_->saveStateColumns(currentNewsTab);
     Settings settings;
     settings.setValue("NewsTabSplitterState", currentNewsTab->newsTabWidgetSplitter_->saveState());
@@ -7224,7 +7110,7 @@ void MainWindow::feedsSplitterMoved(int pos, int)
  *---------------------------------------------------------------------------*/
 void MainWindow::setLabelNews(QAction *action)
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeWeb) return;
+  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
 
   newsLabelAction_->setIcon(action->icon());
   newsLabelAction_->setToolTip(action->text());
@@ -7237,7 +7123,7 @@ void MainWindow::setLabelNews(QAction *action)
  *---------------------------------------------------------------------------*/
 void MainWindow::setDefaultLabelNews()
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeWeb) return;
+  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
 
   currentNewsTab->setLabelNews(newsLabelAction_->data().toInt());
 }
@@ -7250,7 +7136,7 @@ void MainWindow::getLabelNews()
     newsLabelGroup_->actions().at(i)->setChecked(false);
   }
 
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeWeb) return;
+  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
 
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(
         newsModel_->fieldIndex("label"));
@@ -7391,7 +7277,7 @@ void MainWindow::restoreLastNews()
  *---------------------------------------------------------------------------*/
 void MainWindow::nextUnreadNews()
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeWeb) return;
+  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
   newsView_->clearSelection();
 
   int newsRow = currentNewsTab->findUnreadNews(true);
@@ -7454,7 +7340,7 @@ void MainWindow::nextUnreadNews()
  *---------------------------------------------------------------------------*/
 void MainWindow::prevUnreadNews()
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeWeb) return;
+  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
   newsView_->clearSelection();
 
   int newsRow = currentNewsTab->findUnreadNews(false);
@@ -7533,7 +7419,6 @@ void MainWindow::showCustomizeToolbarDlg(QAction *action)
   if (action->objectName() == "customizeFeedsToolbarAct") {
     toolbar = feedsToolBar_;
   } else if (action->objectName() == "customizeNewsToolbarAct") {
-    if (currentNewsTab->type_ == NewsTabWidget::TabTypeWeb) return;
     if (currentNewsTab->type_ == NewsTabWidget::TabTypeDownloads) return;
     toolbar = currentNewsTab->newsToolBar_;
   }
@@ -7601,12 +7486,12 @@ void MainWindow::sortedByTitleFeedsTree()
 void MainWindow::showNewsMenu()
 {
   if (currentNewsTab)
-    newsSortByMenu_->setEnabled(currentNewsTab->type_ < NewsTabWidget::TabTypeWeb);
+    newsSortByMenu_->setEnabled(currentNewsTab->type_ <= NewsTabWidget::TabTypeLabel);
 }
 // ----------------------------------------------------------------------------
 void MainWindow::showNewsSortByMenu()
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeWeb) return;
+  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
 
   QListIterator<QAction *> iter(newsSortByColumnGroup_->actions());
   while (iter.hasNext()) {
@@ -7639,7 +7524,7 @@ void MainWindow::showNewsSortByMenu()
 // ----------------------------------------------------------------------------
 void MainWindow::setNewsSortByColumn()
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeWeb) return;
+  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
 
   int lIdx = newsSortByColumnGroup_->checkedAction()->data().toInt();
   if (newsSortOrderGroup_->actions().at(0)->isChecked()) {
@@ -7789,7 +7674,6 @@ void MainWindow::webViewFullScreen(bool on)
   pushButtonNull_->setVisible(!on);
   tabBarWidget_->setVisible(!on);
   currentNewsTab->newsWidget_->setVisible(!on);
-  currentNewsTab->webControlPanel_->setVisible(!on);
   pushButtonNull_->setVisible(!on);
   statusBar()->setVisible(!on);
   setFullScreen();

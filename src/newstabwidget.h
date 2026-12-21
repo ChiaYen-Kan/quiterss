@@ -27,7 +27,6 @@
 #include "feedsview.h"
 #include "findtext.h"
 #include "lineedit.h"
-#include "locationbar.h"
 #include "newsheader.h"
 #include "newsmodel.h"
 #include "newsview.h"
@@ -52,7 +51,6 @@ public:
     TabTypeStar,
     TabTypeDel,
     TabTypeLabel,
-    TabTypeWeb,
     TabTypeDownloads
   };
 
@@ -75,9 +73,7 @@ public:
   void showLabelsMenu();
 
   bool openUrl(const QUrl &url);
-  void openInBrowserNews();
   void openInExternalBrowserNews();
-  void openNewsNewTab();
 
   void updateWebView(QModelIndex index);
   void hideWebContent();
@@ -114,9 +110,6 @@ public:
 
   QWidget *newsWidget_;
   WebView *webView_;
-  QToolBar *webToolBar_;
-  LocationBar *locationBar_;
-  QWidget *webControlPanel_;
 
   QLabel *newsIconTitle_;
   QMovie *newsIconMovie_;
@@ -152,25 +145,17 @@ private slots:
   void slotMarkReadTimeout();
 
   void slotSetHtmlWebView(const QString &html);
-  void webHomePage();
-  void openPageInExternalBrowser();
   void slotLinkClicked(QUrl url);
   void slotSetValue(int value);
   void slotLoadStarted();
   void slotLoadFinished(bool);
-  void slotUrlEnter();
-  void slotUrlChanged(const QUrl &url);
-  void openUrlInExternalBrowser();
 
   void slotTabClose();
-  void webTitleChanged(QString title);
   void openLink();
-  void openLinkInNewTab();
 
   void slotFindText(const QString& text);
   void slotSelectFind();
 
-  void setWebToolbarVisible(bool show = true, bool checked = true);
   void setWebWidgetVisible();
 
   void slotNewslLabelClicked(QModelIndex index);
@@ -179,7 +164,6 @@ private:
   void createNewsList();
   void createWebWidget();
   QString getHtmlLabels(int row);
-  void actionNewspaper(QUrl url);
 
   MainWindow *mainWindow_;
   QSqlDatabase db_;
