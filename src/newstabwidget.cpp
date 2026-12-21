@@ -429,8 +429,6 @@ void NewsTabWidget::createWebWidget()
   connect(webView_, SIGNAL(loadStarted()), this, SLOT(slotLoadStarted()));
   connect(webView_, SIGNAL(loadFinished(bool)), this, SLOT(slotLoadFinished(bool)));
   connect(webView_->page(), SIGNAL(linkClicked(QUrl)), this, SLOT(slotLinkClicked(QUrl)));
-  connect(webView_->page(), SIGNAL(linkHovered(QString,QString,QString)),
-          this, SLOT(slotLinkHovered(QString,QString,QString)));
   connect(webView_, SIGNAL(loadProgress(int)), this, SLOT(slotSetValue(int)), Qt::QueuedConnection);
 
   connect(webView_, SIGNAL(titleChanged(QString)),
@@ -440,11 +438,6 @@ void NewsTabWidget::createWebWidget()
   connect(webView_->page()->action(QWebEnginePage::OpenLinkInNewWindow), SIGNAL(triggered()),
           this, SLOT(openLinkInNewTab()));
 
-  connect(webView_, SIGNAL(showContextMenu(QPoint)),
-          this, SLOT(showContextWebPage(QPoint)), Qt::QueuedConnection);
-  connect(webView_, SIGNAL(signalGoHome()),
-          this, SLOT(webHomePage()));
-
   connect(mainWindow_->autoLoadImagesToggle_, SIGNAL(triggered()),
           this, SLOT(setAutoLoadImages()));
   connect(mainWindow_->browserToolbarToggle_, SIGNAL(triggered()),
@@ -453,10 +446,8 @@ void NewsTabWidget::createWebWidget()
           this, SLOT(setWebWidgetVisible()));
 
   connect(locationBar_, SIGNAL(returnPressed()),this, SLOT(slotUrlEnter()));
-  connect(webView_, SIGNAL(rssChanged(bool)), locationBar_, SLOT(showRssIcon(bool)));
   connect(webView_, SIGNAL(urlChanged(QUrl)),
           this, SLOT(slotUrlChanged(QUrl)), Qt::QueuedConnection);
-
 
   connect(webView_->page()->action(QWebEnginePage::SavePage), SIGNAL(triggered(void)), mainWindow_, SLOT(slotSavePageAs(void)));
 }
@@ -742,21 +733,21 @@ void NewsTabWidget::slotNewsViewDoubleClicked(QModelIndex index)
 // ----------------------------------------------------------------------------
 void NewsTabWidget::slotNewsMiddleClicked(QModelIndex index)
 {
-//  if (!index.isValid()) return;
-//
-//  if (mainWindow_->markNewsReadOn_ && mainWindow_->markCurNewsRead_)
-//    slotSetItemRead(index, 1);
-//
-//  if (QApplication::keyboardModifiers() == Qt::NoModifier) {
-//    webView_->buttonClick_ = MIDDLE_BUTTON;
-//  } else if (QApplication::keyboardModifiers() == Qt::AltModifier) {
-//    webView_->buttonClick_ = LEFT_BUTTON_ALT;
-//  } else {
-//    webView_->buttonClick_ = MIDDLE_BUTTON_MOD;
-//  }
-//
-//  QUrl url = QUrl::fromEncoded(getLinkNews(index.row()).toUtf8());
-//  slotLinkClicked(url);
+  if (!index.isValid()) return;
+
+  if (mainWindow_->markNewsReadOn_ && mainWindow_->markCurNewsRead_)
+    slotSetItemRead(index, 1);
+
+  if (QApplication::keyboardModifiers() == Qt::NoModifier) {
+    webView_->buttonClick_ = MIDDLE_BUTTON;
+  } else if (QApplication::keyboardModifiers() == Qt::AltModifier) {
+    webView_->buttonClick_ = LEFT_BUTTON_ALT;
+  } else {
+    webView_->buttonClick_ = MIDDLE_BUTTON_MOD;
+  }
+
+  QUrl url = QUrl::fromEncoded(getLinkNews(index.row()).toUtf8());
+  slotLinkClicked(url);
 }
 
 /** @brief Process pressing UP-key
@@ -1936,13 +1927,6 @@ void NewsTabWidget::slotLinkClicked(QUrl url)
   openUrl(url);
 }
 //----------------------------------------------------------------------------
-void NewsTabWidget::slotLinkHovered(const QString &link, const QString &, const QString &)
-{
-  if (QUrl(link).scheme() == QLatin1String("quiterss")) return;
-
-  mainWindow_->statusBar()->showMessage(link.simplified(), 3000);
-}
-//----------------------------------------------------------------------------
 void NewsTabWidget::slotSetValue(int value)
 {
   emit loadProgress(value);
@@ -2312,29 +2296,6 @@ void NewsTabWidget::slotSelectFind()
     webView_->findText("", QFlags<QWebEnginePage::FindFlag>(0));
 
     slotFindText(findText_->text());
-}
-//----------------------------------------------------------------------------
-void NewsTabWidget::showContextWebPage(const QPoint &p)
-{
-  QMenu menu;
-  QMenu *pageMenu = webView_->createStandardContextMenu();
-  if (pageMenu) {
-    menu.addActions(pageMenu->actions());
-
-    webView_->page()->action(QWebEnginePage::OpenLinkInThisWindow)->setText(tr("Open Link"));
-    webView_->page()->action(QWebEnginePage::OpenLinkInNewWindow)->setText(tr("Open in New Tab"));
-    webView_->page()->action(QWebEnginePage::DownloadLinkToDisk)->setText(tr("Save Link..."));
-    webView_->page()->action(QWebEnginePage::DownloadImageToDisk)->setText(tr("Save Image..."));
-    webView_->page()->action(QWebEnginePage::CopyLinkToClipboard)->setText(tr("Copy Link"));
-    webView_->page()->action(QWebEnginePage::Copy)->setText(tr("Copy"));
-    webView_->page()->action(QWebEnginePage::Back)->setText(tr("Go Back"));
-    webView_->page()->action(QWebEnginePage::Forward)->setText(tr("Go Forward"));
-    webView_->page()->action(QWebEnginePage::Stop)->setText(tr("Stop"));
-    webView_->page()->action(QWebEnginePage::Reload)->setText(tr("Reload"));
-    webView_->page()->action(QWebEnginePage::CopyImageToClipboard)->setText(tr("Copy Image"));
-    webView_->page()->action(QWebEnginePage::CopyImageUrlToClipboard)->setText(tr("Copy Image Address"));
-    menu.exec(webView_->mapToGlobal(p));
-  }
 }
 
 /** @brief Open link in external browser
