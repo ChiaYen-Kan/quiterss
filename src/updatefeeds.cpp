@@ -1384,8 +1384,12 @@ void UpdateObject::startCleanUp(bool isShutdown, QStringList feedsIdList, QList<
   db_.commit();
 
   if (!mainApp->storeDBMemory()) {
-    if ((cleanupOn && optimizeDB) || !isShutdown)
-      db_.exec("VACUUM");
+    if ((cleanupOn && optimizeDB) || !isShutdown) {
+      QSqlQuery query(db_);
+      if (!query.exec(QStringLiteral("VACUUM"))) {
+        qWarning() << __PRETTY_FUNCTION__ << "VACUUM failed:" << query.lastError().text();
+      }
+    }
   } else {
     saveMemoryDatabase();
     if ((cleanupOn && optimizeDB) || !isShutdown)
