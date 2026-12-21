@@ -47,8 +47,6 @@ jobs:
           windeployqt --no-opengl-sw --force ./release/target/QuiteRSS.exe
       - name: Deploy - mingw
         run: |
-          # cp $MSYSTEM_PREFIX/bin/libcrypto-*.dll ./release/target/
-          # cp $MSYSTEM_PREFIX/bin/libssl-*.dll ./release/target/
           ldd ./release/target/QuiteRSS.exe | grep "=> /" | grep ${{matrix.sys}} | awk '{print $3}' | xargs -I '{}' cp -v '{}' ./release/target/
       # - name: Deploy - Qt imageformats dependency
       #   working-directory: ./release/target/
@@ -63,6 +61,12 @@ jobs:
           cp -rvf ./sound ./release/target/
           cp -rvf ./style ./release/target/
           touch release/target/portable.dat
+
+          mkdir -p ./release/target/share
+          mkdir -p ./release/target/share/qt6
+
+          mv ./release/target/resources ./release/target/share/qt6/
+          mv ./release/target/translations ./release/target/share/qt6/
       - name: Deploy - upx
         run: |
           upx --best --brute --ultra-brute -v release/target/QuiteRSS.exe
