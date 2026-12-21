@@ -2585,33 +2585,6 @@ QString NewsTabWidget::getLinkNews(int row)
   return linkString.simplified();
 }
 
-void NewsTabWidget::savePageAsDescript()
-{
-  if (type_ >= TabTypeWeb) return;
-
-  QModelIndex curIndex = newsView_->currentIndex();
-  if (!curIndex.isValid()) return;
-
-  // QString html = webView_->page()->currentFrame()->toHtml().replace("'", "''");
-  QString html;
-  bool done = false;
-  webView_->page()->runJavaScript(QString("document.body.innerHTML"),
-                                              [&](QVariant v){
-                                                html = v.toString().replace("'", "''");
-                                                done = true;
-                                              });
-
-  while (!done){}
-
-  newsModel_->setData(
-        newsModel_->index(curIndex.row(), newsModel_->fieldIndex("content")),
-        html);
-  int newsId = newsModel_->dataField(curIndex.row(), "id").toInt();
-  QString qStr = QString("UPDATE news SET content='%1' WHERE id=='%2'").
-      arg(html).arg(newsId);
-  mainApp->sqlQueryExec(qStr);
-}
-
 QString NewsTabWidget::getHtmlLabels(int row)
 {
   QStringList strLabelIdList = newsModel_->dataField(row, "label").toString().

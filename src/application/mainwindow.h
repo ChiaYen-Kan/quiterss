@@ -126,7 +126,6 @@ public:
   QAction *nextUnreadNewsAct_;
   QAction *autoLoadImagesToggle_;
   QAction *savePageAsAct_;
-  QAction *savePageAsDescriptAct_;
   QAction *restoreNewsAct_;
   QAction *restoreLastNewsAct_;
   QAction *newsLabelAction_;
@@ -393,7 +392,6 @@ private slots:
   void slotReportProblem();
 
   void slotSavePageAs();
-  void slotSavePageAsDescript();
 
   void setFullScreen();
   void setStayOnTop();
