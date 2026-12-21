@@ -56,12 +56,6 @@ public:
     TabTypeDownloads
   };
 
-  enum RefreshNewspaper {
-    RefreshAll,
-    RefreshInsert,
-    RefreshWithPos
-  };
-
   explicit NewsTabWidget(QWidget *parent, TabType type, int feedId = -1, int feedParId = -1);
   ~NewsTabWidget();
 
@@ -69,7 +63,6 @@ public:
 
   void retranslateStrings();
   void setSettings(bool init = true, bool newTab = true);
-  void setNewsLayout();
   void setBrowserPosition();
   void markNewsRead();
   void markAllNewsRead();
@@ -87,7 +80,6 @@ public:
   void openNewsNewTab();
 
   void updateWebView(QModelIndex index);
-  void loadNewspaper(int refresh = RefreshAll);
   void hideWebContent();
   QString getLinkNews(int row);
 

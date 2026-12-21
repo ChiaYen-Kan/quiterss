@@ -582,13 +582,7 @@ void NewsTabWidget::setSettings(bool init, bool newTab)
     separatorRAct_->setVisible(type_ == TabTypeDel);
     mainWindow_->restoreNewsAct_->setVisible(type_ == TabTypeDel);
 
-    switch (mainWindow_->newsLayout_) {
-    case 1:
-      newsWidget_->setVisible(false);
-      break;
-    default:
-      newsWidget_->setVisible(true);
-    }
+    newsWidget_->setVisible(true);
   }
 }
 
@@ -644,13 +638,7 @@ void NewsTabWidget::setAutoLoadImages(bool apply)
     if (autoLoadImages_) {
       if ((webView_->title() == "news_descriptions") &&
           (type_ == NewsTabWidget::TabTypeFeed)) {
-        switch (mainWindow_->newsLayout_) {
-        case 1:
-          loadNewspaper();
-          break;
-        default:
-          updateWebView(newsView_->currentIndex());
-        }
+        updateWebView(newsView_->currentIndex());
       } else {
         webView_->reload();
       }
@@ -668,8 +656,6 @@ void NewsTabWidget::slotNewsViewClicked(QModelIndex index)
 // ----------------------------------------------------------------------------
 void NewsTabWidget::slotNewsViewSelected(QModelIndex index, bool clicked)
 {
-  if (mainWindow_->newsLayout_ == 1) return;
-
   int newsId = newsModel_->dataField(index.row(), "id").toInt();
   if (mainWindow_->markNewsReadOn_ && mainWindow_->markPrevNewsRead_ &&
       (newsId != currentNewsIdOld)) {
@@ -1008,8 +994,6 @@ void NewsTabWidget::markAllNewsRead()
   while (newsModel_->canFetchMore())
     newsModel_->fetchMore();
 
-  loadNewspaper(RefreshWithPos);
-
   newsView_->setCurrentIndex(newsModel_->index(currentRow, newsModel_->fieldIndex("title")));
 
   foreach (QString feedId, feedIdList) {
@@ -1254,8 +1238,6 @@ void NewsTabWidget::restoreNews()
 
   while (newsModel_->canFetchMore())
     newsModel_->fetchMore();
-
-  loadNewspaper(RefreshWithPos);
 
   if (curIndex.row() == newsModel_->rowCount())
     curIndex = newsModel_->index(curIndex.row()-1, newsModel_->fieldIndex("title"));
@@ -1551,309 +1533,6 @@ void NewsTabWidget::updateWebView(QModelIndex index)
   }
 }
 
-void NewsTabWidget::loadNewspaper(int refresh)
-{
-#if 0
-  if (mainWindow_->newsLayout_ != 1) return;
-  setWebToolbarVisible(false, false);
-  webView_->setUpdatesEnabled(false);
-
-  int sortOrder = newsHeader_->sortIndicatorOrder();
-  int scrollBarValue = 0;
-  int height = 0;
-  if (refresh != RefreshAll) {
-    // scrollBarValue = webView_->page()->mainFrame().scrollBarValue(Qt::Vertical);
-      height = webView_->page()->mainFrame().size().height();
-  }
-  webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, true);
-
-  QString htmlStr;
-  QUrl hostUrl;
-  bool ltr = true;
-
-  if (type_ == TabTypeFeed) {
-    QModelIndex feedIndex = feedsProxyModel_->mapToSource(feedsView_->currentIndex());
-    hostUrl = feedsModel_->dataField(feedIndex, "htmlUrl").toString();
-    ltr = !feedsModel_->dataField(feedIndex, "layoutDirection").toInt();
-  }
-
-  if ((refresh == RefreshAll) || (refresh == RefreshWithPos)) {
-    QString cssStr = cssString_.
-        arg(ltr ? "left" : "right"). // text-align
-        arg(ltr ? "ltr" : "rtl"). // direction
-        arg(ltr ? "right" : "left"); // "Date" text-align
-    htmlStr = newspaperHeadHtml_.arg(cssStr, hostUrl.toString());
-
-    webView_->setHtml(htmlStr);
-  }
-
-  int idx = -1;
-  if ((refresh == RefreshInsert) && (sortOrder == Qt::DescendingOrder))
-    idx = newsModel_->rowCount();
-  while (1) {
-    if ((refresh == RefreshInsert) && (sortOrder == Qt::DescendingOrder)) {
-      idx--;
-      if (idx < 0)
-        break;
-    } else {
-      idx++;
-      if (idx >= newsModel_->rowCount())
-        break;
-    }
-
-    QModelIndex index = newsModel_->index(idx, newsModel_->fieldIndex("id"));
-    QString newsId = newsModel_->dataField(index.row(), "id").toString();
-
-    if (refresh == RefreshInsert) {
-        // The QFuture interface is horrible, where is setResult?
-        bool done = false;
-        bool element_exists = false;
-        webView_->page()->mainFrame().runJavaScript(QString("document.findElementById('newsItem%1') !== null").arg(newsId),
-                                                    [&](QVariant v){
-                                                        element_exists = v.value<bool>();
-                                                        done = true;
-                                                    });
-
-        while (!done) {}
-        if (element_exists)
-            continue;
-
-      //QWebElement document = webView_->page()->mainFrame()->documentElement();
-      //QWebElement element = document.findFirst(QString("div[id=newsItem%1]").arg(newsId));
-      //if (!element.isNull()) {
-      //  continue;
-      //}
-    }
-
-    linkNewsString_ = getLinkNews(index.row());
-    QString linkString = linkNewsString_;
-
-    QString content = newsModel_->dataField(index.row(), "content").toString();
-    if (!content.contains(QzRegExp("<html(.*)</html>", Qt::CaseInsensitive))) {
-      QString description = newsModel_->dataField(index.row(), "description").toString();
-      if (content.isEmpty() || (description.length() > content.length())) {
-        content = description;
-      }
-
-      //      QTextDocumentFragment textDocument = QTextDocumentFragment::fromHtml(content);
-      //      content = textDocument.toPlainText();
-      //      content = webView_->fontMetrics().elidedText(
-      //            content, Qt::ElideRight, 1500);
-
-      QString feedId = newsModel_->dataField(index.row(), "feedId").toString();
-      QModelIndex feedIndex = feedsModel_->indexById(feedId.toInt());
-
-      QString iconStr = "qrc:/images/bulletRead";
-      QString titleStyle = "read";
-      if (newsModel_->dataField(index.row(), "new").toInt() == 1) {
-        iconStr = "qrc:/images/bulletNew";
-        titleStyle = "unread";
-      } else if (newsModel_->dataField(index.row(), "read").toInt() == 0) {
-        iconStr = "qrc:/images/bulletUnread";
-        titleStyle = "unread";
-      }
-      QString readImg = QString("<a href=\"quiterss://read.action.ui?#%1\" title='%3'>"
-                                "<img class='quiterss-img' id=\"readAction%1\" src=\"%2\"/></a>").
-          arg(newsId).arg(iconStr).arg(tr("Mark Read/Unread"));
-
-      QString feedImg;
-      QByteArray byteArray = feedsModel_->dataField(feedIndex, "image").toByteArray();
-      if (!byteArray.isEmpty())
-        feedImg = QString("<img class='quiterss-img' src=\"data:image/png;base64,") % byteArray % "\"/>";
-      else
-        feedImg = QString("<img class='quiterss-img' src=\"qrc:/images/feed\"/>");
-
-      QString titleString = newsModel_->dataField(index.row(), "title").toString();
-      if (!linkString.isEmpty()) {
-        titleString = QString("<a href='%1' class='%2' id='title%3'>%4</a>").
-            arg(linkString, titleStyle, newsId, titleString);
-      }
-
-      QDateTime dtLocal;
-      QString dateString = newsModel_->dataField(index.row(), "published").toString();
-      if (!dateString.isNull()) {
-        QDateTime dtLocalTime = QDateTime::currentDateTime();
-        QDateTime dtUTC = QDateTime(dtLocalTime.date(), dtLocalTime.time(), Qt::UTC);
-        int nTimeShift = dtLocalTime.secsTo(dtUTC);
-
-        QDateTime dt = QDateTime::fromString(dateString, Qt::ISODate);
-        dtLocal = dt.addSecs(nTimeShift);
-      } else {
-        dtLocal = QDateTime::fromString(
-              newsModel_->dataField(index.row(), "received").toString(),
-              Qt::ISODate);
-      }
-      if (QDateTime::currentDateTime().date() <= dtLocal.date())
-        dateString = dtLocal.toString(mainWindow_->formatTime_);
-      else
-        dateString = dtLocal.toString(mainWindow_->formatDate_ + " " + mainWindow_->formatTime_);
-
-      // Create author panel from news author
-      QString authorString;
-      QString authorName = newsModel_->dataField(index.row(), "author_name").toString();
-      QString authorEmail = newsModel_->dataField(index.row(), "author_email").toString();
-      QString authorUri = newsModel_->dataField(index.row(), "author_uri").toString();
-
-      QzRegExp reg("(^\\S+@\\S+\\.\\S+)", Qt::CaseInsensitive);
-      int pos = reg.indexIn(authorName);
-      if (pos > -1) {
-        authorName.replace(reg.cap(1), QString(" <a href='mailto:%1'>%1</a>").arg(reg.cap(1)));
-      }
-      authorString = authorName;
-
-      if (!authorEmail.isEmpty())
-        authorString.append(QString(" <a href='mailto:%1'>e-mail</a>").arg(authorEmail));
-      if (!authorUri.isEmpty())
-        authorString.append(QString(" <a href='%1'>page</a>"). arg(authorUri));
-
-      // If news author is absent, create author panel from feed author
-      // @note(arhohryakov:2012.01.03) Author is got from current feed, because
-      //   news is belong to it
-      if (authorString.isEmpty()) {
-        authorName  = feedsModel_->dataField(feedIndex, "author_name").toString();
-        authorEmail = feedsModel_->dataField(feedIndex, "author_email").toString();
-        authorUri   = feedsModel_->dataField(feedIndex, "author_uri").toString();
-
-        authorString = authorName;
-        if (!authorEmail.isEmpty())
-          authorString.append(QString(" <a href='mailto:%1'>e-mail</a>").arg(authorEmail));
-        if (!authorUri.isEmpty())
-          authorString.append(QString(" <a href='%1'>page</a>").arg(authorUri));
-      }
-
-      QString commentsStr;
-      QString commentsUrl = newsModel_->dataField(index.row(), "comments").toString();
-      if (!commentsUrl.isEmpty()) {
-        commentsStr = QString("<a href=\"%1\"> %2</a>").arg(commentsUrl, tr("Comments"));
-      }
-
-      QString category = newsModel_->dataField(index.row(), "category").toString();
-
-      if (!authorString.isEmpty()) {
-        authorString = QString(tr("Author: %1")).arg(authorString);
-        if (!commentsStr.isEmpty())
-          authorString.append(QString(" | %1").arg(commentsStr));
-        if (!category.isEmpty())
-          authorString.append(QString(" | %1").arg(category));
-      } else {
-        if (!commentsStr.isEmpty())
-          authorString.append(commentsStr);
-        if (!category.isEmpty()) {
-          if (!commentsStr.isEmpty())
-            authorString.append(QString(" | %1").arg(category));
-          else
-            authorString.append(category);
-        }
-      }
-
-      QString labelsString = getHtmlLabels(index.row());
-      authorString.append(QString("<table class=\"labels\" id=\"labels%1\"><tr>%2</tr></table>").
-                          arg(newsId).arg(labelsString));
-
-      QString enclosureStr;
-      QString enclosureUrl = newsModel_->dataField(index.row(), "enclosure_url").toString();
-      if (!enclosureUrl.isEmpty()) {
-        QString type = newsModel_->dataField(index.row(), "enclosure_type").toString();
-        if (type.contains("image")) {
-          if (!content.contains(enclosureUrl) && autoLoadImages_) {
-            enclosureStr = QString("<IMG SRC=\"%1\" class=\"enclosureImg\"><p>").
-                arg(enclosureUrl);
-          }
-        } else {
-          if (type.contains("audio")) {
-            type = tr("audio");
-            enclosureStr = audioPlayerHtml_.arg(enclosureUrl);
-            enclosureStr.append("<p>");
-          }
-          else if (type.contains("video")) {
-            type = tr("video");
-            enclosureStr = videoPlayerHtml_.arg(enclosureUrl);
-            enclosureStr.append("<p>");
-          }
-          else type = tr("media");
-
-          enclosureStr.append(QString("<a href=\"%1\" class=\"enclosure\"> %2 %3 </a><p>").
-                              arg(enclosureUrl, tr("Link to"), type));
-        }
-      }
-
-      content = enclosureStr + content;
-
-      if (!autoLoadImages_) {
-        QzRegExp reg("<img[^>]+>", Qt::CaseInsensitive);
-        content = content.remove(reg);
-      }
-
-      iconStr = "qrc:/images/starOff";
-      if (newsModel_->dataField(index.row(), "starred").toInt() == 1) {
-        iconStr = "qrc:/images/starOn";
-      }
-      QString starAction = QString("<div class=\"star-action\">"
-                                   "<a href=\"quiterss://star.action.ui?#%1\" title='%3'>"
-                                   "<img class='quiterss-img' id=\"starAction%1\" src=\"%2\"/></a></div>").
-          arg(newsId).arg(iconStr).arg(tr("Mark News Star"));
-      QString labelsMenu = QString("<div class=\"labels-menu\">"
-                                   "<a href=\"quiterss://labels.menu.ui?#%1\" title='%2'>"
-                                   "<img class='quiterss-img' id=\"labelsMenu%1\" src=\"qrc:/images/label_5\"/></a></div>").
-          arg(newsId).arg(tr("Label"));
-      QString openBrowserAction = QString("<div class=\"open-browser\">"
-                                          "<a href=\"quiterss://open.browser.ui?#%1\" title='%2'>"
-                                          "<img class='quiterss-img' id=\"openBrowser%1\" src=\"qrc:/images/openBrowser\"/></a></div>").
-          arg(newsId).arg(tr("Open News in External Browser"));
-      QString openHomeAction = QString("<div class=\"open-home\">"
-                                       "<a href=\"quiterss://open.home.ui?#%1\" title='%2'>"
-                                       "<img class='quiterss-img' id=\"openHome%1\" src=\"qrc:/images/homePageNewspaper\"/></a></div>").
-          arg(newsId).arg(tr("Open Homepage Feed"));
-      QString deleteAction = QString("<div class=\"delete-action\">"
-                                     "<a href=\"quiterss://delete.action.ui?#%1\" title='%2'>"
-                                     "<img class='quiterss-img' id=\"deleteAction%1\" src=\"qrc:/images/delete\"/></a></div>").
-          arg(newsId).arg(tr("Delete"));
-      QString actionNews = starAction % labelsMenu %
-          openBrowserAction %
-          openHomeAction % deleteAction;
-
-      QString border = "1";
-      if (idx + 1 == newsModel_->rowCount())
-        border = "0";
-      if (ltr) {
-        htmlStr = newspaperHtml_.arg(newsId, border, readImg, feedImg, titleString,
-                                     dateString, authorString, content, actionNews);
-      } else {
-        htmlStr = newspaperHtmlRtl_.arg(newsId, border, readImg, feedImg, titleString,
-                                        dateString, authorString, content, actionNews);
-      }
-    } else {
-      if (!autoLoadImages_) {
-        content = content.remove(QzRegExp("<img[^>]+>", Qt::CaseInsensitive));
-      }
-      htmlStr = content;
-    }
-
-    htmlStr = htmlStr.replace("src=\"//", "src=\"http://");
-
-    //QWebElement document = webView_->page()->mainFrame()->documentElement();
-    //QWebElement element = document.findFirst("body");
-
-    if ((refresh == RefreshInsert) && (sortOrder == Qt::DescendingOrder))
-      // element.prependInside(htmlStr);
-      webView_->page()->mainFrame().runJavaScript(QString("document.body.innerHTML = '%1' + document.body.innerHTML").arg(htmlStr));
-    else
-      //element.appendInside(htmlStr);
-      webView_->page()->mainFrame().runJavaScript(QString("document.body.innerHTML = document.body.innerHTML + '%1'").arg(htmlStr));
-
-    qApp->processEvents();
-  }
-
-  webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, autoLoadImages_);
-  if ((refresh == RefreshInsert) && (sortOrder == Qt::DescendingOrder))
-    scrollBarValue += webView_->page()->mainFrame().size().height() - height;
-  //if (refresh != RefreshAll)
-  //  webView_->page()->mainFrame().setScrollBarValue(Qt::Vertical, scrollBarValue);
-
-  webView_->setUpdatesEnabled(true);
-#endif
-}
-
 /** @brief Asynchorous update web view
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::slotSetHtmlWebView(const QString &html)
@@ -1865,8 +1544,6 @@ void NewsTabWidget::slotSetHtmlWebView(const QString &html)
 
 void NewsTabWidget::hideWebContent()
 {
-  if (mainWindow_->newsLayout_ == 1) return;
-
   emit signalSetHtmlWebView();
   setWebToolbarVisible(false, false);
 }
@@ -1983,13 +1660,7 @@ void NewsTabWidget::slotUrlChanged(const QUrl &url)
 void NewsTabWidget::webHomePage()
 {
   if (type_ != TabTypeWeb) {
-    switch (mainWindow_->newsLayout_) {
-    case 1:
-      loadNewspaper();
-      break;
-    default:
-      updateWebView(newsView_->currentIndex());
-    }
+    updateWebView(newsView_->currentIndex());
   } else {
     webView_->history()->goToItem(webView_->history()->itemAt(0));
   }
@@ -2066,21 +1737,6 @@ void NewsTabWidget::openInExternalBrowserNews()
     }
   } else {
     openUrl(webView_->url());
-  }
-}
-
-void NewsTabWidget::setNewsLayout()
-{
-  if (type_ >= TabTypeWeb) return;
-
-  switch (mainWindow_->newsLayout_) {
-  case 1:
-    newsWidget_->setVisible(false);
-    loadNewspaper();
-    break;
-  default:
-    newsWidget_->setVisible(true);
-    updateWebView(newsView_->currentIndex());
   }
 }
 

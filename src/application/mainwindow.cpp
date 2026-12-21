@@ -815,23 +815,6 @@ void MainWindow::createActions()
   customizeNewsToolbarAct_ = new QAction(this);
   customizeNewsToolbarAct_->setObjectName("customizeNewsToolbarAct");
 
-  classicLayoutAct_ = new QAction(this);
-  classicLayoutAct_->setObjectName("classicLayoutAct_");
-  classicLayoutAct_->setIcon(QIcon(":/images/layout_classic"));
-  classicLayoutAct_->setCheckable(true);
-  classicLayoutAct_->setData(0);
-  newspaperLayoutAct_ = new QAction(this);
-  newspaperLayoutAct_->setObjectName("newspaperLayoutAct_");
-  newspaperLayoutAct_->setIcon(QIcon(":/images/layout_newspaper"));
-  newspaperLayoutAct_->setCheckable(true);
-  newspaperLayoutAct_->setData(1);
-  layoutToggle_ = new QAction(this);
-  layoutToggle_->setObjectName("layoutToggle");
-  layoutToggle_->setIcon(QIcon(":/images/layout_classic"));
-  this->addAction(layoutToggle_);
-  connect(layoutToggle_, SIGNAL(triggered()),
-          this, SLOT(setNewsLayout()));
-
   systemStyle_ = new QAction(this);
   systemStyle_->setObjectName("systemStyle_");
   systemStyle_->setCheckable(true);
@@ -1459,8 +1442,6 @@ void MainWindow::createShortcut()
   stayOnTopAct_->setShortcut(QKeySequence(Qt::Key_F10));
   listActions_.append(stayOnTopAct_);
 
-  listActions_.append(layoutToggle_);
-
   closeTabAct_->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_W));
   listActions_.append(closeTabAct_);
   listActions_.append(closeOtherTabsAct_);
@@ -1575,13 +1556,6 @@ void MainWindow::createMenu()
   customizeToolbarMenu_ = new QMenu(this);
   customizeToolbarMenu_->addActions(customizeToolbarGroup_->actions());
 
-  layoutGroup_ = new QActionGroup(this);
-  layoutGroup_->addAction(classicLayoutAct_);
-  layoutGroup_->addAction(newspaperLayoutAct_);
-  layoutMenu_ = new QMenu(this);
-  layoutMenu_->addActions(layoutGroup_->actions());
-  layoutToggle_->setMenu(layoutMenu_);
-
   styleGroup_ = new QActionGroup(this);
   styleGroup_->addAction(systemStyle_);
   styleGroup_->addAction(system2Style_);
@@ -1608,7 +1582,6 @@ void MainWindow::createMenu()
   viewMenu_->addMenu(toolbarsMenu_);
   viewMenu_->addMenu(customizeToolbarMenu_);
   viewMenu_->addSeparator();
-  viewMenu_->addMenu(layoutMenu_);
   viewMenu_->addMenu(browserPositionMenu_);
   viewMenu_->addMenu(styleMenu_);
   viewMenu_->addSeparator();
@@ -2045,19 +2018,6 @@ void MainWindow::loadSettings()
   indentationFeedsTreeAct_->setChecked(settings.value("indentationFeedsTree", true).toBool());
   slotIndentationFeedsTree();
 
-  newsLayout_ = settings.value("newsLayout", 0).toInt();
-  switch (newsLayout_) {
-  case 1:
-    newspaperLayoutAct_->setChecked(true);
-    layoutToggle_->setIcon(QIcon(":/images/layout_newspaper"));
-    break;
-  default:
-    classicLayoutAct_->setChecked(true);
-    layoutToggle_->setIcon(QIcon(":/images/layout_classic"));
-  }
-  connect(layoutGroup_, SIGNAL(triggered(QAction*)),
-          this, SLOT(setNewsLayout(QAction*)));
-
   browserPosition_ = settings.value("browserPosition", BOTTOM_POSITION).toInt();
   switch (browserPosition_) {
   case TOP_POSITION:   topBrowserPositionAct_->setChecked(true); break;
@@ -2288,7 +2248,6 @@ void MainWindow::saveSettings()
 
   settings.setValue("indentationFeedsTree", indentationFeedsTreeAct_->isChecked());
 
-  settings.setValue("newsLayout", newsLayout_);
   settings.setValue("browserPosition", browserPosition_);
 
   settings.setValue("openLinkInBackground", openLinkInBackground_);
@@ -2973,7 +2932,7 @@ void MainWindow::slotUpdateFeed(int feedId, bool changed, int newCount, bool fin
 
 /** @brief Process updating news list
  *---------------------------------------------------------------------------*/
-void MainWindow::slotUpdateNews(int refresh)
+void MainWindow::slotUpdateNews()
 {
   int newsId = newsModel_->index(
         newsView_->currentIndex().row(), newsModel_->fieldIndex("id")).data(Qt::EditRole).toInt();
@@ -2984,8 +2943,6 @@ void MainWindow::slotUpdateNews(int refresh)
     while (newsModel_->canFetchMore())
       newsModel_->fetchMore();
   }
-
-  currentNewsTab->loadNewspaper(refresh);
 
   QModelIndex index = newsModel_->index(0, newsModel_->fieldIndex("id"));
   QModelIndexList indexList = newsModel_->match(index, Qt::EditRole, newsId);
@@ -3564,7 +3521,7 @@ void MainWindow::showOptionDlg(int index)
       slotCloseTab(indexTab);
     }
     if ((tabBar_->currentIndex() == indexTab) && (indexTab > 0) && (tabLabelId == 0)) {
-      slotUpdateNews(NewsTabWidget::RefreshWithPos);
+      slotUpdateNews();
     }
   }
 
@@ -4294,8 +4251,6 @@ void MainWindow::setNewsFilter(QAction* pAct, bool clicked)
                              currentNewsTab->newsHeader_->sortIndicatorOrder());
   }
 
-  currentNewsTab->loadNewspaper();
-
   // Set icon right before user click
   if (pAct->objectName() == "filterNewsAll_") newsFilter_->setIcon(QIcon(":/images/filterOff"));
   else newsFilter_->setIcon(QIcon(":/images/filterOn"));
@@ -4468,8 +4423,6 @@ void MainWindow::slotRefreshNewsView(int nextUnread)
 
     while (newsModel_->canFetchMore())
       newsModel_->fetchMore();
-
-    currentNewsTab->loadNewspaper(NewsTabWidget::RefreshWithPos);
 
     newsView_->setCurrentIndex(newsModel_->index(currentRow, newsModel_->fieldIndex("title")));
   }
@@ -4792,11 +4745,6 @@ void MainWindow::retranslateStrings()
 
   toolBarLockAct_->setText(tr("Lock Toolbar"));
   toolBarHideAct_->setText(tr("Hide Toolbar"));
-
-  layoutMenu_->setTitle(tr("Layout"));
-  classicLayoutAct_->setText(tr("Classic"));
-  newspaperLayoutAct_->setText(tr("Newspaper"));
-  layoutToggle_->setText(tr("Layout"));
 
   styleMenu_->setTitle(tr("Application Style"));
   systemStyle_->setText(tr("System"));
@@ -6154,7 +6102,7 @@ void MainWindow::slotTabCurrentChanged(int index)
 
     setFeedsFilter(false);
 
-    slotUpdateNews(NewsTabWidget::RefreshWithPos);
+    slotUpdateNews();
     if (widget->isVisible())
       newsView_->setFocus();
     else
@@ -6196,7 +6144,7 @@ void MainWindow::slotTabCurrentChanged(int index)
     newsModel_ = currentNewsTab->newsModel_;
     newsView_ = currentNewsTab->newsView_;
 
-    slotUpdateNews(NewsTabWidget::RefreshWithPos);
+    slotUpdateNews();
     newsView_->setFocus();
 
     int unreadCount = widget->getUnreadCount(categoriesTree_->currentItem()->text(4));
@@ -6227,28 +6175,6 @@ void MainWindow::feedsColumnVisible(QAction *action)
     feedsView_->showColumn(idx);
   else
     feedsView_->hideColumn(idx);
-}
-
-void MainWindow::setNewsLayout(QAction *action)
-{
-  newsLayout_ = action->data().toInt();
-  switch (newsLayout_) {
-  case 1:
-    layoutToggle_->setIcon(QIcon(":/images/layout_newspaper"));
-    break;
-  default:
-    layoutToggle_->setIcon(QIcon(":/images/layout_classic"));
-  }
-  currentNewsTab->setNewsLayout();
-}
-
-void MainWindow::setNewsLayout()
-{
-  if ((newsLayout_ + 1) >= layoutGroup_->actions().count())
-    layoutGroup_->actions().at(0)->setChecked(true);
-  else
-    layoutGroup_->actions().at(newsLayout_ + 1)->setChecked(true);
-  setNewsLayout(layoutGroup_->checkedAction());
 }
 
 /** @brief Set browser position
@@ -6347,8 +6273,6 @@ void MainWindow::creatFeedTab(int feedId, int feedParId)
       while (widget->newsModel_->canFetchMore())
         widget->newsModel_->fetchMore();
     }
-
-    currentNewsTab->loadNewspaper();
 
     // focus feed has displayed before
     int newsRow = -1;
@@ -6763,8 +6687,6 @@ void MainWindow::slotDeleteNewsInNotification(int feedId, int newsId)
 
         while (newsModel_->canFetchMore())
           newsModel_->fetchMore();
-
-        currentNewsTab->loadNewspaper(NewsTabWidget::RefreshWithPos);
 
         QModelIndex curIndex;
         if (i == newsModel_->rowCount())
@@ -7187,8 +7109,6 @@ void MainWindow::slotCategoriesClicked(QTreeWidgetItem *item, int, bool createTa
       }
     }
 
-    currentNewsTab->loadNewspaper();
-
     // Search previous displayed news of the feed
     int newsRow = -1;
     if (openingFeedAction_ == 0) {
@@ -7401,19 +7321,9 @@ void MainWindow::slotSavePageAs()
   if (currentNewsTab->type_ == NewsTabWidget::TabTypeDownloads) return;
 
   QString fileName = currentNewsTab->webView_->title();
-  if (newsLayout_ == 0) {
-    if (fileName == "news_descriptions") {
-      int row = currentNewsTab->newsView_->currentIndex().row();
-      fileName = currentNewsTab->newsModel_->dataField(row, "title").toString();
-    }
-  } else {
-    if (currentNewsTab->type_ == NewsTabWidget::TabTypeFeed) {
-      QModelIndex feedIndex = feedsView_->currentIndex();
-      feedIndex = feedsProxyModel_->mapToSource(feedIndex);
-      fileName = feedsModel_->dataField(feedIndex, "text").toString();
-    } else {
-      fileName = categoriesTree_->currentItem()->text(0);
-    }
+  if (fileName == "news_descriptions") {
+    int row = currentNewsTab->newsView_->currentIndex().row();
+    fileName = currentNewsTab->newsModel_->dataField(row, "title").toString();
   }
   QString title = fileName.trimmed();
 
@@ -7465,8 +7375,6 @@ void MainWindow::restoreLastNews()
 
     while (newsModel_->canFetchMore())
       newsModel_->fetchMore();
-
-    currentNewsTab->loadNewspaper(NewsTabWidget::RefreshWithPos);
 
     QModelIndex index = newsModel_->index(0, newsModel_->fieldIndex("id"));
     QModelIndexList indexList = newsModel_->match(index, Qt::EditRole, newsIdCur);

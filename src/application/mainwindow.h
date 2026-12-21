@@ -210,7 +210,6 @@ public:
   bool askDownloadLocation_;
   int defaultZoomPages_;
 
-  int newsLayout_;
   int browserPosition_;
 
   QString newsFilterStr;
@@ -268,7 +267,7 @@ public slots:
   void myEmptyWorkingSet();
   void slotUpdateFeed(int feedId, bool changed, int newCount, bool finish);
   void slotFeedCountsUpdate(FeedCountStruct counts);
-  void slotUpdateNews(int refresh);
+  void slotUpdateNews();
   void slotUpdateStatus(int feedId, bool changed = true);
   void setNewsFilter(QAction*, bool clicked = true);
   void slotCloseTab(int index);
@@ -349,8 +348,6 @@ private slots:
   void slotTabCurrentChanged(int index);
   void slotTabMoved(int fromIndex, int toIndex);
   void feedsColumnVisible(QAction *action);
-  void setNewsLayout(QAction *action);
-  void setNewsLayout();
   void setBrowserPosition(QAction *action);
   void slotOpenNewsWebView();
 
@@ -506,9 +503,6 @@ private:
   QAction *customizeMainToolbarAct2_;
   QAction *customizeFeedsToolbarAct_;
   QAction *customizeNewsToolbarAct_;
-  QAction *classicLayoutAct_;
-  QAction *newspaperLayoutAct_;
-  QAction *layoutToggle_;
   QAction *systemStyle_;
   QAction *system2Style_;
   QAction *darkStyle_;
@@ -568,7 +562,6 @@ private:
   QAction *zoomTo100Act_;
 
   QActionGroup *customizeToolbarGroup_;
-  QActionGroup *layoutGroup_;
   QActionGroup *styleGroup_;
   QActionGroup *browserPositionGroup_;
   QActionGroup *feedsFilterGroup_;
@@ -603,7 +596,6 @@ private:
   QMenu *viewMenu_;
   QMenu *toolbarsMenu_;
   QMenu *customizeToolbarMenu_;
-  QMenu *layoutMenu_;
   QMenu *styleMenu_;
   QMenu *browserPositionMenu_;
   QMenu *feedMenu_;
