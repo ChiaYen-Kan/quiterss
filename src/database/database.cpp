@@ -211,12 +211,6 @@ const QString kCreatePasswordsTable(
     "password varchar "         // password
     ")");
 
-const QString kAddColumnsFeedsTableQuery(
-        "ALTER TABLE feeds ADD COLUMN addSingleNewsAnyDateOn integer default 1;"
-        "ALTER TABLE feeds ADD COLUMN avoidedOldSingleNewsDateOn integer default 0;"
-        "ALTER TABLE feeds ADD COLUMN avoidedOldSingleNewsDate varchar;"
-        );
-
 int Database::version()
 {
   return versionDB;
@@ -361,45 +355,105 @@ void Database::prepareDatabase()
 
 void Database::createTables(QSqlDatabase &db)
 {
-  db.transaction();
+  if (!db.transaction())
+  {
+    qWarning() << __PRETTY_FUNCTION__ << "Failed to start transaction:" << db.lastError().text();
+    return;
+  }
 
-  db.exec(kCreateFeedsTableQuery);
-  db.exec(kAddColumnsFeedsTableQuery);
-  db.exec(kCreateNewsTableQuery);
+  QSqlQuery query(db);
+  auto execSql = [&query, &db](const QString &sql) -> bool {
+    if (!query.exec(sql)) {
+      qWarning() << __PRETTY_FUNCTION__ << "SQL execution failed:" << query.lastError().text()
+                 << "\nSQL:" << sql;
+      db.rollback();
+      return false;
+    }
+    return true;
+  };
+
+  if (!execSql(kCreateFeedsTableQuery))
+  {
+    return;
+  }
+  if (!execSql(kCreateNewsTableQuery))
+  {
+    return;
+  }
+
   // Create index for feedId field
-  db.exec("CREATE INDEX feedId ON news(feedId)");
+  if (!execSql(QStringLiteral("CREATE INDEX feedId ON news(feedId)"))) return;
 
   // Create extra feeds table just in case
-  db.exec("CREATE TABLE feeds_ex(id integer primary key, "
-          "feedId integer, "  // feed Id
-          "name varchar, "    // parameter name
-          "value varchar "    // parameter value
-          ")");
-  // Create extra news table just in case
-  db.exec("CREATE TABLE news_ex(id integer primary key, "
-          "feedId integer, "  // feed Id
-          "newsId integer, "  // news Id
-          "name varchar, "    // parameter name
-          "value varchar "    // parameter value
-          ")");
-  // Create filters table
-  db.exec(kCreateFiltersTable);
-  db.exec(kCreateFilterConditionsTable);
-  db.exec(kCreateFilterActionsTable);
-  // Create extra filters just in case
-  db.exec("CREATE TABLE filters_ex(id integer primary key, "
-          "idFilter integer, "  // filter Id
-          "name text, "         // parameter name
-          "value text"          // parameter value
-          ")");
-  // Create labels table
-  db.exec(kCreateLabelsTable);
-  // Create password table
-  db.exec(kCreatePasswordsTable);
-  //
-  db.exec("CREATE TABLE info(id integer primary key, name varchar, value varchar)");
+  if (!execSql(QStringLiteral(
+    "CREATE TABLE feeds_ex(id integer primary key, "
+    "feedId integer, "  // feed Id
+    "name varchar, "    // parameter name
+    "value varchar "    // parameter value
+    ")")))
+  {
+    return;
+  }
 
-  db.commit();
+  // Create extra news table just in case
+  if (!execSql(QStringLiteral(
+    "CREATE TABLE news_ex(id integer primary key, "
+    "feedId integer, "  // feed Id
+    "newsId integer, "  // news Id
+    "name varchar, "    // parameter name
+    "value varchar "    // parameter value
+    ")")))
+  {
+    return;
+  }
+
+  // Create filters table
+  if (!execSql(kCreateFiltersTable))
+  {
+    return;
+  }
+  if (!execSql(kCreateFilterConditionsTable))
+  {
+    return;
+  }
+  if (!execSql(kCreateFilterActionsTable))
+  {
+    return;
+  }
+
+  // Create extra filters just in case
+  if (!execSql(QStringLiteral(
+    "CREATE TABLE filters_ex(id integer primary key, "
+    "idFilter integer, "  // filter Id
+    "name text, "         // parameter name
+    "value text"          // parameter value
+    ")")))
+  {
+    return;
+  }
+
+  // Create labels table
+  if (!execSql(kCreateLabelsTable))
+  {
+    return;
+  }
+
+  // Create password table
+  if (!execSql(kCreatePasswordsTable))
+  {
+    return;
+  }
+
+  if (!execSql(QStringLiteral("CREATE TABLE info(id integer primary key, name varchar, value varchar)")))
+  {
+    return;
+  }
+
+  if (!db.commit())
+  {
+    qWarning() << __PRETTY_FUNCTION__ << "Failed to commit transaction:" << db.lastError().text();
+    db.rollback();
+  }
 }
 
 void Database::createLabels(QSqlDatabase &db)
@@ -424,17 +478,61 @@ void Database::createLabels(QSqlDatabase &db)
 
 void Database::addColumnsToFeedsTables(QSqlDatabase &db)
 {
-    QStringList columnsList;
-    // Version > 0.18.12
-    columnsList.append(" addSingleNewsAnyDateOn integer default 1;");
-    columnsList.append(" avoidedOldSingleNewsDateOn integer default 0;");
-    columnsList.append(" avoidedOldSingleNewsDate varchar;");
+  struct ColumnEntry
+  {
+    const char *name;
+    const char *definition;
+  };
 
-    db.transaction();
-    foreach (QString col, columnsList) {
-        db.exec("ALTER TABLE feeds ADD COLUMN" + col);
+  const ColumnEntry columnsList[] =
+  {
+    // Version > 0.18.12
+    {"addSingleNewsAnyDateOn", "addSingleNewsAnyDateOn integer default 1"},
+    {"avoidedOldSingleNewsDateOn", "avoidedOldSingleNewsDateOn integer default 0"},
+    {"avoidedOldSingleNewsDate", "avoidedOldSingleNewsDate varchar"},
+  };
+
+  if (!db.transaction())
+  {
+    qWarning() << __PRETTY_FUNCTION__ << "Failed to start transaction:" << db.lastError().text();
+    return;
+  }
+
+  QSqlQuery query(db);
+  QSet<QString> existingColumns;
+  if (query.exec(QStringLiteral("PRAGMA table_info(feeds)")))
+  {
+    while (query.next())
+    {
+      existingColumns.insert(query.value(1).toString());
     }
-    db.commit();
+  }
+  else
+  {
+    qWarning() << __PRETTY_FUNCTION__ << "Failed to inspect feeds columns:" << query.lastError().text();
+  }
+  query.finish();
+
+  for (const ColumnEntry &entry : columnsList)
+  {
+    if (existingColumns.contains(QLatin1String(entry.name)))
+    {
+      continue;
+    }
+
+    const QString sql = QStringLiteral("ALTER TABLE feeds ADD COLUMN ") + QLatin1String(entry.definition);
+
+    if (!query.exec(sql))
+    {
+      qWarning() << __PRETTY_FUNCTION__ << "SQL execution failed:" << query.lastError().text() << "\nSQL:" << sql;
+    }
+  }
+
+  if (!db.commit())
+  {
+    qWarning() << __PRETTY_FUNCTION__ << "Failed to commit transaction:" << db.lastError().text();
+    db.rollback();
+  }
 }
 
 QSqlDatabase Database::connection(const QString &connectionName)
@@ -537,12 +635,21 @@ void Database::sqliteDBMemFile(QSqlDatabase &db, bool save)
 void Database::setVacuum()
 {
   {
-    QSqlDatabase dbFile = QSqlDatabase::addDatabase("QSQLITE", "vacuum");
+    QSqlDatabase dbFile = QSqlDatabase::addDatabase(QStringLiteral("QSQLITE"),
+                                                    QStringLiteral("vacuum"));
     dbFile.setDatabaseName(mainApp->dbFileName());
-    dbFile.open();
-    setPragma(dbFile);
-    dbFile.exec("VACUUM");
-    dbFile.close();
+    if (!dbFile.open()) {
+      qWarning() << __PRETTY_FUNCTION__ << "Failed to open database for vacuum:"
+                 << dbFile.lastError().text();
+    } else {
+      setPragma(dbFile);
+      QSqlQuery query(dbFile);
+      if (!query.exec(QStringLiteral("VACUUM"))) {
+        qWarning() << __PRETTY_FUNCTION__ << "VACUUM failed:"
+                   << query.lastError().text();
+      }
+      dbFile.close();
+    }
   }
-  QSqlDatabase::removeDatabase("vacuum");
+  QSqlDatabase::removeDatabase(QStringLiteral("vacuum"));
 }
