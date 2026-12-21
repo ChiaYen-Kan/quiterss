@@ -214,7 +214,7 @@ void RequestFeed::finished(QNetworkReply *reply)
   qDebug() << reply->header(QNetworkRequest::CookieHeader);
   qDebug() << reply->header(QNetworkRequest::SetCookieHeader);
 
-  int currentReplyIndex = currentUrls_.indexOf(replyUrl);
+  int currentReplyIndex = networkReply_.indexOf(reply);
 
   if (currentReplyIndex >= 0) {
     currentTime_.removeAt(currentReplyIndex);
@@ -328,7 +328,7 @@ void RequestFeed::finished(QNetworkReply *reply)
     qCritical() << "Request Url error: " << replyUrl.toString() << reply->errorString();
   }
 
-  int replyIndex = requestUrl_.indexOf(replyUrl);
+  int replyIndex = networkReply_.indexOf(reply);
   if (replyIndex >= 0) {
     requestUrl_.removeAt(replyIndex);
     networkReply_.removeAt(replyIndex);
@@ -356,8 +356,8 @@ void RequestFeed::slotRequestTimeout()
       int replyIndex = requestUrl_.indexOf(url);
       if (replyIndex >= 0) {
         QUrl replyUrl = requestUrl_.takeAt(replyIndex);
-        // QNetworkReply *reply = networkReply_.takeAt(replyIndex);
-        // reply->deleteLater();
+        QNetworkReply *reply = networkReply_.takeAt(replyIndex);
+        reply->deleteLater();
 
         if (count < numberRepeats_) {
           emit signalGet(replyUrl, feedId, feedUrl, feedDate, count);
