@@ -229,18 +229,6 @@ void NewsTabWidget::createNewsList()
   markNewsReadTimer_ = new QTimer(this);
 
   QFile htmlFile;
-  htmlFile.setFileName(":/html/newspaper_head");
-  (void) htmlFile.open(QFile::ReadOnly);
-  newspaperHeadHtml_ = QString::fromUtf8(htmlFile.readAll());
-  htmlFile.close();
-  htmlFile.setFileName(":/html/newspaper_description");
-  (void) htmlFile.open(QFile::ReadOnly);
-  newspaperHtml_ = QString::fromUtf8(htmlFile.readAll());
-  htmlFile.close();
-  htmlFile.setFileName(":/html/newspaper_description_rtl");
-  (void) htmlFile.open(QFile::ReadOnly);
-  newspaperHtmlRtl_ = QString::fromUtf8(htmlFile.readAll());
-  htmlFile.close();
   htmlFile.setFileName(":/html/description");
   (void) htmlFile.open(QFile::ReadOnly);
   htmlString_ = QString::fromUtf8(htmlFile.readAll());

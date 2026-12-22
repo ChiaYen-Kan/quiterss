@@ -192,9 +192,6 @@ private:
   QWidget *newsPanelWidget_;
   bool webToolbarShow_;
 
-  QString newspaperHeadHtml_;
-  QString newspaperHtml_;
-  QString newspaperHtmlRtl_;
   QString htmlString_;
   QString htmlRtlString_;
   QString cssString_;
