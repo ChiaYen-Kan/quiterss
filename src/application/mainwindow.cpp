@@ -1994,7 +1994,6 @@ void MainWindow::loadSettings()
   }
 
   openLinkInBackground_ = settings.value("openLinkInBackground", true).toBool();
-  openLinkInBackgroundEmbedded_ = settings.value("openLinkInBackgroundEmbedded", true).toBool();
   openingLinkTimeout_ = settings.value("openingLinkTimeout", 1000).toInt();
 
   stayOnTopAct_->setChecked(settings.value("stayOnTop", false).toBool());
@@ -2217,7 +2216,6 @@ void MainWindow::saveSettings()
   settings.setValue("browserPosition", browserPosition_);
 
   settings.setValue("openLinkInBackground", openLinkInBackground_);
-  settings.setValue("openLinkInBackgroundEmbedded", openLinkInBackgroundEmbedded_);
   settings.setValue("openingLinkTimeout", openingLinkTimeout_);
 
   settings.setValue("stayOnTop", stayOnTopAct_->isChecked());
@@ -3133,7 +3131,6 @@ void MainWindow::showOptionDlg(int index)
   optionsDialog_->pluginsEnable_->setChecked(pluginsEnable_);
   optionsDialog_->defaultZoomPages_->setValue(defaultZoomPages_);
   optionsDialog_->openLinkInBackground_->setChecked(openLinkInBackground_);
-  optionsDialog_->openLinkInBackgroundEmbedded_->setChecked(openLinkInBackgroundEmbedded_);
   optionsDialog_->maxPagesInCache_->setValue(maxPagesInCache_);
 
   settings.beginGroup("Settings");
@@ -3540,7 +3537,6 @@ void MainWindow::showOptionDlg(int index)
   javaScriptEnable_ = optionsDialog_->javaScriptEnable_->isChecked();
   pluginsEnable_ = optionsDialog_->pluginsEnable_->isChecked();
   openLinkInBackground_ = optionsDialog_->openLinkInBackground_->isChecked();
-  openLinkInBackgroundEmbedded_ = optionsDialog_->openLinkInBackgroundEmbedded_->isChecked();
   maxPagesInCache_ = optionsDialog_->maxPagesInCache_->value();
   defaultZoomPages_ = optionsDialog_->defaultZoomPages_->value();
 

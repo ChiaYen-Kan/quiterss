@@ -541,7 +541,6 @@ void OptionsDialog::createBrowserWidget()
   defaultZoomPages_->setMinimum(30);
   defaultZoomPages_->setSuffix(" %");
 
-  openLinkInBackgroundEmbedded_ = new QCheckBox(tr("Open links in embedded browser in background"));
   openLinkInBackground_ = new QCheckBox(tr("Open links in external browser in background (experimental)"));
 
   userStyleBrowserEdit_ = new LineEdit();
@@ -584,7 +583,6 @@ void OptionsDialog::createBrowserWidget()
   browserLayoutV->addLayout(contentBrowserLayout);
   browserLayoutV->addWidget(new QLabel(tr("User style sheet:")));
   browserLayoutV->addLayout(userStyleBrowserLayout);
-  browserLayoutV->addWidget(openLinkInBackgroundEmbedded_);
   browserLayoutV->addWidget(openLinkInBackground_);
   browserLayoutV->addStretch();
 

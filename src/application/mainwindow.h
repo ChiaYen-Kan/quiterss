@@ -192,7 +192,6 @@ public:
   bool autoLoadImages_;
   bool openLinkInBackground_;
   bool isOpeningLink_;  //!< Flag - link is being opened
-  bool openLinkInBackgroundEmbedded_;
 
   int externalBrowserOn_;
   QString externalBrowser_;

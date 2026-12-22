@@ -83,7 +83,6 @@ public:
   QCheckBox *pluginsEnable_;
   QSpinBox *defaultZoomPages_;
   QCheckBox *openLinkInBackground_;
-  QCheckBox *openLinkInBackgroundEmbedded_;
   LineEdit *userStyleBrowserEdit_;
 
   QSpinBox *maxPagesInCache_;
