@@ -388,7 +388,11 @@ void MainApplication::setTranslateApplication()
 #if defined(HAVE_X11)
   qt_translator_->load(QLibraryInfo::location (QLibraryInfo::TranslationsPath) + "/qtbase_" + langFileName_);
 #elif defined(Q_OS_WIN)
-  (void) qt_translator_->load(resourcesDir() + "/translations/qt_" + langFileName_);
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+  (void) qt_translator_->load(QLibraryInfo::path(QLibraryInfo::TranslationsPath) + "/qt_" + langFileName_);
+#else
+  (void) qt_translator_->load(QLibraryInfo::location(QLibraryInfo::TranslationsPath) + "/qt_" + langFileName_);
+#endif
 #else
   qt_translator_->load(resourcesDir() + "/lang/qtbase_" + langFileName_);
 #endif
