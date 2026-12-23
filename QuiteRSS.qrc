@@ -86,8 +86,6 @@
         <file alias="play">images/control_play.png</file>
         <file alias="menu">images/menu.png</file>
         <file alias="backup">images/backup.png</file>
-        <file alias="layout_classic">images/layout_classic.png</file>
-        <file alias="layout_newspaper">images/layout_newspaper.png</file>
         <file alias="cleanup">images/cleanup.png</file>
         <file alias="quiterss128">images/128x128/quiterss.png</file>
         <file alias="NewNews">images/NewNews.png</file>
@@ -109,9 +107,6 @@
         <file alias="audioplayer">html/audioplayer.html</file>
         <file alias="videoplayer">html/videoplayer.html</file>
         <file alias="description_rtl">html/news_rtl.html</file>
-        <file alias="newspaper_description">html/newspaper_description.html</file>
-        <file alias="newspaper_head">html/newspaper_head.html</file>
-        <file alias="newspaper_description_rtl">html/newspaper_description_rtl.html</file>
     </qresource>
     <qresource prefix="/flags">
         <file alias="flag_AR">images/flags/flag_arab.png</file>
