@@ -4865,8 +4865,6 @@ void MainWindow::retranslateStrings()
   }
   findFeeds_->retranslateStrings();
   mainApp->downloadManager()->retranslateStrings();
-  QApplication::translate("AdBlockCustomList", "Custom Rules");
-
 
   if ((mainApp->language() == "ar") || (mainApp->language() == "fa")) {
     QApplication::setLayoutDirection(Qt::RightToLeft);

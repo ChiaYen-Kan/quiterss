@@ -53,8 +53,6 @@ enum FeedReedType {
   FeedReadSwitchingTab
 };
 
-class AdBlockIcon;
-
 class MainWindow : public QMainWindow
 {
   Q_OBJECT

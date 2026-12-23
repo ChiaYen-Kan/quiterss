@@ -21,8 +21,6 @@
 #include <QString>
 #include <QDir>
 
-#define ADBLOCK_EASYLIST_URL "https://easylist-downloads.adblockplus.org/easylist.txt"
-
 #ifndef Q_UNLIKELY
 #define Q_UNLIKELY(x) x
 #endif
