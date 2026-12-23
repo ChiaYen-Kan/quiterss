@@ -1424,9 +1424,7 @@ void NewsTabWidget::updateWebView(QModelIndex index)
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::slotSetHtmlWebView(const QString &html)
 {
-  //webView_->history()->setMaximumItemCount(0);
   webView_->setHtml(html);
-  //webView_->history()->setMaximumItemCount(100);
 }
 
 void NewsTabWidget::hideWebContent()
