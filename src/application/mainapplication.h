@@ -28,7 +28,6 @@
 #include <QNetworkProxy>
 
 #include "cookiejar.h"
-#include "downloadmanager.h"
 #include "mainwindow.h"
 
 class NetworkManager;
@@ -71,7 +70,6 @@ public:
   void setDiskCache();
   UpdateFeeds *updateFeeds();
   void runUserFilter(int feedId, int filterId);
-  DownloadManager *downloadManager();
 
   void setTranslateApplication();
   QString language() const { return langFileName_; }
@@ -125,7 +123,6 @@ private:
   CookieJar *cookieJar_;
   QNetworkDiskCache *diskCache_;
   UpdateFeeds *updateFeeds_;
-  DownloadManager *downloadManager_;
   QWidget *closingWidget_;
 
   QNetworkProxy networkProxy_;

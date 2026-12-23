@@ -33,8 +33,6 @@ qt6_wrap_cpp(
     ${CMAKE_CURRENT_SOURCE_DIR}/labeldialog.h
     ${CMAKE_CURRENT_SOURCE_DIR}/faviconobject.h
     ${CMAKE_CURRENT_SOURCE_DIR}/customizetoolbardialog.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/downloads/downloadmanager.h
-    ${CMAKE_CURRENT_SOURCE_DIR}/downloads/downloaditem.h
     ${CMAKE_CURRENT_SOURCE_DIR}/tabbar.h
     ${CMAKE_CURRENT_SOURCE_DIR}/categoriestreewidget.h
     ${CMAKE_CURRENT_SOURCE_DIR}/cleanupwizard.h
@@ -87,8 +85,6 @@ target_sources(${TARGET_NAME} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/labeldialog.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/faviconobject.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/customizetoolbardialog.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/downloads/downloadmanager.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/downloads/downloaditem.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/tabbar.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/categoriestreewidget.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/cleanupwizard.cpp

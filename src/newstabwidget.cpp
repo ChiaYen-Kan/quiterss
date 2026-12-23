@@ -82,30 +82,25 @@ NewsTabWidget::NewsTabWidget(QWidget *parent, TabType type, int feedId, int feed
     newsTitleLabel_->setFixedWidth(MAX_TAB_WIDTH);
   }
 
-  if (type_ != TabTypeDownloads) {
-    createNewsList();
-    createWebWidget();
+  createNewsList();
+  createWebWidget();
 
-    newsTabWidgetSplitter_ = new QSplitter(this);
-    newsTabWidgetSplitter_->setObjectName("newsTabWidgetSplitter");
+  newsTabWidgetSplitter_ = new QSplitter(this);
+  newsTabWidgetSplitter_->setObjectName("newsTabWidgetSplitter");
 
-    if ((mainWindow_->browserPosition_ == TOP_POSITION) ||
-        (mainWindow_->browserPosition_ == LEFT_POSITION)) {
-      newsTabWidgetSplitter_->addWidget(webWidget_);
-      newsTabWidgetSplitter_->addWidget(newsWidget_);
-    } else {
-      newsTabWidgetSplitter_->addWidget(newsWidget_);
-      newsTabWidgetSplitter_->addWidget(webWidget_);
-    }
+  if ((mainWindow_->browserPosition_ == TOP_POSITION) ||
+      (mainWindow_->browserPosition_ == LEFT_POSITION)) {
+    newsTabWidgetSplitter_->addWidget(webWidget_);
+    newsTabWidgetSplitter_->addWidget(newsWidget_);
+  } else {
+    newsTabWidgetSplitter_->addWidget(newsWidget_);
+    newsTabWidgetSplitter_->addWidget(webWidget_);
   }
 
   QVBoxLayout *layout = new QVBoxLayout();
   layout->setContentsMargins(0, 0, 0, 0);
   layout->setSpacing(0);
-  if (type_ == TabTypeDownloads)
-    layout->addWidget(mainApp->downloadManager());
-  else
-    layout->addWidget(newsTabWidgetSplitter_);
+  layout->addWidget(newsTabWidgetSplitter_);
   setLayout(layout);
 
   if (type_ <= TabTypeLabel) {
@@ -134,20 +129,15 @@ NewsTabWidget::NewsTabWidget(QWidget *parent, TabType type, int feedId, int feed
 
 NewsTabWidget::~NewsTabWidget()
 {
-  if (type_ == TabTypeDownloads) {
-    mainApp->downloadManager()->hide();
-    mainApp->downloadManager()->setParent(mainWindow_);
-  }
 }
 
 void NewsTabWidget::disconnectObjects()
 {
   disconnect(this);
-  if (type_ != TabTypeDownloads) {
-    webView_->disconnect(this);
-    webView_->disconnectObjects();
-    qobject_cast<WebPage*>(webView_->page())->disconnectObjects();
-  }
+
+  webView_->disconnect(this);
+  webView_->disconnectObjects();
+  qobject_cast<WebPage*>(webView_->page())->disconnectObjects();
 }
 
 /** @brief Create news list with all related panels
@@ -367,8 +357,6 @@ void NewsTabWidget::setSettings(bool init, bool newTab)
 {
   Settings settings;
 
-  if (type_ == TabTypeDownloads) return;
-
   QString style = settings.value("Settings/styleApplication", "defaultStyle_").toString();
   if (style == "darkStyle_")
     newsIconMovie_->setFileName(":/images/loading_dark");
@@ -493,20 +481,19 @@ void NewsTabWidget::setSettings(bool init, bool newTab)
 /** @brief Reload translation
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::retranslateStrings() {
-  if (type_ != TabTypeDownloads) {
-    webViewProgress_->setFormat(tr("Loading... (%p%)"));
 
-    findText_->retranslateStrings();
-    newsHeader_->retranslateStrings();
+  webViewProgress_->setFormat(tr("Loading... (%p%)"));
 
-    if (mainWindow_->currentNewsTab == this) {
-      if (autoLoadImages_) {
-        mainWindow_->autoLoadImagesToggle_->setText(tr("Load Images"));
-        mainWindow_->autoLoadImagesToggle_->setToolTip(tr("Auto Load Images to News View"));
-      } else {
-        mainWindow_->autoLoadImagesToggle_->setText(tr("No Load Images"));
-        mainWindow_->autoLoadImagesToggle_->setToolTip(tr("No Load Images to News View"));
-      }
+  findText_->retranslateStrings();
+  newsHeader_->retranslateStrings();
+
+  if (mainWindow_->currentNewsTab == this) {
+    if (autoLoadImages_) {
+      mainWindow_->autoLoadImagesToggle_->setText(tr("Load Images"));
+      mainWindow_->autoLoadImagesToggle_->setToolTip(tr("Auto Load Images to News View"));
+    } else {
+      mainWindow_->autoLoadImagesToggle_->setText(tr("No Load Images"));
+      mainWindow_->autoLoadImagesToggle_->setToolTip(tr("No Load Images to News View"));
     }
   }
 
@@ -515,7 +502,6 @@ void NewsTabWidget::retranslateStrings() {
 
 void NewsTabWidget::setAutoLoadImages(bool apply)
 {
-  if (type_ == NewsTabWidget::TabTypeDownloads) return;
   if (mainWindow_->currentNewsTab != this) return;
 
   if (apply)
@@ -638,8 +624,6 @@ void NewsTabWidget::slotNewsMiddleClicked(QModelIndex index)
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::slotNewsUpPressed(QModelIndex index)
 {
-  if (type_ >= TabTypeDownloads) return;
-
   int row;
   if (!index.isValid()) {
     if (!newsView_->currentIndex().isValid())
@@ -666,8 +650,6 @@ void NewsTabWidget::slotNewsUpPressed(QModelIndex index)
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::slotNewsDownPressed(QModelIndex index)
 {
-  if (type_ >= TabTypeDownloads) return;
-
   int row;
   if (!index.isValid()) {
     if (!newsView_->currentIndex().isValid())
@@ -806,7 +788,6 @@ void NewsTabWidget::slotMarkReadTimeout()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::markNewsRead()
 {
-  if (type_ >= TabTypeDownloads) return;
   markNewsReadTimer_->stop();
 
   QModelIndex curIndex;
@@ -865,7 +846,6 @@ void NewsTabWidget::markNewsRead()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::markAllNewsRead()
 {
-  if (type_ >= TabTypeDownloads) return;
   markNewsReadTimer_->stop();
 
   int cnt = newsModel_->rowCount();
@@ -904,8 +884,6 @@ void NewsTabWidget::markAllNewsRead()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::markNewsStar()
 {
-  if (type_ >= TabTypeDownloads) return;
-
   QModelIndex curIndex;
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(
         newsModel_->fieldIndex("starred"));
@@ -950,8 +928,6 @@ void NewsTabWidget::markNewsStar()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::deleteNews()
 {
-  if (type_ >= TabTypeDownloads) return;
-
   QModelIndex curIndex;
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(newsModel_->fieldIndex("deleted"));
 
@@ -1048,8 +1024,6 @@ void NewsTabWidget::deleteNews()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::deleteAllNewsList()
 {
-  if (type_ >= TabTypeDownloads) return;
-
   int cnt = newsModel_->rowCount();
   if (cnt == 0) return;
 
@@ -1099,8 +1073,6 @@ void NewsTabWidget::deleteAllNewsList()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::restoreNews()
 {
-  if (type_ >= TabTypeDownloads) return;
-
   QModelIndex curIndex;
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(newsModel_->fieldIndex("deleted"));
 
@@ -1158,8 +1130,6 @@ void NewsTabWidget::restoreNews()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::slotCopyLinkNews()
 {
-  if (type_ >= TabTypeDownloads) return;
-
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(0);
 
   int cnt = indexes.count();
@@ -1478,8 +1448,6 @@ void NewsTabWidget::slotLoadFinished(bool)
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::openInExternalBrowserNews()
 {
-  if (type_ == TabTypeDownloads) return;
-
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(0);
   QStringList feedIdList;
 
@@ -1529,8 +1497,6 @@ void NewsTabWidget::openInExternalBrowserNews()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::setBrowserPosition()
 {
-  if (type_ >= TabTypeDownloads) return;
-
   int idx = newsTabWidgetSplitter_->indexOf(webWidget_);
 
   switch (mainWindow_->browserPosition_) {
@@ -1677,8 +1643,6 @@ void NewsTabWidget::slotSelectFind()
 
 void NewsTabWidget::setWebWidgetVisible()
 {
-  if (type_ >= TabTypeDownloads) return;
-
   webWidget_->setVisible(mainWindow_->webWidgetVisibleAct_->isChecked());
 }
 
@@ -1686,8 +1650,6 @@ void NewsTabWidget::setWebWidgetVisible()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::setLabelNews(int labelId)
 {
-  if (type_ >= TabTypeDownloads) return;
-
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(
         newsModel_->fieldIndex("label"));
 
@@ -1833,7 +1795,6 @@ void NewsTabWidget::slotNewslLabelClicked(QModelIndex index)
 
 void NewsTabWidget::showLabelsMenu()
 {
-  if (type_ >= TabTypeDownloads) return;
   if (!newsView_->currentIndex().isValid()) return;
 
   for (int i = newsHeader_->count()-1; i >= 0; i--) {
@@ -1848,8 +1809,6 @@ void NewsTabWidget::showLabelsMenu()
 
 void NewsTabWidget::reduceNewsList()
 {
-  if (type_ >= TabTypeDownloads) return;
-
   QList <int> sizes = newsTabWidgetSplitter_->sizes();
   sizes.insert(0, sizes.takeAt(0) - RESIZESTEP);
   newsTabWidgetSplitter_->setSizes(sizes);
@@ -1857,8 +1816,6 @@ void NewsTabWidget::reduceNewsList()
 
 void NewsTabWidget::increaseNewsList()
 {
-  if (type_ >= TabTypeDownloads) return;
-
   QList <int> sizes = newsTabWidgetSplitter_->sizes();
   sizes.insert(0, sizes.takeAt(0) + RESIZESTEP);
   newsTabWidgetSplitter_->setSizes(sizes);

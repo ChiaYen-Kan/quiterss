@@ -51,7 +51,6 @@ public:
     TabTypeStar,
     TabTypeDel,
     TabTypeLabel,
-    TabTypeDownloads
   };
 
   explicit NewsTabWidget(QWidget *parent, TabType type, int feedId = -1, int feedParId = -1);

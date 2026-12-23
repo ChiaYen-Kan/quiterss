@@ -196,8 +196,6 @@ public:
   bool javaScriptEnable_;
   bool pluginsEnable_;
   int maxPagesInCache_;
-  QString downloadLocation_;
-  bool askDownloadLocation_;
   int defaultZoomPages_;
 
   int browserPosition_;
@@ -423,9 +421,6 @@ private slots:
   void slotPrevFolder();
   void slotExpandFolder();
 
-  void showDownloadManager(bool activate = true);
-  void updateInfoDownloads(const QString &text);
-
   void cleanUp();
 
   void showSettingPageLabels();
@@ -502,7 +497,6 @@ private:
   QAction *rightBrowserPositionAct_;
   QAction *leftBrowserPositionAct_;
   QAction *showCleanUpWizardAct_;
-  QAction *showDownloadManagerAct_;
   QAction *setNewsFiltersAct_;
   QAction *setFilterNewsAct_;
   QAction *optionsAct_;

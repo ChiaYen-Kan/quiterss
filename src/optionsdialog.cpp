@@ -664,33 +664,9 @@ void OptionsDialog::createBrowserWidget()
   QWidget *historyBrowserWidget_ = new QWidget();
   historyBrowserWidget_->setLayout(historyMainLayout);
 
-  //! tab "Downloads"
-  downloadLocationEdit_ = new LineEdit();
-  QPushButton *downloadLocationButton = new QPushButton(tr("Browse..."));
-  connect(downloadLocationButton, SIGNAL(clicked()),
-          this, SLOT(selectionDownloadLocation()));
-
-  askDownloadLocation_ = new QCheckBox(tr("Ask where to save each file before downloading"));
-
-  QGridLayout *downLocationLayout = new QGridLayout();
-  downLocationLayout->setContentsMargins(15, 0, 5, 10);
-  downLocationLayout->addWidget(downloadLocationEdit_, 0, 0);
-  downLocationLayout->addWidget(downloadLocationButton, 0, 1, Qt::AlignRight);
-  downLocationLayout->addWidget(askDownloadLocation_, 1, 0);
-
-  QVBoxLayout *downloadsLayout = new QVBoxLayout();
-  downloadsLayout->setContentsMargins(10, 10, 10, 10);
-  downloadsLayout->addWidget(new QLabel(tr("Download location:")));
-  downloadsLayout->addLayout(downLocationLayout);
-  downloadsLayout->addStretch();
-
-  QWidget *downloadsWidget = new QWidget(this);
-  downloadsWidget->setLayout(downloadsLayout);
-
   browserWidget_ = new QTabWidget();
   browserWidget_->addTab(generalBrowserWidget, tr("General"));
   browserWidget_->addTab(historyBrowserWidget_, tr("History"));
-  browserWidget_->addTab(downloadsWidget, tr("Downloads"));
 }
 
 /** @brief Create windet "Feeds"
@@ -2792,14 +2768,4 @@ void OptionsDialog::selectionDirDiskCache()
                                                        | QFileDialog::DontResolveSymlinks);
   if (!dirStr.isEmpty())
     dirDiskCacheEdit_->setText(dirStr);
-}
-//----------------------------------------------------------------------------
-void OptionsDialog::selectionDownloadLocation()
-{
-  QString dirStr = QFileDialog::getExistingDirectory(this, tr("Open Directory..."),
-                                                     downloadLocationEdit_->text(),
-                                                     QFileDialog::ShowDirsOnly
-                                                     | QFileDialog::DontResolveSymlinks);
-  if (!dirStr.isEmpty())
-    downloadLocationEdit_->setText(dirStr);
 }

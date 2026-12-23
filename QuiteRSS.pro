@@ -70,8 +70,6 @@ HEADERS += \
     src/labeldialog.h \
     src/faviconobject.h \
     src/customizetoolbardialog.h \
-    src/downloads/downloadmanager.h \
-    src/downloads/downloaditem.h \
     src/tabbar.h \
     src/categoriestreewidget.h \
     src/cleanupwizard.h \
@@ -123,8 +121,6 @@ SOURCES += \
     src/labeldialog.cpp \
     src/faviconobject.cpp \
     src/customizetoolbardialog.cpp \
-    src/downloads/downloadmanager.cpp \
-    src/downloads/downloaditem.cpp \
     src/tabbar.cpp \
     src/categoriestreewidget.cpp \
     src/cleanupwizard.cpp \

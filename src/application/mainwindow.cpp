@@ -95,11 +95,6 @@ MainWindow::MainWindow(QWidget *parent)
   connect(&timerLinkOpening_, SIGNAL(timeout()),
           this, SLOT(slotTimerLinkOpening()));
 
-  connect(mainApp->downloadManager(), SIGNAL(signalShowDownloads(bool)),
-          this, SLOT(showDownloadManager(bool)));
-  connect(mainApp->downloadManager(), SIGNAL(signalUpdateInfo(QString)),
-          this, SLOT(updateInfoDownloads(QString)));
-
   connect(&timerTrayOpenNotify, SIGNAL(timeout()), this, SLOT(slotTrayOpenNotifyTimer()));
   timerTrayOpenNotify.setSingleShot(true);
 
@@ -932,12 +927,6 @@ void MainWindow::createActions()
   markAllNewsRead_->setIcon(QIcon(":/images/markReadAll"));
   this->addAction(markAllNewsRead_);
 
-  showDownloadManagerAct_ = new QAction(this);
-  showDownloadManagerAct_->setObjectName("showDownloadManagerAct");
-  showDownloadManagerAct_->setIcon(QIcon(":/images/download"));
-  this->addAction(showDownloadManagerAct_);
-  connect(showDownloadManagerAct_, SIGNAL(triggered()), this, SLOT(showDownloadManager()));
-
   showCleanUpWizardAct_ = new QAction(this);
   showCleanUpWizardAct_->setObjectName("showCleanUpWizardAct");
   showCleanUpWizardAct_->setIcon(QIcon(":/images/cleanup"));
@@ -1335,7 +1324,6 @@ void MainWindow::createShortcut()
   listActions_.append(updateAllFeedsAct_);
   listActions_.append(stopUpdateAct_);
   listActions_.append(openHomeFeedAct_);
-  listActions_.append(showDownloadManagerAct_);
   listActions_.append(showCleanUpWizardAct_);
   listActions_.append(setNewsFiltersAct_);
   listActions_.append(setFilterNewsAct_);
@@ -1651,8 +1639,6 @@ void MainWindow::createMenu()
   browserMenu_->addSeparator();
 
   toolsMenu_ = new QMenu(this);
-  toolsMenu_->addAction(showDownloadManagerAct_);
-  toolsMenu_->addSeparator();
   toolsMenu_->addAction(showCleanUpWizardAct_);
   toolsMenu_->addAction(setNewsFiltersAct_);
   toolsMenu_->addSeparator();
@@ -1873,8 +1859,6 @@ void MainWindow::loadSettings()
   javaScriptEnable_ = settings.value("javaScriptEnable", true).toBool();
   pluginsEnable_ = settings.value("pluginsEnable", true).toBool();
   maxPagesInCache_ = settings.value("maxPagesInCache", 3).toInt();
-  downloadLocation_ = settings.value("downloadLocation", "").toString();
-  askDownloadLocation_ = settings.value("askDownloadLocation", true).toBool();
   defaultZoomPages_ = settings.value("defaultZoomPages", 100).toInt();
   autoLoadImages_ = settings.value("autoLoadImages", true).toBool();
 
@@ -2171,8 +2155,6 @@ void MainWindow::saveSettings()
   settings.setValue("javaScriptEnable", javaScriptEnable_);
   settings.setValue("pluginsEnable", pluginsEnable_);
   settings.setValue("maxPagesInCache", maxPagesInCache_);
-  settings.setValue("downloadLocation", downloadLocation_);
-  settings.setValue("askDownloadLocation", askDownloadLocation_);
   settings.setValue("defaultZoomPages", defaultZoomPages_);
   settings.setValue("autoLoadImages", autoLoadImages_);
 
@@ -3153,9 +3135,6 @@ void MainWindow::showOptionDlg(int index)
   optionsDialog_->deleteCookiesOnClose_->setChecked(useCookies == DeleteCookiesOnClose);
   optionsDialog_->blockCookies_->setChecked(useCookies == BlockCookies);
 
-  optionsDialog_->downloadLocationEdit_->setText(downloadLocation_);
-  optionsDialog_->askDownloadLocation_->setChecked(askDownloadLocation_);
-
   optionsDialog_->updateFeedsStartUp_->setChecked(updateFeedsStartUp);
   optionsDialog_->updateFeedsEnable_->setChecked(updateFeedsEnable_);
   optionsDialog_->updateIntervalType_->setCurrentIndex(updateFeedsIntervalType_+1);
@@ -3573,9 +3552,6 @@ void MainWindow::showOptionDlg(int index)
   else if (optionsDialog_->blockCookies_->isChecked())
     useCookies = BlockCookies;
   mainApp->cookieJar()->setUseCookies(useCookies);
-
-  downloadLocation_ = optionsDialog_->downloadLocationEdit_->text();
-  askDownloadLocation_ = optionsDialog_->askDownloadLocation_->isChecked();
 
   updateFeedsStartUp = optionsDialog_->updateFeedsStartUp_->isChecked();
   updateFeedsEnable_ = optionsDialog_->updateFeedsEnable_->isChecked();
@@ -4099,10 +4075,6 @@ void MainWindow::setFeedsFilter(bool clicked)
 void MainWindow::setNewsFilter(QAction* pAct, bool clicked)
 {
   if (currentNewsTab == NULL) return;
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) {
-    filterNewsAll_->setChecked(true);
-    return;
-  }
 
   QModelIndex index = newsView_->currentIndex();
   int feedId = currentNewsTab->feedId_;
@@ -4215,7 +4187,7 @@ void MainWindow::setNewsFilter(QAction* pAct, bool clicked)
 void MainWindow::setFeedRead(int type, int feedId, FeedReedType feedReadType,
                              NewsTabWidget *widgetTab, int idException)
 {
-  if ((type >= NewsTabWidget::TabTypeDownloads) || (type == NewsTabWidget::TabTypeDel))
+  if (type == NewsTabWidget::TabTypeDel)
     return;
 
   if ((type == NewsTabWidget::TabTypeFeed) && (feedReadType != FeedReadSwitchingTab)) {
@@ -4606,8 +4578,6 @@ void MainWindow::retranslateStrings()
   markAllNewsRead_->setText(tr("Mark All News Read"));
   markAllNewsRead_->setToolTip(tr("Mark All News Read"));
 
-  showDownloadManagerAct_->setText(tr("Downloads"));
-
   showCleanUpWizardAct_->setText(tr("Clean Up..."));
 
   setNewsFiltersAct_->setText(tr("News Filters..."));
@@ -4864,7 +4834,6 @@ void MainWindow::retranslateStrings()
     currentNewsTab->retranslateStrings();
   }
   findFeeds_->retranslateStrings();
-  mainApp->downloadManager()->retranslateStrings();
 
   if ((mainApp->language() == "ar") || (mainApp->language() == "fa")) {
     QApplication::setLayoutDirection(Qt::RightToLeft);
@@ -5985,7 +5954,7 @@ void MainWindow::slotTabCurrentChanged(int index)
 
   NewsTabWidget *widget = (NewsTabWidget*)stackedWidget_->widget(index);
 
-  if ((widget->type_ == NewsTabWidget::TabTypeFeed) || (widget->type_ >= NewsTabWidget::TabTypeDownloads))
+  if ((widget->type_ == NewsTabWidget::TabTypeFeed))
     categoriesTree_->setCurrentIndex(QModelIndex());
   if (widget->type_ != NewsTabWidget::TabTypeFeed) {
     feedsView_->setCurrentIndex(QModelIndex());
@@ -6039,12 +6008,6 @@ void MainWindow::slotTabCurrentChanged(int index)
 
     statusUnread_->setVisible(widget->feedId_);
     statusAll_->setVisible(widget->feedId_);
-  } else if (widget->type_ == NewsTabWidget::TabTypeDownloads) {
-    statusUnread_->setVisible(false);
-    statusAll_->setVisible(false);
-    mainApp->downloadManager()->show();
-    currentNewsTab = widget;
-    currentNewsTab->retranslateStrings();
   } else {
     QList<QTreeWidgetItem *> treeItems;
     if (widget->type_ == NewsTabWidget::TabTypeLabel) {
@@ -6655,8 +6618,6 @@ void MainWindow::cleanUp()
  *---------------------------------------------------------------------------*/
 void MainWindow::browserZoom(QAction *action)
 {
-  if (currentNewsTab->type_ == NewsTabWidget::TabTypeDownloads) return;
-
   if (action->objectName() == "zoomInAct") {
     if (currentNewsTab->webView_->zoomFactor() < 5.0)
       currentNewsTab->webView_->setZoomFactor(currentNewsTab->webView_->zoomFactor()+0.1);
@@ -7104,8 +7065,6 @@ void MainWindow::feedsSplitterMoved(int pos, int)
  *---------------------------------------------------------------------------*/
 void MainWindow::setLabelNews(QAction *action)
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
-
   newsLabelAction_->setIcon(action->icon());
   newsLabelAction_->setToolTip(action->text());
   newsLabelAction_->setData(action->data());
@@ -7117,8 +7076,6 @@ void MainWindow::setLabelNews(QAction *action)
  *---------------------------------------------------------------------------*/
 void MainWindow::setDefaultLabelNews()
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
-
   currentNewsTab->setLabelNews(newsLabelAction_->data().toInt());
 }
 
@@ -7129,8 +7086,6 @@ void MainWindow::getLabelNews()
   for (int i = 0; i < newsLabelGroup_->actions().count(); i++) {
     newsLabelGroup_->actions().at(i)->setChecked(false);
   }
-
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
 
   QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(
         newsModel_->fieldIndex("label"));
@@ -7198,8 +7153,6 @@ void MainWindow::increaseNewsList()
  *---------------------------------------------------------------------------*/
 void MainWindow::slotSavePageAs()
 {
-  if (currentNewsTab->type_ == NewsTabWidget::TabTypeDownloads) return;
-
   QString fileName = currentNewsTab->webView_->title();
   if (fileName == "news_descriptions") {
     int row = currentNewsTab->newsView_->currentIndex().row();
@@ -7271,7 +7224,6 @@ void MainWindow::restoreLastNews()
  *---------------------------------------------------------------------------*/
 void MainWindow::nextUnreadNews()
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
   newsView_->clearSelection();
 
   int newsRow = currentNewsTab->findUnreadNews(true);
@@ -7334,7 +7286,6 @@ void MainWindow::nextUnreadNews()
  *---------------------------------------------------------------------------*/
 void MainWindow::prevUnreadNews()
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
   newsView_->clearSelection();
 
   int newsRow = currentNewsTab->findUnreadNews(false);
@@ -7413,7 +7364,6 @@ void MainWindow::showCustomizeToolbarDlg(QAction *action)
   if (action->objectName() == "customizeFeedsToolbarAct") {
     toolbar = feedsToolBar_;
   } else if (action->objectName() == "customizeNewsToolbarAct") {
-    if (currentNewsTab->type_ == NewsTabWidget::TabTypeDownloads) return;
     toolbar = currentNewsTab->newsToolBar_;
   }
 
@@ -7485,8 +7435,6 @@ void MainWindow::showNewsMenu()
 // ----------------------------------------------------------------------------
 void MainWindow::showNewsSortByMenu()
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
-
   QListIterator<QAction *> iter(newsSortByColumnGroup_->actions());
   while (iter.hasNext()) {
     QAction *nextAction = iter.next();
@@ -7518,8 +7466,6 @@ void MainWindow::showNewsSortByMenu()
 // ----------------------------------------------------------------------------
 void MainWindow::setNewsSortByColumn()
 {
-  if (currentNewsTab->type_ >= NewsTabWidget::TabTypeDownloads) return;
-
   int lIdx = newsSortByColumnGroup_->checkedAction()->data().toInt();
   if (newsSortOrderGroup_->actions().at(0)->isChecked()) {
     currentNewsTab->newsHeader_->setSortIndicator(lIdx, Qt::AscendingOrder);
@@ -7573,51 +7519,6 @@ void MainWindow::slotExpandFolder()
     index = feedsModel_->parent(index);
   }
   feedsView_->setExpanded(index, !feedsView_->isExpanded(index));
-}
-// ----------------------------------------------------------------------------
-void MainWindow::showDownloadManager(bool activate)
-{
-  int indexTab = -1;
-  NewsTabWidget *widget;
-  for (int i = 0; i < stackedWidget_->count(); i++) {
-    widget = (NewsTabWidget*)stackedWidget_->widget(i);
-    if (widget->type_ == NewsTabWidget::TabTypeDownloads) {
-      indexTab = i;
-      break;
-    }
-  }
-
-  if (indexTab == -1) {
-    widget = new NewsTabWidget(this, NewsTabWidget::TabTypeDownloads);
-    indexTab = addTab(widget);
-    QPixmap iconTab;
-    iconTab.load(":/images/download");
-    widget->newsIconTitle_->setPixmap(iconTab);
-    widget->retranslateStrings();
-  }
-
-  if (activate) {
-    currentNewsTab = widget;
-    currentNewsTab->setTextTab(tr("Downloads"));
-    statusUnread_->setVisible(false);
-    statusAll_->setVisible(false);
-    mainApp->downloadManager()->show();
-    emit signalSetCurrentTab(indexTab);
-  } else {
-    widget->setTextTab(tr("Downloads"));
-  }
-}
-// ----------------------------------------------------------------------------
-void MainWindow::updateInfoDownloads(const QString &text)
-{
-  NewsTabWidget *widget;
-  for (int i = 0; i < stackedWidget_->count(); i++) {
-    widget = (NewsTabWidget*)stackedWidget_->widget(i);
-    if (widget->type_ == NewsTabWidget::TabTypeDownloads) {
-      widget->setTextTab(QString("%1 %2").arg(tr("Downloads")).arg(text));
-      break;
-    }
-  }
 }
 
 void MainWindow::setStatusFeed(int feedId, QString status)

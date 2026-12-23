@@ -96,9 +96,6 @@ public:
   QRadioButton *blockCookies_;
   QPushButton *clearCookies_;
 
-  LineEdit *downloadLocationEdit_;
-  QCheckBox *askDownloadLocation_;
-
   // feeds
   void setOpeningFeed(int action);
   int getOpeningFeed();
@@ -252,7 +249,6 @@ private slots:
   void slotShowPass();
   void selectionUserStyleBrowser();
   void selectionDirDiskCache();
-  void selectionDownloadLocation();
 
 private:
   void showEvent(QShowEvent*);
