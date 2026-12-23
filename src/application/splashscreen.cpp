@@ -26,7 +26,7 @@ SplashScreen::SplashScreen(const QPixmap &pixmap, Qt::WindowFlags flag)
   setEnabled(false);
   showMessage("Prepare loading...   " %
               QString("%1").arg(STRPRODUCTVER),
-              Qt::AlignRight | Qt::AlignTop, Qt::darkGray);
+              Qt::AlignRight | Qt::AlignTop, Qt::black);
   setAttribute(Qt::WA_DeleteOnClose);
 
   QFont font = this->font();
@@ -51,5 +51,5 @@ void SplashScreen::setProgress(int value)
   splashProgress_.setValue(value);
   showMessage("Loading: " % QString::number(value) % "%   " %
               QString("%1").arg(STRPRODUCTVER),
-              Qt::AlignRight | Qt::AlignTop, Qt::darkGray);
+              Qt::AlignRight | Qt::AlignTop, Qt::black);
 }
