@@ -346,18 +346,12 @@ void NewsTabWidget::createWebWidget()
   webWidget_->setMinimumHeight(100);
   setWebWidgetVisible();
 
-  webView_->page()->action(QWebEnginePage::OpenLinkInThisWindow)->disconnect();
-  webView_->page()->action(QWebEnginePage::OpenLinkInNewWindow)->disconnect();
-
   connect(this, SIGNAL(signalSetHtmlWebView(QString)),
           SLOT(slotSetHtmlWebView(QString)), Qt::QueuedConnection);
   connect(webView_, SIGNAL(loadStarted()), this, SLOT(slotLoadStarted()));
   connect(webView_, SIGNAL(loadFinished(bool)), this, SLOT(slotLoadFinished(bool)));
   connect(webView_->page(), SIGNAL(linkClicked(QUrl)), this, SLOT(slotLinkClicked(QUrl)));
   connect(webView_, SIGNAL(loadProgress(int)), this, SLOT(slotSetValue(int)), Qt::QueuedConnection);
-
-  connect(webView_->page()->action(QWebEnginePage::OpenLinkInThisWindow), SIGNAL(triggered()),
-          this, SLOT(openLink()));
 
   connect(mainWindow_->autoLoadImagesToggle_, SIGNAL(triggered()),
           this, SLOT(setAutoLoadImages()));
@@ -1574,13 +1568,6 @@ void NewsTabWidget::setBrowserPosition()
 void NewsTabWidget::slotTabClose()
 {
   mainWindow_->slotCloseTab(mainWindow_->stackedWidget_->indexOf(this));
-}
-
-/** @brief Open link
- *----------------------------------------------------------------------------*/
-void NewsTabWidget::openLink()
-{
-  slotLinkClicked(linkUrl_);
 }
 
 /** @brief Open link in browser

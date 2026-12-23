@@ -31,7 +31,6 @@ WebPage::WebPage(QObject *parent)
   action(QWebEnginePage::Forward)->setVisible(false);
   action(QWebEnginePage::Back)->setVisible(false);
   action(QWebEnginePage::OpenLinkInThisWindow)->setVisible(false);
-  action(QWebEnginePage::OpenLinkInThisWindow)->setVisible(false);
   action(QWebEnginePage::OpenLinkInNewWindow)->setVisible(false);
   action(QWebEnginePage::OpenLinkInNewTab)->setVisible(false);
   action(QWebEnginePage::OpenLinkInNewBackgroundTab)->setVisible(false);

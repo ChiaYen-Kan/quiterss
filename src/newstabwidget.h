@@ -151,7 +151,6 @@ private slots:
   void slotLoadFinished(bool);
 
   void slotTabClose();
-  void openLink();
 
   void slotFindText(const QString& text);
   void slotSelectFind();
