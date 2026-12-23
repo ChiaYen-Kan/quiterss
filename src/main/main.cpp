@@ -28,17 +28,6 @@ int main(int argc, char **argv)
     qInstallMessageHandler(LogFile::msgHandler);
   }
 
-//  qputenv("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-gpu --no-sandbox");
-  qputenv("QTWEBENGINE_CHROMIUM_FLAGS", "--no-sandbox");
-//  qputenv("QT_DEVICE_PIXEL_RATIO", "auto");
-
-  //QApplication::setAttribute(Qt::AA_UseOpenGLES);
-  //QApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
-
-#if defined(Q_OS_WIN)
-  SetEnvironmentVariableW(L"CHROME_CRASHPAD_PIPE_NAME", nullptr);
-#endif
-
   MainApplication app(argc, argv);
 
   if (app.isClosing())
