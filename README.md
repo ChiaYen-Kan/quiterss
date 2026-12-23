@@ -7,6 +7,11 @@
 [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/ChiaYen-Kan/quiterss/update-certificate.yml?style=flat-square&label=Update%20certificate)](https://github.com/ChiaYen-Kan/quiterss/actions/workflows/update-certificate.yml)
 
 
+## Qt6 WebEngine Debug
+need set QTWEBENGINE_CHROMIUM_FLAGS environment variable with "--no-sandbox"
+
+## Copyright
+
 Copyright (C) 2011-2021 QuiteRSS Team <quiterssteam@gmail.com>
 
 QuiteRSS is a open-source cross-platform RSS/Atom news feeds reader written on Qt/C++
