@@ -1,0 +1,102 @@
+name: CMake Qt6 build with gcc in windows
+
+on:
+  # push:
+  #   paths-ignore:
+  #     - '.github/**'
+  #     - 'data/ca-bundle.crt'
+  #     - 'README.md'
+  #   branches:
+  #     - qt6-wip
+  # schedule:
+  #   - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    strategy:
+      matrix:
+        sys: [ucrt64]
+        include:
+        - sys: ucrt64
+          env: ucrt-x86_64
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Install toolchain and Qt libraries
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: ${{matrix.sys}}
+          update: true
+          install: >-
+            git
+            make
+            upx
+            p7zip
+            mingw-w64-${{matrix.env}}-toolchain
+            mingw-w64-${{matrix.env}}-qt6
+            mingw-w64-${{matrix.env}}-qt6-webengine
+            mingw-w64-${{matrix.env}}-pkgconf
+            mingw-w64-${{matrix.env}}-cmake
+      - name: Configure
+        run: |
+          mkdir build
+          cd build
+          cmake -DCMAKE_BUILD_TYPE=Release -G Ninja ../
+      - name: Build
+        working-directory: ./build
+        run: |
+          cmake --build ./
+      - name: Deploy - copy to dist
+        run: |
+          mkdir -p dist
+          cp -rf build/QuiteRSS.exe ./dist/
+          cp -rf build/lang/ ./dist/
+      - name: Deploy - Qt
+        run: |
+          curl -k "https://raw.githubusercontent.com/qt/qtwebengine-chromium/8fe71d05006c5a63af9a37705e565849de4793fb/chromium/third_party/icu/common/icudtl.dat" -o /ucrt64/share/qt6/resources/icudtl.dat
+          windeployqt --no-opengl-sw --no-serialport --force ./dist/QuiteRSS.exe
+      - name: Deploy - mingw
+        run: |
+          ldd ./dist/QuiteRSS.exe | grep "=> /" | grep ${{matrix.sys}} | awk '{print $3}' | xargs -I '{}' cp -v '{}' ./dist/
+      # - name: Deploy - Qt imageformats dependency
+      #   working-directory: ./dist/
+      #   run: |
+      #     find ./imageformats/ -name "*.dll" -exec ldd {} \; | grep "=> /" | grep ${{matrix.sys}} | awk '{print $3}' | xargs -I '{}' cp -v '{}' ./
+      - name: Deploy - strip
+        run: |
+          find ./dist/ -name '*.dll' -exec strip {} \;
+          find ./dist/ -name '*.exe' -exec strip {} \;
+
+      - name: Deploy - resource
+        run: |
+          cp -rvf ./sound ./dist/
+          cp -rvf ./style ./dist/
+          touch ./dist/portable.dat
+
+          mkdir -p ./dist/share
+          mkdir -p ./dist/share/qt6
+
+          mv ./dist/resources ./dist/share/qt6/
+          mv ./dist/translations ./dist/share/qt6/
+      - name: Deploy - upx
+        run: |
+          upx --best --brute --ultra-brute -v ./dist/QuiteRSS.exe
+      - name: Deploy - create file name
+        run: |
+          echo "filename=QuiteRss-gcc-${{matrix.env}}-$(date +"%Y%m%d_%H%M%S")" >> $GITHUB_ENV
+      - name: Deploy - 7z archive
+        run: |
+          7z a -mx=9 ${{ env.filename }}.7z ./dist/*
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          archive: false
+          name: ${{ env.filename }}.7z
+          path: ${{ env.filename }}.7z

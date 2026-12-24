@@ -1,4 +1,4 @@
-name: QMake6 build with gcc in windows
+name: QMake Qt6 build with gcc in windows
 
 on:
   # push:
@@ -34,7 +34,15 @@ jobs:
         with:
           msystem: ${{matrix.sys}}
           update: true
-          install: git make upx p7zip mingw-w64-${{matrix.env}}-toolchain mingw-w64-${{matrix.env}}-qt6 mingw-w64-${{matrix.env}}-qt6-webengine mingw-w64-${{matrix.env}}-pkgconf
+          install: >-
+            git
+            make
+            upx
+            p7zip
+            mingw-w64-${{matrix.env}}-toolchain
+            mingw-w64-${{matrix.env}}-qt6
+            mingw-w64-${{matrix.env}}-qt6-webengine
+            mingw-w64-${{matrix.env}}-pkgconf
       - name: Configure
         run: |
           qmake6
@@ -44,7 +52,7 @@ jobs:
       - name: Deploy - Qt
         run: |
           curl -k "https://raw.githubusercontent.com/qt/qtwebengine-chromium/8fe71d05006c5a63af9a37705e565849de4793fb/chromium/third_party/icu/common/icudtl.dat" -o /ucrt64/share/qt6/resources/icudtl.dat
-          windeployqt --no-opengl-sw --force ./release/target/QuiteRSS.exe
+          windeployqt --no-opengl-sw --no-serialport --force ./release/target/QuiteRSS.exe
       - name: Deploy - mingw
         run: |
           ldd ./release/target/QuiteRSS.exe | grep "=> /" | grep ${{matrix.sys}} | awk '{print $3}' | xargs -I '{}' cp -v '{}' ./release/target/
