@@ -92,14 +92,6 @@
     </message>
 </context>
 <context>
-    <name>AdBlockCustomList</name>
-    <message>
-        <location filename="../src/application/mainwindow.cpp" line="4868"/>
-        <source>Custom Rules</source>
-        <translation>自訂規則</translation>
-    </message>
-</context>
-<context>
     <name>AddFeedWizard</name>
     <message>
         <location filename="../src/addfeedwizard.cpp" line="37"/>
@@ -467,165 +459,6 @@ Ancient news could reappear</source>
     </message>
 </context>
 <context>
-    <name>DownloadItem</name>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="100"/>
-        <source>Remaining time unavailable</source>
-        <translation>剩餘時間無法使用</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="163"/>
-        <location filename="../src/downloads/downloaditem.cpp" line="190"/>
-        <source>Error: Cannot write to file!</source>
-        <translation>錯誤: 無法寫入檔案！</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="230"/>
-        <source>Error: </source>
-        <translation>錯誤: </translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="264"/>
-        <source>few seconds</source>
-        <translation>幾秒</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="266"/>
-        <source>seconds</source>
-        <translation>秒</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="268"/>
-        <source>minutes</source>
-        <translation>分</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="270"/>
-        <source>hours</source>
-        <translation>小時</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="241"/>
-        <location filename="../src/downloads/downloaditem.cpp" line="277"/>
-        <location filename="../src/downloads/downloaditem.cpp" line="321"/>
-        <source>Unknown size</source>
-        <translation>未知大小</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="294"/>
-        <source>Unknown speed</source>
-        <translation>未知速度</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="322"/>
-        <source>%2 - unknown size (%3)</source>
-        <translation>%2 - 未知大小 (%3)</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="324"/>
-        <source>Remaining %1 - %2 of %3 (%4)</source>
-        <translation>剩餘 %1 - %2 / %3 (%4)</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="343"/>
-        <source>Cancelled - %1</source>
-        <translation>已取消 - %1</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="354"/>
-        <source>Delete file</source>
-        <translation>刪除檔案</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="355"/>
-        <source>Do you want to also delete downloaded file?</source>
-        <translation>您要一併刪除已下載的檔案嗎？</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="372"/>
-        <source>Open File</source>
-        <translation>開啟檔案</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="374"/>
-        <source>Open Folder</source>
-        <translation>開啟資料夾</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="376"/>
-        <source>Copy Download Link</source>
-        <translation>複製下載連結</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="378"/>
-        <source>Cancel Downloading</source>
-        <translation>取消下載</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="379"/>
-        <source>Remove</source>
-        <translation>移除</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="381"/>
-        <source>Cancelled</source>
-        <translation>已取消</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="381"/>
-        <source>Error</source>
-        <translation>錯誤</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="407"/>
-        <source>Not found</source>
-        <translation>找不到</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="408"/>
-        <source>Sorry, the file 
- %1 
- was not found!</source>
-        <translation>抱歉，找不到 ⏎
-%1 ⏎
-檔案！</translation>
-    </message>
-</context>
-<context>
-    <name>DownloadManager</name>
-    <message>
-        <location filename="../src/downloads/downloadmanager.cpp" line="35"/>
-        <location filename="../src/downloads/downloadmanager.cpp" line="256"/>
-        <source>Clear</source>
-        <translation>清除</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloadmanager.cpp" line="94"/>
-        <source>File %1 (*.%2)</source>
-        <translation>檔案 %1 (*.%2)</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloadmanager.cpp" line="94"/>
-        <source>All Files (*.*)</source>
-        <translation>所有檔案 (*.*)</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloadmanager.cpp" line="98"/>
-        <source>Save As...</source>
-        <translation>另存新檔...</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloadmanager.cpp" line="174"/>
-        <source>Executable: </source>
-        <translation>可執行檔: </translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloadmanager.cpp" line="175"/>
-        <source>Arguments: </source>
-        <translation>參數: </translation>
-    </message>
-</context>
-<context>
     <name>FeedPropertiesDialog</name>
     <message>
         <location filename="../src/feedpropertiesdialog.cpp" line="26"/>
@@ -989,14 +822,6 @@ Ancient news could reappear</source>
     </message>
 </context>
 <context>
-    <name>FtpDownloader</name>
-    <message>
-        <location filename="../src/downloads/downloaditem.cpp" line="473"/>
-        <source>Canceled!</source>
-        <translation>已取消！</translation>
-    </message>
-</context>
-<context>
     <name>ItemAction</name>
     <message>
         <location filename="../src/newsfilters/itemaction.cpp" line="26"/>
@@ -1250,7 +1075,7 @@ Ancient news could reappear</source>
 <context>
     <name>MainApplication</name>
     <message>
-        <location filename="../src/application/mainapplication.cpp" line="270"/>
+        <location filename="../src/application/mainapplication.cpp" line="281"/>
         <source>Saving data...</source>
         <translation>儲存資料中…</translation>
     </message>
@@ -1258,973 +1083,965 @@ Ancient news could reappear</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2072"/>
-        <location filename="../src/application/mainwindow.cpp" line="4765"/>
-        <location filename="../src/application/mainwindow.cpp" line="7076"/>
-        <location filename="../src/application/mainwindow.cpp" line="7098"/>
+        <location filename="../src/application/mainwindow.cpp" line="2056"/>
+        <location filename="../src/application/mainwindow.cpp" line="4735"/>
+        <location filename="../src/application/mainwindow.cpp" line="7035"/>
+        <location filename="../src/application/mainwindow.cpp" line="7057"/>
         <source>Hide Categories</source>
         <translation>隱藏分類</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2076"/>
-        <location filename="../src/application/mainwindow.cpp" line="4763"/>
-        <location filename="../src/application/mainwindow.cpp" line="7082"/>
+        <location filename="../src/application/mainwindow.cpp" line="2060"/>
+        <location filename="../src/application/mainwindow.cpp" line="4733"/>
+        <location filename="../src/application/mainwindow.cpp" line="7041"/>
         <source>Show Categories</source>
         <translation>顯示分類</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2505"/>
-        <location filename="../src/application/mainwindow.cpp" line="2534"/>
+        <location filename="../src/application/mainwindow.cpp" line="2487"/>
+        <location filename="../src/application/mainwindow.cpp" line="2516"/>
         <source>Select OPML-File</source>
         <translation>選擇 OPML 檔</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2507"/>
+        <location filename="../src/application/mainwindow.cpp" line="2489"/>
         <source>OPML-Files (*.%1 *.%2)</source>
         <translation>OPML 檔 (*.%1 *.%2)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2511"/>
+        <location filename="../src/application/mainwindow.cpp" line="2493"/>
         <source>Import canceled</source>
         <translation>匯入已取消</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2519"/>
+        <location filename="../src/application/mainwindow.cpp" line="2501"/>
         <source>Import: can&apos;t open a file</source>
         <translation>匯入時無法開啟檔案</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2536"/>
+        <location filename="../src/application/mainwindow.cpp" line="2518"/>
         <source>OPML-Files (*.%1)</source>
         <translation>OPML 檔案 (*.%1)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2540"/>
+        <location filename="../src/application/mainwindow.cpp" line="2522"/>
         <source>Export canceled</source>
         <translation>匯出已取消</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2546"/>
+        <location filename="../src/application/mainwindow.cpp" line="2528"/>
         <source>Export: can&apos;t open a file</source>
         <translation>匯出時無法開啟檔案</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2806"/>
-        <location filename="../src/application/mainwindow.cpp" line="3956"/>
-        <location filename="../src/application/mainwindow.cpp" line="4550"/>
-        <location filename="../src/application/mainwindow.cpp" line="6076"/>
-        <location filename="../src/application/mainwindow.cpp" line="7033"/>
+        <location filename="../src/application/mainwindow.cpp" line="2788"/>
+        <location filename="../src/application/mainwindow.cpp" line="3932"/>
+        <location filename="../src/application/mainwindow.cpp" line="4522"/>
+        <location filename="../src/application/mainwindow.cpp" line="6037"/>
+        <location filename="../src/application/mainwindow.cpp" line="6992"/>
         <source>Unread: %1</source>
         <translation>未讀: %1</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2807"/>
-        <location filename="../src/application/mainwindow.cpp" line="3957"/>
-        <location filename="../src/application/mainwindow.cpp" line="4553"/>
-        <location filename="../src/application/mainwindow.cpp" line="6077"/>
-        <location filename="../src/application/mainwindow.cpp" line="7034"/>
+        <location filename="../src/application/mainwindow.cpp" line="2789"/>
+        <location filename="../src/application/mainwindow.cpp" line="3933"/>
+        <location filename="../src/application/mainwindow.cpp" line="4525"/>
+        <location filename="../src/application/mainwindow.cpp" line="6038"/>
+        <location filename="../src/application/mainwindow.cpp" line="6993"/>
         <source>All: %1</source>
         <translation>總共: %1</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4558"/>
-        <location filename="../src/application/mainwindow.cpp" line="5489"/>
+        <location filename="../src/application/mainwindow.cpp" line="4530"/>
+        <location filename="../src/application/mainwindow.cpp" line="5456"/>
         <source>New News: %1</source>
         <translation>新進新聞: %1</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4560"/>
-        <location filename="../src/application/mainwindow.cpp" line="5491"/>
+        <location filename="../src/application/mainwindow.cpp" line="4532"/>
+        <location filename="../src/application/mainwindow.cpp" line="5458"/>
         <source>Unread News: %1</source>
         <translation>未讀新聞: %1</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4565"/>
+        <location filename="../src/application/mainwindow.cpp" line="4537"/>
         <source>&amp;Add</source>
         <translation>新增(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4566"/>
-        <location filename="../src/application/mainwindow.cpp" line="4569"/>
+        <location filename="../src/application/mainwindow.cpp" line="4538"/>
+        <location filename="../src/application/mainwindow.cpp" line="4541"/>
         <source>Add New Feed</source>
         <translation>新增新聞源</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4568"/>
+        <location filename="../src/application/mainwindow.cpp" line="4540"/>
         <source>&amp;Feed...</source>
         <translation>新聞源(&amp;F)...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4573"/>
+        <location filename="../src/application/mainwindow.cpp" line="4545"/>
         <source>F&amp;older...</source>
         <translation>資料夾(&amp;O)...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4574"/>
+        <location filename="../src/application/mainwindow.cpp" line="4546"/>
         <source>Add New Folder</source>
         <translation>新增資料夾</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4576"/>
+        <location filename="../src/application/mainwindow.cpp" line="4548"/>
         <source>Open in New Tab</source>
         <translation>在新分頁開啟</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4578"/>
+        <location filename="../src/application/mainwindow.cpp" line="4550"/>
         <source>&amp;Delete...</source>
         <translation>刪除(&amp;D)...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4579"/>
+        <location filename="../src/application/mainwindow.cpp" line="4551"/>
         <source>Delete Selected Feed</source>
         <translation>刪除所選的新聞源</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4581"/>
+        <location filename="../src/application/mainwindow.cpp" line="4553"/>
         <source>&amp;Import Feeds...</source>
         <translation>匯入新聞源(&amp;I)...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4582"/>
+        <location filename="../src/application/mainwindow.cpp" line="4554"/>
         <source>Import Feeds from OPML File</source>
         <translation>從 OPML 檔匯入新聞源</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4584"/>
+        <location filename="../src/application/mainwindow.cpp" line="4556"/>
         <source>&amp;Export Feeds...</source>
         <translation>匯出新聞源(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4585"/>
+        <location filename="../src/application/mainwindow.cpp" line="4557"/>
         <source>Export Feeds to OPML File</source>
         <translation>匯出新聞源成 OPML 檔</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4590"/>
+        <location filename="../src/application/mainwindow.cpp" line="4562"/>
         <source>E&amp;xit</source>
         <translation>退出(&amp;X)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4592"/>
+        <location filename="../src/application/mainwindow.cpp" line="4564"/>
         <source>Update Feed</source>
         <translation>更新此源的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4593"/>
+        <location filename="../src/application/mainwindow.cpp" line="4565"/>
         <source>Update Current Feed</source>
         <translation>更新此新聞源的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4595"/>
+        <location filename="../src/application/mainwindow.cpp" line="4567"/>
         <source>Update All</source>
         <translation>全部更新</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4596"/>
+        <location filename="../src/application/mainwindow.cpp" line="4568"/>
         <source>Update All Feeds</source>
         <translation>更新所有新聞源</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4601"/>
+        <location filename="../src/application/mainwindow.cpp" line="4573"/>
         <source>Mark All Feeds Read</source>
         <translation>標示所有新聞源成已讀</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4603"/>
+        <location filename="../src/application/mainwindow.cpp" line="4575"/>
         <source>Mark Read/Unread</source>
         <translation>標示成已讀/未讀</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4604"/>
+        <location filename="../src/application/mainwindow.cpp" line="4576"/>
         <source>Mark Current News Read/Unread</source>
         <translation>標示目前新聞成已讀/未讀</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4606"/>
-        <location filename="../src/application/mainwindow.cpp" line="4607"/>
+        <location filename="../src/application/mainwindow.cpp" line="4578"/>
+        <location filename="../src/application/mainwindow.cpp" line="4579"/>
         <source>Mark All News Read</source>
         <translation>標示所有新聞成已讀</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4609"/>
-        <location filename="../src/application/mainwindow.cpp" line="7603"/>
-        <location filename="../src/application/mainwindow.cpp" line="7609"/>
-        <location filename="../src/application/mainwindow.cpp" line="7619"/>
-        <source>Downloads</source>
-        <translation>下載</translation>
-    </message>
-    <message>
-        <location filename="../src/application/mainwindow.cpp" line="4611"/>
+        <location filename="../src/application/mainwindow.cpp" line="4581"/>
         <source>Clean Up...</source>
         <translation>清除...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4613"/>
+        <location filename="../src/application/mainwindow.cpp" line="4583"/>
         <source>News Filters...</source>
         <translation>新聞篩選規則...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4614"/>
+        <location filename="../src/application/mainwindow.cpp" line="4584"/>
         <source>Filter News...</source>
         <translation>篩選新聞...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4616"/>
+        <location filename="../src/application/mainwindow.cpp" line="4586"/>
         <source>Options...</source>
         <translation>選項​​...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4617"/>
+        <location filename="../src/application/mainwindow.cpp" line="4587"/>
         <source>Open Options Dialog</source>
         <translation>開啟選項對話框</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4619"/>
+        <location filename="../src/application/mainwindow.cpp" line="4589"/>
         <source>Filter Feeds</source>
         <translation>篩選新聞源</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4620"/>
-        <location filename="../src/application/mainwindow.cpp" line="4627"/>
+        <location filename="../src/application/mainwindow.cpp" line="4590"/>
+        <location filename="../src/application/mainwindow.cpp" line="4597"/>
         <source>Show All</source>
         <translation>全部</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4621"/>
-        <location filename="../src/application/mainwindow.cpp" line="4628"/>
+        <location filename="../src/application/mainwindow.cpp" line="4591"/>
+        <location filename="../src/application/mainwindow.cpp" line="4598"/>
         <source>Show New</source>
         <translation>新進的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4622"/>
-        <location filename="../src/application/mainwindow.cpp" line="4629"/>
+        <location filename="../src/application/mainwindow.cpp" line="4592"/>
+        <location filename="../src/application/mainwindow.cpp" line="4599"/>
         <source>Show Unread</source>
         <translation>未讀的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4623"/>
+        <location filename="../src/application/mainwindow.cpp" line="4593"/>
         <source>Show Starred Feeds</source>
         <translation>標星的新聞源</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4624"/>
+        <location filename="../src/application/mainwindow.cpp" line="4594"/>
         <source>Show Not Working Feeds</source>
         <translation>沒有活動的新聞源</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4626"/>
+        <location filename="../src/application/mainwindow.cpp" line="4596"/>
         <source>Filter News</source>
         <translation>篩選新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4630"/>
+        <location filename="../src/application/mainwindow.cpp" line="4600"/>
         <source>Show Starred</source>
         <translation>標星的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4631"/>
+        <location filename="../src/application/mainwindow.cpp" line="4601"/>
         <source>Show Not Starred</source>
         <translation>未標星的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4632"/>
+        <location filename="../src/application/mainwindow.cpp" line="4602"/>
         <source>Show Unread or Starred</source>
         <translation>未讀的或標星的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4633"/>
+        <location filename="../src/application/mainwindow.cpp" line="4603"/>
         <source>Show Last Day</source>
         <translation>最近一天的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4634"/>
+        <location filename="../src/application/mainwindow.cpp" line="4604"/>
         <source>Show Last 7 Days</source>
         <translation>最近七天的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4636"/>
+        <location filename="../src/application/mainwindow.cpp" line="4606"/>
         <source>About...</source>
         <translation>關於...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4637"/>
+        <location filename="../src/application/mainwindow.cpp" line="4607"/>
         <source>Show &apos;About&apos; Dialog</source>
         <translation>顯示「關於」對話框</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4639"/>
+        <location filename="../src/application/mainwindow.cpp" line="4609"/>
         <source>Report a Problem...</source>
         <translation>提報問題...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4641"/>
+        <location filename="../src/application/mainwindow.cpp" line="4611"/>
         <source>Open News</source>
         <translation>開啟新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4643"/>
+        <location filename="../src/application/mainwindow.cpp" line="4613"/>
         <source>Open in External Browser</source>
         <translation>於外部瀏覽器開啟</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4644"/>
+        <location filename="../src/application/mainwindow.cpp" line="4614"/>
         <source>Open News in External Browser</source>
         <translation>於外部瀏覽器開啟新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4645"/>
+        <location filename="../src/application/mainwindow.cpp" line="4615"/>
         <source>Star</source>
         <translation>加星</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4646"/>
+        <location filename="../src/application/mainwindow.cpp" line="4616"/>
         <source>Mark News Star</source>
         <translation>將新聞標星</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4647"/>
+        <location filename="../src/application/mainwindow.cpp" line="4617"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4648"/>
+        <location filename="../src/application/mainwindow.cpp" line="4618"/>
         <source>Delete Selected News</source>
         <translation>刪除選取的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4649"/>
+        <location filename="../src/application/mainwindow.cpp" line="4619"/>
         <source>Delete All News</source>
         <translation>刪除所有新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4650"/>
+        <location filename="../src/application/mainwindow.cpp" line="4620"/>
         <source>Delete All News from List</source>
         <translation>從列表中刪除所有新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4651"/>
+        <location filename="../src/application/mainwindow.cpp" line="4621"/>
         <source>Restore</source>
         <translation>恢復</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4652"/>
+        <location filename="../src/application/mainwindow.cpp" line="4622"/>
         <source>Restore News</source>
         <translation>恢復新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4653"/>
+        <location filename="../src/application/mainwindow.cpp" line="4623"/>
         <source>Copy Link</source>
         <translation>複製連結</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4656"/>
+        <location filename="../src/application/mainwindow.cpp" line="4626"/>
         <source>Restore last deleted news</source>
         <translation>恢復最近刪除的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4658"/>
+        <location filename="../src/application/mainwindow.cpp" line="4628"/>
         <source>Mark Read</source>
         <translation>標示成已讀</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4659"/>
+        <location filename="../src/application/mainwindow.cpp" line="4629"/>
         <source>Mark Feed Read</source>
         <translation>標示新聞源成已讀</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4660"/>
-        <location filename="../src/application/mainwindow.cpp" line="4661"/>
+        <location filename="../src/application/mainwindow.cpp" line="4630"/>
+        <location filename="../src/application/mainwindow.cpp" line="4631"/>
         <source>Properties</source>
         <translation>屬性</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4663"/>
+        <location filename="../src/application/mainwindow.cpp" line="4633"/>
         <source>&amp;File</source>
         <translation>檔案(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4725"/>
+        <location filename="../src/application/mainwindow.cpp" line="4695"/>
         <source>Count Unread News</source>
         <translation>未讀新聞數量</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4726"/>
+        <location filename="../src/application/mainwindow.cpp" line="4696"/>
         <source>Count All News</source>
         <translation>所有新聞數量</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4727"/>
+        <location filename="../src/application/mainwindow.cpp" line="4697"/>
         <source>Last Update</source>
         <translation>最近更新</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4740"/>
+        <location filename="../src/application/mainwindow.cpp" line="4710"/>
         <source>Reset browser zoom</source>
         <translation>重設瀏覽器的縮放大小</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2400"/>
+        <location filename="../src/application/mainwindow.cpp" line="2382"/>
         <source>Confirm Delete</source>
         <translation>確認刪除</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="2401"/>
+        <location filename="../src/application/mainwindow.cpp" line="2383"/>
         <source>Are you sure to delete selected elements?</source>
         <translation>您確定要刪除所選的？</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4563"/>
+        <location filename="../src/application/mainwindow.cpp" line="4535"/>
         <source>Menu</source>
         <translation>選單</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4571"/>
+        <location filename="../src/application/mainwindow.cpp" line="4543"/>
         <source>Add Feed...</source>
         <translation>新增新聞源...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4587"/>
+        <location filename="../src/application/mainwindow.cpp" line="4559"/>
         <source>&amp;Create Backup...</source>
         <translation>建立備份(&amp;C)…</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4588"/>
+        <location filename="../src/application/mainwindow.cpp" line="4560"/>
         <source>S&amp;how Menu Bar</source>
         <translation>顯示選單列(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4598"/>
-        <location filename="../src/application/mainwindow.cpp" line="4599"/>
+        <location filename="../src/application/mainwindow.cpp" line="4570"/>
+        <location filename="../src/application/mainwindow.cpp" line="4571"/>
         <source>Stop Update Feeds</source>
         <translation>停止更新新聞源的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4642"/>
+        <location filename="../src/application/mainwindow.cpp" line="4612"/>
         <source>Open News Description</source>
         <translation>開啟新聞描述</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4654"/>
+        <location filename="../src/application/mainwindow.cpp" line="4624"/>
         <source>Copy News Link</source>
         <translation>複製新聞連結</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4664"/>
+        <location filename="../src/application/mainwindow.cpp" line="4634"/>
         <source>&amp;View</source>
         <translation>檢視(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4665"/>
+        <location filename="../src/application/mainwindow.cpp" line="4635"/>
         <source>Fee&amp;ds</source>
         <translation>新聞源(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4666"/>
+        <location filename="../src/application/mainwindow.cpp" line="4636"/>
         <source>&amp;News</source>
         <translation>新聞(&amp;N)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4667"/>
+        <location filename="../src/application/mainwindow.cpp" line="4637"/>
         <source>&amp;Browser</source>
         <translation>瀏覽器(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4668"/>
+        <location filename="../src/application/mainwindow.cpp" line="4638"/>
         <source>&amp;Tools</source>
         <translation>工具(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4669"/>
+        <location filename="../src/application/mainwindow.cpp" line="4639"/>
         <source>&amp;Help</source>
         <translation>說明(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4671"/>
-        <location filename="../src/application/mainwindow.cpp" line="4749"/>
+        <location filename="../src/application/mainwindow.cpp" line="4641"/>
+        <location filename="../src/application/mainwindow.cpp" line="4719"/>
         <source>Main Toolbar</source>
         <translation>主工具列</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4672"/>
+        <location filename="../src/application/mainwindow.cpp" line="4642"/>
         <source>Customize Toolbar</source>
         <translation>自訂工具列</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4673"/>
+        <location filename="../src/application/mainwindow.cpp" line="4643"/>
         <source>Main Toolbar...</source>
         <translation>主工具列...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4674"/>
+        <location filename="../src/application/mainwindow.cpp" line="4644"/>
         <source>Customize Toolbar...</source>
         <translation>自訂工具列...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4675"/>
+        <location filename="../src/application/mainwindow.cpp" line="4645"/>
         <source>Feeds Toolbar...</source>
         <translation>新聞源工具列...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4676"/>
+        <location filename="../src/application/mainwindow.cpp" line="4646"/>
         <source>News Toolbar...</source>
         <translation>新聞工具列...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4678"/>
+        <location filename="../src/application/mainwindow.cpp" line="4648"/>
         <source>Lock Toolbar</source>
         <translation>鎖定工具列</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4679"/>
+        <location filename="../src/application/mainwindow.cpp" line="4649"/>
         <source>Hide Toolbar</source>
         <translation>隱藏工具列</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4681"/>
+        <location filename="../src/application/mainwindow.cpp" line="4651"/>
         <source>Application Style</source>
         <translation>應用程式樣式</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4682"/>
+        <location filename="../src/application/mainwindow.cpp" line="4652"/>
         <source>System</source>
         <translation>系統</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4683"/>
+        <location filename="../src/application/mainwindow.cpp" line="4653"/>
         <source>System2</source>
         <translation>系統2</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4684"/>
+        <location filename="../src/application/mainwindow.cpp" line="4654"/>
         <source>Dark</source>
         <translation>暗色</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4685"/>
+        <location filename="../src/application/mainwindow.cpp" line="4655"/>
         <source>Green</source>
         <translation>綠色</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4686"/>
+        <location filename="../src/application/mainwindow.cpp" line="4656"/>
         <source>Orange</source>
         <translation>橙色</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4687"/>
+        <location filename="../src/application/mainwindow.cpp" line="4657"/>
         <source>Purple</source>
         <translation>紫色</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4688"/>
+        <location filename="../src/application/mainwindow.cpp" line="4658"/>
         <source>Pink</source>
         <translation>粉紅色</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4689"/>
+        <location filename="../src/application/mainwindow.cpp" line="4659"/>
         <source>Gray</source>
         <translation>灰色</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4691"/>
+        <location filename="../src/application/mainwindow.cpp" line="4661"/>
         <source>Browser Position</source>
         <translation>瀏覽器位置</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4692"/>
+        <location filename="../src/application/mainwindow.cpp" line="4662"/>
         <source>Top</source>
         <translation>上方</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4693"/>
+        <location filename="../src/application/mainwindow.cpp" line="4663"/>
         <source>Bottom</source>
         <translation>下方</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4694"/>
+        <location filename="../src/application/mainwindow.cpp" line="4664"/>
         <source>Right</source>
         <translation>右方</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4695"/>
+        <location filename="../src/application/mainwindow.cpp" line="4665"/>
         <source>Left</source>
         <translation>左方</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4697"/>
+        <location filename="../src/application/mainwindow.cpp" line="4667"/>
         <source>Show Window</source>
         <translation>顯示視窗</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4699"/>
+        <location filename="../src/application/mainwindow.cpp" line="4669"/>
         <source>Previous Feed</source>
         <translation>上一個新聞源</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4700"/>
+        <location filename="../src/application/mainwindow.cpp" line="4670"/>
         <source>Next Feed</source>
         <translation>下一個新聞源</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4701"/>
+        <location filename="../src/application/mainwindow.cpp" line="4671"/>
         <source>Previous News</source>
         <translation>上一個新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4702"/>
+        <location filename="../src/application/mainwindow.cpp" line="4672"/>
         <source>Next News</source>
         <translation>下一個新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4703"/>
+        <location filename="../src/application/mainwindow.cpp" line="4673"/>
         <source>News Page Up</source>
         <translation>新聞向上翻頁</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4704"/>
+        <location filename="../src/application/mainwindow.cpp" line="4674"/>
         <source>News Page Down</source>
         <translation>新聞向下翻頁</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4706"/>
+        <location filename="../src/application/mainwindow.cpp" line="4676"/>
         <source>Next Unread News</source>
         <translation>下一未讀的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4707"/>
+        <location filename="../src/application/mainwindow.cpp" line="4677"/>
         <source>Previous Unread News</source>
         <translation>上一未讀的新聞</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4709"/>
+        <location filename="../src/application/mainwindow.cpp" line="4679"/>
         <source>Switch Focus to Next Panel</source>
         <translation>焦點換到下一窗格</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4711"/>
+        <location filename="../src/application/mainwindow.cpp" line="4681"/>
         <source>Switch Focus to Next Panel (Tree Feeds, List News, Browser)</source>
         <translation>焦點換到下一窗格 (新聞源樹，或新聞列表，或瀏覽器)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4712"/>
+        <location filename="../src/application/mainwindow.cpp" line="4682"/>
         <source>Switch Focus to Previous Panel</source>
         <translation>焦點換到上一窗格</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4714"/>
+        <location filename="../src/application/mainwindow.cpp" line="4684"/>
         <source>Switch Focus to Previous Panel (Tree Feeds, Browser, List News)</source>
         <translation>焦點換到上一窗格 (新聞源樹，或新聞列表，或瀏覽器)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4716"/>
+        <location filename="../src/application/mainwindow.cpp" line="4686"/>
         <source>Tree Feeds</source>
         <translation>新聞源樹</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4717"/>
+        <location filename="../src/application/mainwindow.cpp" line="4687"/>
         <source>Show/Hide Tree Feeds</source>
         <translation>顯示/隱藏新聞源樹</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4718"/>
+        <location filename="../src/application/mainwindow.cpp" line="4688"/>
         <source>Browser</source>
         <translation>瀏覽器</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4719"/>
+        <location filename="../src/application/mainwindow.cpp" line="4689"/>
         <source>Show/Hide Browser</source>
         <translation>顯示或隱藏瀏覽器</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4721"/>
+        <location filename="../src/application/mainwindow.cpp" line="4691"/>
         <source>Minimize to Tray</source>
         <translation>最小化到系統匣</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4722"/>
+        <location filename="../src/application/mainwindow.cpp" line="4692"/>
         <source>Minimize Application to Tray</source>
         <translation>最小化應用程式到系統匣</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4724"/>
+        <location filename="../src/application/mainwindow.cpp" line="4694"/>
         <source>Columns</source>
         <translation>欄</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4729"/>
+        <location filename="../src/application/mainwindow.cpp" line="4699"/>
         <source>Show Indentation</source>
         <translation>顯示縮排</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4731"/>
-        <location filename="../src/application/mainwindow.cpp" line="4732"/>
+        <location filename="../src/application/mainwindow.cpp" line="4701"/>
+        <location filename="../src/application/mainwindow.cpp" line="4702"/>
         <source>Search Feed</source>
         <translation>搜尋新聞源</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4734"/>
+        <location filename="../src/application/mainwindow.cpp" line="4704"/>
         <source>Zoom</source>
         <translation>縮放</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4735"/>
+        <location filename="../src/application/mainwindow.cpp" line="4705"/>
         <source>Zoom In</source>
         <translation>放大</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4736"/>
+        <location filename="../src/application/mainwindow.cpp" line="4706"/>
         <source>Zoom in in browser</source>
         <translation>瀏覽器的網頁放大</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4737"/>
+        <location filename="../src/application/mainwindow.cpp" line="4707"/>
         <source>Zoom Out</source>
         <translation>縮小</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4738"/>
+        <location filename="../src/application/mainwindow.cpp" line="4708"/>
         <source>Zoom out in browser</source>
         <translation>瀏覽器的網頁縮小</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4739"/>
+        <location filename="../src/application/mainwindow.cpp" line="4709"/>
         <source>100%</source>
         <translation>100%</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4742"/>
+        <location filename="../src/application/mainwindow.cpp" line="4712"/>
         <source>Page up (Browser)</source>
         <translation>上一頁（瀏覽器）</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4743"/>
+        <location filename="../src/application/mainwindow.cpp" line="4713"/>
         <source>Page down (Browser)</source>
         <translation>下一頁（瀏覽器）</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4745"/>
+        <location filename="../src/application/mainwindow.cpp" line="4715"/>
         <source>Save As...</source>
         <translation>另存為...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4746"/>
+        <location filename="../src/application/mainwindow.cpp" line="4716"/>
         <source>Save Page As...</source>
         <translation>頁面另存為...</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4748"/>
+        <location filename="../src/application/mainwindow.cpp" line="4718"/>
         <source>Show/Hide</source>
         <translation>顯示/隱藏</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4750"/>
+        <location filename="../src/application/mainwindow.cpp" line="4720"/>
         <source>Feeds Toolbar</source>
         <translation>新聞源工具列</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4751"/>
+        <location filename="../src/application/mainwindow.cpp" line="4721"/>
         <source>News Toolbar</source>
         <translation>新聞工具列</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4752"/>
+        <location filename="../src/application/mainwindow.cpp" line="4722"/>
         <source>Panel Categories</source>
         <translation>分類窗格</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4753"/>
+        <location filename="../src/application/mainwindow.cpp" line="4723"/>
         <source>Status Bar</source>
         <translation>狀態列</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4755"/>
-        <location filename="../src/application/mainwindow.cpp" line="4756"/>
+        <location filename="../src/application/mainwindow.cpp" line="4725"/>
+        <location filename="../src/application/mainwindow.cpp" line="4726"/>
         <source>Full Screen</source>
         <translation>全螢幕</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4758"/>
-        <location filename="../src/application/mainwindow.cpp" line="4759"/>
+        <location filename="../src/application/mainwindow.cpp" line="4728"/>
+        <location filename="../src/application/mainwindow.cpp" line="4729"/>
         <source>Stay On Top</source>
         <translation>維持在最上層</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4761"/>
+        <location filename="../src/application/mainwindow.cpp" line="4731"/>
         <source>Categories</source>
         <translation>分類</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4767"/>
-        <location filename="../src/application/mainwindow.cpp" line="4768"/>
+        <location filename="../src/application/mainwindow.cpp" line="4737"/>
+        <location filename="../src/application/mainwindow.cpp" line="4738"/>
         <source>Label</source>
         <translation>標籤</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4769"/>
+        <location filename="../src/application/mainwindow.cpp" line="4739"/>
         <source>Show labels menu</source>
         <translation>顯示標籤選單</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4771"/>
+        <location filename="../src/application/mainwindow.cpp" line="4741"/>
         <source>Close Tab</source>
         <translation>關閉分頁</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4772"/>
+        <location filename="../src/application/mainwindow.cpp" line="4742"/>
         <source>Close Other Tabs</source>
         <translation>關閉其他分頁</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4773"/>
+        <location filename="../src/application/mainwindow.cpp" line="4743"/>
         <source>Close All Tabs</source>
         <translation>關閉所有分頁</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4774"/>
+        <location filename="../src/application/mainwindow.cpp" line="4744"/>
         <source>Switch to next tab</source>
         <translation>切換到下一分頁</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4775"/>
+        <location filename="../src/application/mainwindow.cpp" line="4745"/>
         <source>Switch to previous tab</source>
         <translation>切換到上一分頁</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4777"/>
+        <location filename="../src/application/mainwindow.cpp" line="4747"/>
         <source>Unread</source>
         <translation>未讀</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4778"/>
+        <location filename="../src/application/mainwindow.cpp" line="4748"/>
         <source>Starred</source>
         <translation>已標星</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4779"/>
+        <location filename="../src/application/mainwindow.cpp" line="4749"/>
         <source>Deleted</source>
         <translation>已刪除</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4780"/>
+        <location filename="../src/application/mainwindow.cpp" line="4750"/>
         <source>Labels</source>
         <translation>標籤</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4782"/>
+        <location filename="../src/application/mainwindow.cpp" line="4752"/>
         <source>Decrease news list/increase browser</source>
         <translation>縮減新聞列表/加大瀏覽器窗格</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4783"/>
+        <location filename="../src/application/mainwindow.cpp" line="4753"/>
         <source>Increase news list/decrease browser</source>
         <translation>加大新聞列表/縮減瀏覽器窗格</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4785"/>
+        <location filename="../src/application/mainwindow.cpp" line="4755"/>
         <source>Find</source>
         <translation>尋找</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4787"/>
+        <location filename="../src/application/mainwindow.cpp" line="4757"/>
         <source>Open Homepage Feed</source>
         <translation>開啟新聞源網站首頁</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4788"/>
+        <location filename="../src/application/mainwindow.cpp" line="4758"/>
         <source>Sort by Name</source>
         <translation>依照名稱排序</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4789"/>
+        <location filename="../src/application/mainwindow.cpp" line="4759"/>
         <source>Collapse All Folders</source>
         <translation>折疊所有資料夾</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4790"/>
+        <location filename="../src/application/mainwindow.cpp" line="4760"/>
         <source>Expand All Folders</source>
         <translation>展開所有資料夾</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4791"/>
+        <location filename="../src/application/mainwindow.cpp" line="4761"/>
         <source>Next Folder</source>
         <translation>下一個資料夾</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4792"/>
+        <location filename="../src/application/mainwindow.cpp" line="4762"/>
         <source>Previous Folder</source>
         <translation>上一個資料夾</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4793"/>
+        <location filename="../src/application/mainwindow.cpp" line="4763"/>
         <source>Expand Folder</source>
         <translation>展開資料夾</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4795"/>
+        <location filename="../src/application/mainwindow.cpp" line="4765"/>
         <source>Setting Page: Labels</source>
         <translation>設定頁面: 標籤</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4797"/>
+        <location filename="../src/application/mainwindow.cpp" line="4767"/>
         <source>Sort By</source>
         <translation>排序依</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4798"/>
+        <location filename="../src/application/mainwindow.cpp" line="4768"/>
         <source>Ascending</source>
         <translation>遞增</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4799"/>
+        <location filename="../src/application/mainwindow.cpp" line="4769"/>
         <source>Descending</source>
         <translation>遞減</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="7215"/>
+        <location filename="../src/application/mainwindow.cpp" line="7166"/>
         <source>Save As</source>
         <translation>另存為</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="7217"/>
+        <location filename="../src/application/mainwindow.cpp" line="7168"/>
         <source>HTML-Files (*.%1)</source>
         <translation>HTML 檔案 (*.%1)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="7225"/>
+        <location filename="../src/application/mainwindow.cpp" line="7176"/>
         <source>Save As: can&apos;t open a file</source>
         <translation>另存時不能開啟檔案</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="7640"/>
+        <location filename="../src/application/mainwindow.cpp" line="7539"/>
         <source>Choose Directory</source>
         <translation>選擇資料夾</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.h" line="88"/>
+        <location filename="../src/application/mainwindow.h" line="86"/>
         <source>Important</source>
         <translation>重要</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.h" line="88"/>
+        <location filename="../src/application/mainwindow.h" line="86"/>
         <source>Work</source>
         <translation>工作</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.h" line="88"/>
+        <location filename="../src/application/mainwindow.h" line="86"/>
         <source>Personal</source>
         <translation>個人</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.h" line="89"/>
+        <location filename="../src/application/mainwindow.h" line="87"/>
         <source>To Do</source>
         <translation>待辦</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.h" line="89"/>
+        <location filename="../src/application/mainwindow.h" line="87"/>
         <source>Later</source>
         <translation>稍等</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.h" line="89"/>
+        <location filename="../src/application/mainwindow.h" line="87"/>
         <source>Amusingly</source>
         <translation>有趣</translation>
     </message>
@@ -2407,78 +2224,78 @@ Ancient news could reappear</source>
 <context>
     <name>NewsTabWidget</name>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="515"/>
+        <location filename="../src/newstabwidget.cpp" line="485"/>
         <source>Loading... (%p%)</source>
         <translation>載入中…(%p%)</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="522"/>
-        <location filename="../src/newstabwidget.cpp" line="543"/>
+        <location filename="../src/newstabwidget.cpp" line="492"/>
+        <location filename="../src/newstabwidget.cpp" line="511"/>
         <source>Load Images</source>
         <translation>載入圖片</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="523"/>
+        <location filename="../src/newstabwidget.cpp" line="493"/>
         <source>Auto Load Images to News View</source>
         <translation>檢視新聞時自動載入圖片</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="525"/>
+        <location filename="../src/newstabwidget.cpp" line="495"/>
         <source>No Load Images</source>
         <translation>不載入圖片</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="526"/>
+        <location filename="../src/newstabwidget.cpp" line="496"/>
         <source>No Load Images to News View</source>
         <translation>檢視新聞時不載入圖片</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="531"/>
+        <location filename="../src/newstabwidget.cpp" line="500"/>
         <source>Close Tab</source>
         <translation>關閉分頁</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="544"/>
+        <location filename="../src/newstabwidget.cpp" line="512"/>
         <source>Auto Load Images in News View</source>
         <translation>檢視新聞時自動載入圖片</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="547"/>
+        <location filename="../src/newstabwidget.cpp" line="515"/>
         <source>Don&apos;t Load Images</source>
         <translation>不載入圖片</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="548"/>
+        <location filename="../src/newstabwidget.cpp" line="516"/>
         <source>Don&apos;t Load Images in News View</source>
         <translation>檢視新聞時不載入圖片</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="1321"/>
+        <location filename="../src/newstabwidget.cpp" line="1273"/>
         <source>Comments</source>
         <translation>迴響</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="1328"/>
+        <location filename="../src/newstabwidget.cpp" line="1280"/>
         <source>Author: %1</source>
         <translation>作者: %1</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="1382"/>
+        <location filename="../src/newstabwidget.cpp" line="1334"/>
         <source>audio</source>
         <translation>音訊</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="1388"/>
+        <location filename="../src/newstabwidget.cpp" line="1340"/>
         <source>video</source>
         <translation>視訊</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="1394"/>
+        <location filename="../src/newstabwidget.cpp" line="1346"/>
         <source>media</source>
         <translation>多媒體</translation>
     </message>
     <message>
-        <location filename="../src/newstabwidget.cpp" line="1398"/>
+        <location filename="../src/newstabwidget.cpp" line="1350"/>
         <source>Link to</source>
         <translation>連結到</translation>
     </message>
@@ -2527,8 +2344,8 @@ Ancient news could reappear</source>
     </message>
     <message>
         <location filename="../src/optionsdialog.cpp" line="61"/>
-        <location filename="../src/optionsdialog.cpp" line="691"/>
-        <location filename="../src/optionsdialog.cpp" line="981"/>
+        <location filename="../src/optionsdialog.cpp" line="668"/>
+        <location filename="../src/optionsdialog.cpp" line="957"/>
         <source>General</source>
         <translation>一般</translation>
     </message>
@@ -2549,19 +2366,19 @@ Ancient news could reappear</source>
     </message>
     <message>
         <location filename="../src/optionsdialog.cpp" line="73"/>
-        <location filename="../src/optionsdialog.cpp" line="1125"/>
+        <location filename="../src/optionsdialog.cpp" line="1101"/>
         <source>Feeds</source>
         <translation>新聞源</translation>
     </message>
     <message>
         <location filename="../src/optionsdialog.cpp" line="76"/>
-        <location filename="../src/optionsdialog.cpp" line="1871"/>
+        <location filename="../src/optionsdialog.cpp" line="1847"/>
         <source>Labels</source>
         <translation>標籤</translation>
     </message>
     <message>
         <location filename="../src/optionsdialog.cpp" line="79"/>
-        <location filename="../src/optionsdialog.cpp" line="1873"/>
+        <location filename="../src/optionsdialog.cpp" line="1849"/>
         <source>Notifications</source>
         <translation>通知</translation>
     </message>
@@ -2572,7 +2389,7 @@ Ancient news could reappear</source>
     </message>
     <message>
         <location filename="../src/optionsdialog.cpp" line="85"/>
-        <location filename="../src/optionsdialog.cpp" line="1298"/>
+        <location filename="../src/optionsdialog.cpp" line="1274"/>
         <source>Language</source>
         <translation>語言</translation>
     </message>
@@ -2588,7 +2405,7 @@ Ancient news could reappear</source>
     </message>
     <message>
         <location filename="../src/optionsdialog.cpp" line="264"/>
-        <location filename="../src/optionsdialog.cpp" line="2203"/>
+        <location filename="../src/optionsdialog.cpp" line="2179"/>
         <source>Warning: key is already assigned to</source>
         <translation>警告，因為按鍵已經分配給</translation>
     </message>
@@ -2644,7 +2461,7 @@ Ancient news could reappear</source>
     </message>
     <message>
         <location filename="../src/optionsdialog.cpp" line="310"/>
-        <location filename="../src/optionsdialog.cpp" line="713"/>
+        <location filename="../src/optionsdialog.cpp" line="689"/>
         <source>minutes</source>
         <translation>分鐘</translation>
     </message>
@@ -2787,15 +2604,14 @@ Ancient news could reappear</source>
         <location filename="../src/optionsdialog.cpp" line="534"/>
         <location filename="../src/optionsdialog.cpp" line="547"/>
         <location filename="../src/optionsdialog.cpp" line="611"/>
-        <location filename="../src/optionsdialog.cpp" line="669"/>
-        <location filename="../src/optionsdialog.cpp" line="833"/>
-        <location filename="../src/optionsdialog.cpp" line="1166"/>
+        <location filename="../src/optionsdialog.cpp" line="809"/>
+        <location filename="../src/optionsdialog.cpp" line="1142"/>
         <source>Browse...</source>
         <translation>瀏覽...</translation>
     </message>
     <message>
         <location filename="../src/optionsdialog.cpp" line="536"/>
-        <location filename="../src/optionsdialog.cpp" line="2089"/>
+        <location filename="../src/optionsdialog.cpp" line="2065"/>
         <source>Load images</source>
         <translation>載入圖片</translation>
     </message>
@@ -2885,622 +2701,607 @@ Ancient news could reappear</source>
         <translation>Cookies: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="673"/>
-        <source>Ask where to save each file before downloading</source>
-        <translation>下載檔案前詢問儲存位置</translation>
-    </message>
-    <message>
-        <location filename="../src/optionsdialog.cpp" line="683"/>
-        <source>Download location:</source>
-        <translation>下載位置: </translation>
-    </message>
-    <message>
-        <location filename="../src/optionsdialog.cpp" line="692"/>
+        <location filename="../src/optionsdialog.cpp" line="669"/>
         <source>History</source>
         <translation>歷史</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="693"/>
-        <source>Downloads</source>
-        <translation>下載</translation>
-    </message>
-    <message>
-        <location filename="../src/optionsdialog.cpp" line="702"/>
+        <location filename="../src/optionsdialog.cpp" line="678"/>
         <source>Automatically update the feeds on startup</source>
         <translation>啟動時自動更新新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="703"/>
+        <location filename="../src/optionsdialog.cpp" line="679"/>
         <source>Automatically update the feeds every</source>
         <translation>自動更新新聞源，每</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="713"/>
-        <location filename="../src/optionsdialog.cpp" line="886"/>
-        <location filename="../src/optionsdialog.cpp" line="1106"/>
+        <location filename="../src/optionsdialog.cpp" line="689"/>
+        <location filename="../src/optionsdialog.cpp" line="862"/>
+        <location filename="../src/optionsdialog.cpp" line="1082"/>
         <source>seconds</source>
         <translation>秒</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="713"/>
+        <location filename="../src/optionsdialog.cpp" line="689"/>
         <source>hours</source>
         <translation>小時</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="729"/>
+        <location filename="../src/optionsdialog.cpp" line="705"/>
         <source>Nothing to do</source>
         <translation>不做任何事</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="753"/>
+        <location filename="../src/optionsdialog.cpp" line="729"/>
         <source>Avoid adding news before this date into the database:</source>
         <translation>不要將早於此日期的新聞加入資料庫:</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="776"/>
+        <location filename="../src/optionsdialog.cpp" line="752"/>
         <source>Dec</source>
         <translation>Dec</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="777"/>
+        <location filename="../src/optionsdialog.cpp" line="753"/>
         <source>December</source>
         <translation>十二月</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="800"/>
+        <location filename="../src/optionsdialog.cpp" line="776"/>
         <source>Display format for date:</source>
         <translation>顯示日期格式: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="803"/>
+        <location filename="../src/optionsdialog.cpp" line="779"/>
         <source>time:</source>
         <translation>時間: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="807"/>
+        <location filename="../src/optionsdialog.cpp" line="783"/>
         <source>Alternating row background colors</source>
         <translation>交替變換橫列背景色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="808"/>
+        <location filename="../src/optionsdialog.cpp" line="784"/>
         <source>Simplified representation of date and time</source>
         <translation>簡化表示的日期和時間</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="811"/>
+        <location filename="../src/optionsdialog.cpp" line="787"/>
         <source>Show All</source>
         <translation>顯示全部</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="811"/>
+        <location filename="../src/optionsdialog.cpp" line="787"/>
         <source>Show New</source>
         <translation>顯示新進的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="811"/>
+        <location filename="../src/optionsdialog.cpp" line="787"/>
         <source>Show Unread</source>
         <translation>顯示未讀的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="812"/>
+        <location filename="../src/optionsdialog.cpp" line="788"/>
         <source>Show Starred</source>
         <translation>顯示標星的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="812"/>
+        <location filename="../src/optionsdialog.cpp" line="788"/>
         <source>Show Not Starred</source>
         <translation>顯示未標星的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="813"/>
+        <location filename="../src/optionsdialog.cpp" line="789"/>
         <source>Show Unread or Starred</source>
         <translation>顯示未讀或標星的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="813"/>
+        <location filename="../src/optionsdialog.cpp" line="789"/>
         <source>Show Last Day</source>
         <translation>顯示最近一天的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="814"/>
+        <location filename="../src/optionsdialog.cpp" line="790"/>
         <source>Show Last 7 Days</source>
         <translation>顯示最近七天的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="852"/>
+        <location filename="../src/optionsdialog.cpp" line="828"/>
         <source>Style sheet for news:</source>
         <translation>新聞樣式表: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="865"/>
+        <location filename="../src/optionsdialog.cpp" line="841"/>
         <source>Mark news as read:</source>
         <translation>標示新聞成已讀: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="875"/>
+        <location filename="../src/optionsdialog.cpp" line="851"/>
         <source>on selecting. With timeout</source>
         <translation>閱讀訊息超過</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="892"/>
+        <location filename="../src/optionsdialog.cpp" line="868"/>
         <source>after switching to another news</source>
         <translation>切換到另一條新聞後</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="898"/>
+        <location filename="../src/optionsdialog.cpp" line="874"/>
         <source>Mark displayed news as read when switching feeds</source>
         <translation>切換新聞源時，將已閱讀的文章標示成已讀</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="899"/>
+        <location filename="../src/optionsdialog.cpp" line="875"/>
         <source>Mark displayed news as read when closing tab</source>
         <translation>關閉分頁時，將已閱讀的文章標示成已讀</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="900"/>
+        <location filename="../src/optionsdialog.cpp" line="876"/>
         <source>Mark displayed news as read on minimize</source>
         <translation>最小化時，將已閱讀的文章標示成已讀</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="911"/>
+        <location filename="../src/optionsdialog.cpp" line="887"/>
         <source>Change behavior of action &apos;Next Unread News&apos;</source>
         <translation>變更操作「下一個未讀訊息」的行為</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="904"/>
+        <location filename="../src/optionsdialog.cpp" line="880"/>
         <source>starred news</source>
         <translation>標星的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="905"/>
+        <location filename="../src/optionsdialog.cpp" line="881"/>
         <source>labeled news</source>
         <translation>有標籤的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="742"/>
+        <location filename="../src/optionsdialog.cpp" line="718"/>
         <source>Automatically mark identical news as read</source>
         <translation>自動將相同的新聞標示成已讀</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="918"/>
+        <location filename="../src/optionsdialog.cpp" line="894"/>
         <source>Prevent accidental deletion of:</source>
         <translation>防止意外刪除: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="931"/>
+        <location filename="../src/optionsdialog.cpp" line="907"/>
         <source>Enable cleanup on shutdown</source>
         <translation>啟用關閉時的清理</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="934"/>
+        <location filename="../src/optionsdialog.cpp" line="910"/>
         <source>Maximum age of news in days to keep:</source>
         <translation>保留的最大天數: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="941"/>
+        <location filename="../src/optionsdialog.cpp" line="917"/>
         <source>Maximum number of news to keep:</source>
         <translation>保留的最大訊息數: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="948"/>
+        <location filename="../src/optionsdialog.cpp" line="924"/>
         <source>Delete read news</source>
         <translation>刪除已讀新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="949"/>
+        <location filename="../src/optionsdialog.cpp" line="925"/>
         <source>Never delete unread news</source>
         <translation>不刪除未讀新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="950"/>
+        <location filename="../src/optionsdialog.cpp" line="926"/>
         <source>Never delete starred news</source>
         <translation>不刪除標星的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="951"/>
+        <location filename="../src/optionsdialog.cpp" line="927"/>
         <source>Never delete labeled news</source>
         <translation>不刪除有標籤的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="953"/>
+        <location filename="../src/optionsdialog.cpp" line="929"/>
         <source>Clean up &apos;Deleted&apos;</source>
         <translation>清除「已刪除」</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="954"/>
+        <location filename="../src/optionsdialog.cpp" line="930"/>
         <source>Enable DB optimization (slower shutdown)</source>
         <translation>啟用資料庫最佳化 (關閉速度較慢)</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="983"/>
+        <location filename="../src/optionsdialog.cpp" line="959"/>
         <source>Reading</source>
         <translation>閱讀</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="984"/>
+        <location filename="../src/optionsdialog.cpp" line="960"/>
         <source>Clean Up</source>
         <translation>清除</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1001"/>
+        <location filename="../src/optionsdialog.cpp" line="977"/>
         <source>New...</source>
         <translation>新增...</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1003"/>
+        <location filename="../src/optionsdialog.cpp" line="979"/>
         <source>Edit...</source>
         <translation>編輯...</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1006"/>
+        <location filename="../src/optionsdialog.cpp" line="982"/>
         <source>Delete...</source>
         <translation>刪除...</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1010"/>
+        <location filename="../src/optionsdialog.cpp" line="986"/>
         <source>Move up</source>
         <translation>上移</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1013"/>
+        <location filename="../src/optionsdialog.cpp" line="989"/>
         <source>Move down</source>
         <translation>下移</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1069"/>
+        <location filename="../src/optionsdialog.cpp" line="1045"/>
         <source>Show when inactive main window</source>
         <translation>當主視窗不在最上層時顯示</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1085"/>
+        <location filename="../src/optionsdialog.cpp" line="1061"/>
         <source>Screen</source>
         <translation>畫面</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1095"/>
+        <location filename="../src/optionsdialog.cpp" line="1071"/>
         <source>Transparency</source>
         <translation>透明度</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1109"/>
+        <location filename="../src/optionsdialog.cpp" line="1085"/>
         <source>Show titles feeds</source>
         <translation>顯示新聞源標題</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1110"/>
+        <location filename="../src/optionsdialog.cpp" line="1086"/>
         <source>Show icon feed</source>
         <translation>顯示圖示</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1111"/>
+        <location filename="../src/optionsdialog.cpp" line="1087"/>
         <source>Show button &apos;Mark All News Read&apos;</source>
         <translation>顯示「標示所有新聞成已讀」按鈕</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1112"/>
+        <location filename="../src/optionsdialog.cpp" line="1088"/>
         <source>Show button &apos;Mark Read/Unread&apos;</source>
         <translation>顯示「標示成 已讀/未讀」按鈕</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1113"/>
+        <location filename="../src/optionsdialog.cpp" line="1089"/>
         <source>Show button &apos;Open in External Browser&apos;</source>
         <translation>顯示「於外部瀏覽器開啟」按鈕</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1114"/>
+        <location filename="../src/optionsdialog.cpp" line="1090"/>
         <source>Show button &apos;Delete News&apos;</source>
         <translation>顯示「刪除新聞」按鈕</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1161"/>
+        <location filename="../src/optionsdialog.cpp" line="1137"/>
         <source>Play sound for incoming new news</source>
         <translation>新進新聞時播放音效</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1167"/>
+        <location filename="../src/optionsdialog.cpp" line="1143"/>
         <source>Play</source>
         <translation>播放</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1046"/>
+        <location filename="../src/optionsdialog.cpp" line="1022"/>
         <source>Display notification for incoming news</source>
         <translation>收到新聞時顯示通知</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1061"/>
+        <location filename="../src/optionsdialog.cpp" line="1037"/>
         <source>Top Left</source>
         <translation>左上</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1061"/>
+        <location filename="../src/optionsdialog.cpp" line="1037"/>
         <source>Top Right</source>
         <translation>右上</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1062"/>
+        <location filename="../src/optionsdialog.cpp" line="1038"/>
         <source>Bottom Left</source>
         <translation>左下</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1062"/>
+        <location filename="../src/optionsdialog.cpp" line="1038"/>
         <source>Bottom Right</source>
         <translation>右下</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1081"/>
+        <location filename="../src/optionsdialog.cpp" line="1057"/>
         <source>Review</source>
         <translation>評估</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1088"/>
+        <location filename="../src/optionsdialog.cpp" line="1064"/>
         <source>Position</source>
         <translation>位置</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1098"/>
+        <location filename="../src/optionsdialog.cpp" line="1074"/>
         <source>Show maximum of</source>
         <translation>通知頁最多顯示</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1100"/>
+        <location filename="../src/optionsdialog.cpp" line="1076"/>
         <source>item on page notification</source>
         <translation>個項目</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1101"/>
+        <location filename="../src/optionsdialog.cpp" line="1077"/>
         <source>Width list items</source>
         <translation>項目列表寬度</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1103"/>
+        <location filename="../src/optionsdialog.cpp" line="1079"/>
         <source>pixels</source>
         <translation>像素</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1104"/>
+        <location filename="../src/optionsdialog.cpp" line="1080"/>
         <source>Close notification after</source>
         <translation>關閉通知於</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1065"/>
+        <location filename="../src/optionsdialog.cpp" line="1041"/>
         <source>Do not show notification in fullscreen mode</source>
         <translation>在全螢幕模式不顯示通知</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="982"/>
+        <location filename="../src/optionsdialog.cpp" line="958"/>
         <source>Display</source>
         <translation>顯示</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1070"/>
+        <location filename="../src/optionsdialog.cpp" line="1046"/>
         <source>Close notification after opening news</source>
         <translation>開啟新聞後關閉通知</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1124"/>
+        <location filename="../src/optionsdialog.cpp" line="1100"/>
         <source>Only show selected feeds:</source>
         <translation>只顯示選取的新聞源: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1190"/>
+        <location filename="../src/optionsdialog.cpp" line="1166"/>
         <source>Notification</source>
         <translation>通知</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1191"/>
+        <location filename="../src/optionsdialog.cpp" line="1167"/>
         <source>Sound</source>
         <translation>音效</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1202"/>
+        <location filename="../src/optionsdialog.cpp" line="1178"/>
         <source>Selection of feeds</source>
         <translation>選擇新聞源</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1218"/>
+        <location filename="../src/optionsdialog.cpp" line="1194"/>
         <source>All Feeds</source>
         <translation>所有新聞源</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1245"/>
+        <location filename="../src/optionsdialog.cpp" line="1221"/>
         <source>Site</source>
         <translation>網站</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1245"/>
+        <location filename="../src/optionsdialog.cpp" line="1221"/>
         <source>User</source>
         <translation>使用者</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1245"/>
+        <location filename="../src/optionsdialog.cpp" line="1221"/>
         <source>Password</source>
         <translation>密碼</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1262"/>
+        <location filename="../src/optionsdialog.cpp" line="1238"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1264"/>
+        <location filename="../src/optionsdialog.cpp" line="1240"/>
         <source>Delete All</source>
         <translation>刪除全部</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1266"/>
+        <location filename="../src/optionsdialog.cpp" line="1242"/>
         <source>Show Passwords</source>
         <translation>顯示密碼</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1298"/>
+        <location filename="../src/optionsdialog.cpp" line="1274"/>
         <source>Version</source>
         <translation>版本</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1299"/>
+        <location filename="../src/optionsdialog.cpp" line="1275"/>
         <source>Author</source>
         <translation>作者</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1299"/>
+        <location filename="../src/optionsdialog.cpp" line="1275"/>
         <source>Contact</source>
         <translation>聯絡</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1565"/>
+        <location filename="../src/optionsdialog.cpp" line="1541"/>
         <source>Choose language:</source>
         <translation>選擇語言: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1586"/>
+        <location filename="../src/optionsdialog.cpp" line="1562"/>
         <source>Type</source>
         <translation>類型</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1586"/>
+        <location filename="../src/optionsdialog.cpp" line="1562"/>
         <source>Font</source>
         <translation>字型</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1590"/>
+        <location filename="../src/optionsdialog.cpp" line="1566"/>
         <source>Feeds list font</source>
         <translation>新聞源列表字型</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1593"/>
+        <location filename="../src/optionsdialog.cpp" line="1569"/>
         <source>News list font</source>
         <translation>新聞列表字型</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1596"/>
+        <location filename="../src/optionsdialog.cpp" line="1572"/>
         <source>News title font</source>
         <translation>新聞標題字型</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1599"/>
+        <location filename="../src/optionsdialog.cpp" line="1575"/>
         <source>News text font</source>
         <translation>新聞文字字型</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1602"/>
+        <location filename="../src/optionsdialog.cpp" line="1578"/>
         <source>Notification font</source>
         <translation>通知字型</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1609"/>
-        <location filename="../src/optionsdialog.cpp" line="1710"/>
+        <location filename="../src/optionsdialog.cpp" line="1585"/>
+        <location filename="../src/optionsdialog.cpp" line="1686"/>
         <source>Change...</source>
         <translation>變更...</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1611"/>
-        <location filename="../src/optionsdialog.cpp" line="1712"/>
-        <location filename="../src/optionsdialog.cpp" line="1824"/>
+        <location filename="../src/optionsdialog.cpp" line="1587"/>
+        <location filename="../src/optionsdialog.cpp" line="1688"/>
+        <location filename="../src/optionsdialog.cpp" line="1800"/>
         <source>Reset</source>
         <translation>重設</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1636"/>
+        <location filename="../src/optionsdialog.cpp" line="1612"/>
         <source>Feeds list color</source>
         <translation>新聞源列表色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1639"/>
+        <location filename="../src/optionsdialog.cpp" line="1615"/>
         <source>Feeds list background</source>
         <translation>新聞源列表背景</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1642"/>
+        <location filename="../src/optionsdialog.cpp" line="1618"/>
         <source>News list color</source>
         <translation>新聞列表色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1645"/>
+        <location filename="../src/optionsdialog.cpp" line="1621"/>
         <source>News list background</source>
         <translation>新聞列表背景</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1648"/>
+        <location filename="../src/optionsdialog.cpp" line="1624"/>
         <source>Focused news color</source>
         <translation>焦點新聞色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1651"/>
+        <location filename="../src/optionsdialog.cpp" line="1627"/>
         <source>Focused news background color</source>
         <translation>焦點新聞背景色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1654"/>
+        <location filename="../src/optionsdialog.cpp" line="1630"/>
         <source>Link color</source>
         <translation>連結色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1657"/>
+        <location filename="../src/optionsdialog.cpp" line="1633"/>
         <source>Title color</source>
         <translation>標題色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1660"/>
+        <location filename="../src/optionsdialog.cpp" line="1636"/>
         <source>Date color</source>
         <translation>日期色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1663"/>
+        <location filename="../src/optionsdialog.cpp" line="1639"/>
         <source>Author color</source>
         <translation>作者色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1666"/>
+        <location filename="../src/optionsdialog.cpp" line="1642"/>
         <source>News text color</source>
         <translation>新聞文字色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1669"/>
+        <location filename="../src/optionsdialog.cpp" line="1645"/>
         <source>News title background</source>
         <translation>新聞標題背景</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1672"/>
+        <location filename="../src/optionsdialog.cpp" line="1648"/>
         <source>News background</source>
         <translation>新聞背景</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1675"/>
+        <location filename="../src/optionsdialog.cpp" line="1651"/>
         <source>Feed with new news</source>
         <translation>有新進消息的新聞源</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1678"/>
+        <location filename="../src/optionsdialog.cpp" line="1654"/>
         <source>Count of unread news in feeds tree</source>
         <translation>新聞源樹中的未讀新聞數</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1693"/>
+        <location filename="../src/optionsdialog.cpp" line="1669"/>
         <source>Disabled feed</source>
         <translation>已停用的新聞源</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1696"/>
+        <location filename="../src/optionsdialog.cpp" line="1672"/>
         <source>Alternating row colors</source>
         <translation>交替變換每列顏色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1699"/>
+        <location filename="../src/optionsdialog.cpp" line="1675"/>
         <source>Notification text color</source>
         <translation>通知文字色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1702"/>
+        <location filename="../src/optionsdialog.cpp" line="1678"/>
         <source>Notification background color</source>
         <translation>通知背景色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="2094"/>
+        <location filename="../src/optionsdialog.cpp" line="2070"/>
         <source>Auto load images in news view</source>
         <translation>檢視新聞時自動載入圖片</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1681"/>
+        <location filename="../src/optionsdialog.cpp" line="1657"/>
         <source>Text color of new news</source>
         <translation>新進新聞的文字色</translation>
     </message>
@@ -3515,170 +3316,169 @@ Ancient news could reappear</source>
         <translation>縮小到工具列時清除新消息狀態</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="725"/>
+        <location filename="../src/optionsdialog.cpp" line="701"/>
         <source>Set focus on the last opened news</source>
         <translation>焦點設到最後開啟的新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="726"/>
+        <location filename="../src/optionsdialog.cpp" line="702"/>
         <source>Set focus at the top of news list</source>
         <translation>焦點設到新聞列表頂端</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="727"/>
+        <location filename="../src/optionsdialog.cpp" line="703"/>
         <source>Set focus on the unread news</source>
         <translation>焦點設到未讀新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="728"/>
+        <location filename="../src/optionsdialog.cpp" line="704"/>
         <source>Open the news</source>
         <translation>開啟新聞</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="828"/>
+        <location filename="../src/optionsdialog.cpp" line="804"/>
         <source>Default news filter:</source>
         <translation>新聞篩選的預設規則: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="762"/>
+        <location filename="../src/optionsdialog.cpp" line="738"/>
         <source>Action on feed opening:</source>
         <translation>新聞源開啟時: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="842"/>
+        <location filename="../src/optionsdialog.cpp" line="818"/>
         <source>Show news description instead of loading web page</source>
         <translation>顯示新聞描述，而不載入網頁</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1684"/>
+        <location filename="../src/optionsdialog.cpp" line="1660"/>
         <source>Text color of unread news</source>
         <translation>未讀新聞的文字色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1687"/>
+        <location filename="../src/optionsdialog.cpp" line="1663"/>
         <source>Focused feed color</source>
         <translation>焦點所在的新聞源文字色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1690"/>
+        <location filename="../src/optionsdialog.cpp" line="1666"/>
         <source>Focused feed background color</source>
         <translation>焦點所在的新聞源背景色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1738"/>
+        <location filename="../src/optionsdialog.cpp" line="1714"/>
         <source>Standard</source>
         <translation>標準</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1740"/>
+        <location filename="../src/optionsdialog.cpp" line="1716"/>
         <source>Fixed</source>
         <translation>等寬</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1742"/>
+        <location filename="../src/optionsdialog.cpp" line="1718"/>
         <source>Serif</source>
         <translation>有襯線字型</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1744"/>
+        <location filename="../src/optionsdialog.cpp" line="1720"/>
         <source>Sans Serif</source>
         <translation>無襯線字型</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1746"/>
+        <location filename="../src/optionsdialog.cpp" line="1722"/>
         <source>Cursive</source>
         <translation>斜體</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1748"/>
+        <location filename="../src/optionsdialog.cpp" line="1724"/>
         <source>Fantasy</source>
         <translation>創意體</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1763"/>
+        <location filename="../src/optionsdialog.cpp" line="1739"/>
         <source>Default font size</source>
         <translation>預設字型大小</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1765"/>
+        <location filename="../src/optionsdialog.cpp" line="1741"/>
         <source>Fixed font size</source>
         <translation>等寬字型大小</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1767"/>
+        <location filename="../src/optionsdialog.cpp" line="1743"/>
         <source>Minimum font size</source>
         <translation>最小字型大小</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1769"/>
+        <location filename="../src/optionsdialog.cpp" line="1745"/>
         <source>Minimum logical font size</source>
         <translation>最小邏輯字型大小</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1773"/>
+        <location filename="../src/optionsdialog.cpp" line="1749"/>
         <source>Font families:</source>
         <translation>字型家族: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1775"/>
+        <location filename="../src/optionsdialog.cpp" line="1751"/>
         <source>Font sizes:</source>
         <translation>字型大小: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1784"/>
+        <location filename="../src/optionsdialog.cpp" line="1760"/>
         <source>Fonts</source>
         <translation>字型</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1785"/>
+        <location filename="../src/optionsdialog.cpp" line="1761"/>
         <source>Fonts Browser</source>
         <translation>字型瀏覽器</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1786"/>
+        <location filename="../src/optionsdialog.cpp" line="1762"/>
         <source>Colors</source>
         <translation>顏色</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1793"/>
+        <location filename="../src/optionsdialog.cpp" line="1769"/>
         <source>Filter</source>
         <translation>篩選規則</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1819"/>
+        <location filename="../src/optionsdialog.cpp" line="1795"/>
         <source>Action</source>
         <translation>操作</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1819"/>
+        <location filename="../src/optionsdialog.cpp" line="1795"/>
         <source>Description</source>
         <translation>描述</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1819"/>
+        <location filename="../src/optionsdialog.cpp" line="1795"/>
         <source>Shortcut</source>
         <translation>快鍵</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="1827"/>
+        <location filename="../src/optionsdialog.cpp" line="1803"/>
         <source>Shortcut:</source>
         <translation>快鍵: </translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="2258"/>
-        <location filename="../src/optionsdialog.cpp" line="2283"/>
+        <location filename="../src/optionsdialog.cpp" line="2234"/>
+        <location filename="../src/optionsdialog.cpp" line="2259"/>
         <source>Open File...</source>
         <translation>開啟檔案...</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="2268"/>
-        <location filename="../src/optionsdialog.cpp" line="2780"/>
+        <location filename="../src/optionsdialog.cpp" line="2244"/>
+        <location filename="../src/optionsdialog.cpp" line="2756"/>
         <source>Select Style Sheet File</source>
         <translation>選取樣式表檔案</translation>
     </message>
     <message>
-        <location filename="../src/optionsdialog.cpp" line="2789"/>
-        <location filename="../src/optionsdialog.cpp" line="2799"/>
+        <location filename="../src/optionsdialog.cpp" line="2765"/>
         <source>Open Directory...</source>
         <translation>開啟目錄...</translation>
     </message>
@@ -3686,17 +3486,17 @@ Ancient news could reappear</source>
 <context>
     <name>QAbstractSpinBox</name>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4823"/>
+        <location filename="../src/application/mainwindow.cpp" line="4793"/>
         <source>&amp;Step up</source>
         <translation>向上(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4824"/>
+        <location filename="../src/application/mainwindow.cpp" line="4794"/>
         <source>Step &amp;down</source>
         <translation>向下(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4825"/>
+        <location filename="../src/application/mainwindow.cpp" line="4795"/>
         <source>&amp;Select All</source>
         <translation>全選(&amp;S)</translation>
     </message>
@@ -3704,22 +3504,22 @@ Ancient news could reappear</source>
 <context>
     <name>QDialogButtonBox</name>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4801"/>
+        <location filename="../src/application/mainwindow.cpp" line="4771"/>
         <source>Close</source>
         <translation>關閉</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4802"/>
+        <location filename="../src/application/mainwindow.cpp" line="4772"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4803"/>
+        <location filename="../src/application/mainwindow.cpp" line="4773"/>
         <source>&amp;Yes</source>
         <translation>是(&amp;Y)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4804"/>
+        <location filename="../src/application/mainwindow.cpp" line="4774"/>
         <source>&amp;No</source>
         <translation>否(&amp;N)</translation>
     </message>
@@ -3833,37 +3633,37 @@ Ancient news could reappear</source>
 <context>
     <name>QLineEdit</name>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4806"/>
+        <location filename="../src/application/mainwindow.cpp" line="4776"/>
         <source>&amp;Undo</source>
         <translation>還原(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4807"/>
+        <location filename="../src/application/mainwindow.cpp" line="4777"/>
         <source>&amp;Redo</source>
         <translation>重做(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4808"/>
+        <location filename="../src/application/mainwindow.cpp" line="4778"/>
         <source>Cu&amp;t</source>
         <translation>剪下(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4809"/>
+        <location filename="../src/application/mainwindow.cpp" line="4779"/>
         <source>&amp;Copy</source>
         <translation>複製(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4810"/>
+        <location filename="../src/application/mainwindow.cpp" line="4780"/>
         <source>&amp;Paste</source>
         <translation>貼上(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4811"/>
+        <location filename="../src/application/mainwindow.cpp" line="4781"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4812"/>
+        <location filename="../src/application/mainwindow.cpp" line="4782"/>
         <source>Select All</source>
         <translation>全選</translation>
     </message>
@@ -3871,23 +3671,13 @@ Ancient news could reappear</source>
 <context>
     <name>QMultiInputContext</name>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4827"/>
+        <location filename="../src/application/mainwindow.cpp" line="4797"/>
         <source>Select IM</source>
         <translation>選擇 IM</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
-    <message>
-        <location filename="../src/downloads/downloadmanager.cpp" line="178"/>
-        <source>Cannot start external program</source>
-        <translation>無法啟動外部程式</translation>
-    </message>
-    <message>
-        <location filename="../src/downloads/downloadmanager.cpp" line="179"/>
-        <source>Cannot start external program! %1</source>
-        <translation>無法啟動外部程式！%1</translation>
-    </message>
     <message>
         <location filename="../src/database/database.cpp" line="266"/>
         <source>Error</source>
@@ -3897,42 +3687,42 @@ Ancient news could reappear</source>
 <context>
     <name>QTextControl</name>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4814"/>
+        <location filename="../src/application/mainwindow.cpp" line="4784"/>
         <source>&amp;Undo</source>
         <translation>還原(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4815"/>
+        <location filename="../src/application/mainwindow.cpp" line="4785"/>
         <source>&amp;Redo</source>
         <translation>重做(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4816"/>
+        <location filename="../src/application/mainwindow.cpp" line="4786"/>
         <source>Cu&amp;t</source>
         <translation>剪下(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4817"/>
+        <location filename="../src/application/mainwindow.cpp" line="4787"/>
         <source>&amp;Copy</source>
         <translation>複製(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4818"/>
+        <location filename="../src/application/mainwindow.cpp" line="4788"/>
         <source>&amp;Paste</source>
         <translation>貼上(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4819"/>
+        <location filename="../src/application/mainwindow.cpp" line="4789"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4820"/>
+        <location filename="../src/application/mainwindow.cpp" line="4790"/>
         <source>Select All</source>
         <translation>全選</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4821"/>
+        <location filename="../src/application/mainwindow.cpp" line="4791"/>
         <source>Copy &amp;Link Location</source>
         <translation>複製連結位址(&amp;L)</translation>
     </message>
@@ -3940,22 +3730,22 @@ Ancient news could reappear</source>
 <context>
     <name>QWizard</name>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4829"/>
+        <location filename="../src/application/mainwindow.cpp" line="4799"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4830"/>
+        <location filename="../src/application/mainwindow.cpp" line="4800"/>
         <source>&lt; &amp;Back</source>
         <translation>&lt; 返回(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4831"/>
+        <location filename="../src/application/mainwindow.cpp" line="4801"/>
         <source>&amp;Finish</source>
         <translation>完成(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/application/mainwindow.cpp" line="4832"/>
+        <location filename="../src/application/mainwindow.cpp" line="4802"/>
         <source>&amp;Next &gt;</source>
         <translation>下一步(&amp;N) &gt;</translation>
     </message>
@@ -3963,22 +3753,22 @@ Ancient news could reappear</source>
 <context>
     <name>RequestFeed</name>
     <message>
-        <location filename="../src/requestfeed.cpp" line="232"/>
+        <location filename="../src/requestfeed.cpp" line="235"/>
         <source>Server requires authentication!</source>
         <translation>伺服器要求驗證！</translation>
     </message>
     <message>
-        <location filename="../src/requestfeed.cpp" line="234"/>
+        <location filename="../src/requestfeed.cpp" line="237"/>
         <source>Server replied: Not Found!</source>
         <translation>伺服器回應: 找不到！</translation>
     </message>
     <message>
-        <location filename="../src/requestfeed.cpp" line="283"/>
+        <location filename="../src/requestfeed.cpp" line="286"/>
         <source>Redirect error!</source>
         <translation>重新導向發生錯誤！</translation>
     </message>
     <message>
-        <location filename="../src/requestfeed.cpp" line="365"/>
+        <location filename="../src/requestfeed.cpp" line="368"/>
         <source>Request timeout!</source>
         <translation>請求逾時！</translation>
     </message>
