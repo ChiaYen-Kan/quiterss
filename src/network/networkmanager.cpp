@@ -48,7 +48,7 @@ NetworkManager::NetworkManager(bool isThread, QObject* parent)
 {
   setCookieJar(mainApp->cookieJar());
   // CookieJar is shared between NetworkManagers
-  mainApp->cookieJar()->setParent(0);
+  mainApp->cookieJar()->setParent(nullptr);
 
 #ifndef QT_NO_NETWORKPROXY
   qRegisterMetaType<QNetworkProxy>("QNetworkProxy");

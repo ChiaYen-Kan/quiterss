@@ -56,7 +56,10 @@ RequestFeed::RequestFeed(int timeoutRequest, int numberRequests,
 
 RequestFeed::~RequestFeed()
 {
-
+  if (networkManager_)
+  {
+    delete networkManager_;
+  }
 }
 
 void RequestFeed::disconnectObjects()
@@ -72,7 +75,7 @@ void RequestFeed::requestUrl(int id, QString urlString,
                               QDateTime date, QString userInfo)
 {
   if (!networkManager_) {
-    networkManager_ = new NetworkManager(true, this);
+    networkManager_ = new NetworkManager(true);
     connect(networkManager_, SIGNAL(finished(QNetworkReply*)),
             this, SLOT(finished(QNetworkReply*)));
   }

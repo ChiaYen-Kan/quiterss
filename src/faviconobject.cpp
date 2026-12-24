@@ -59,7 +59,7 @@ void FaviconObject::disconnectObjects()
 void FaviconObject::requestUrl(QString urlString, QString feedUrl)
 {
   if (!networkManager_) {
-    networkManager_ = new NetworkManager(true, this);
+    networkManager_ = new NetworkManager(true);
     connect(networkManager_, SIGNAL(finished(QNetworkReply*)),
             this, SLOT(finished(QNetworkReply*)));
   }

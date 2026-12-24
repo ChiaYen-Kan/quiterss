@@ -250,9 +250,21 @@ void MainApplication::quitApplication()
   qWarning() << "quitApplication 1";
   delete mainWindow_;
   qWarning() << "quitApplication 2";
-  delete networkManager_;
-  delete cookieJar_;
-  delete closingWidget_;
+
+  if (networkManager_)
+  {
+    delete networkManager_;
+  }
+
+  if (cookieJar_)
+  {
+    delete cookieJar_;
+  }
+
+  if (closingWidget_)
+  {
+    delete closingWidget_;
+  }
 
   qWarning() << "Quit application";
 
@@ -438,7 +450,7 @@ MainWindow *MainApplication::mainWindow()
 NetworkManager *MainApplication::networkManager()
 {
   if (!networkManager_) {
-    networkManager_ = new NetworkManager(false, this);
+    networkManager_ = new NetworkManager(false);
     setDiskCache();
   }
   return networkManager_;
@@ -447,7 +459,7 @@ NetworkManager *MainApplication::networkManager()
 CookieJar *MainApplication::cookieJar()
 {
   if (!cookieJar_) {
-    cookieJar_ = new CookieJar(this);
+    cookieJar_ = new CookieJar();
   }
   return cookieJar_;
 }

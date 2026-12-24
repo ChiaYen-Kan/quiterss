@@ -32,7 +32,7 @@ class CookieJar : public QNetworkCookieJar
 {
   Q_OBJECT
 public:
-  explicit CookieJar(QObject *parent);
+  explicit CookieJar(QObject *parent = nullptr);
 
   bool setCookiesFromUrl(const QList<QNetworkCookie> &cookieList, const QUrl &url);
 
