@@ -1858,7 +1858,6 @@ void MainWindow::loadSettings()
   externalBrowser_ = settings.value("externalBrowser", "").toString();
   javaScriptEnable_ = settings.value("javaScriptEnable", true).toBool();
   pluginsEnable_ = settings.value("pluginsEnable", true).toBool();
-  maxPagesInCache_ = settings.value("maxPagesInCache", 3).toInt();
   defaultZoomPages_ = settings.value("defaultZoomPages", 100).toInt();
   autoLoadImages_ = settings.value("autoLoadImages", true).toBool();
 
@@ -1866,7 +1865,6 @@ void MainWindow::loadSettings()
     QWebEngineSettings::JavascriptEnabled, javaScriptEnable_);
   QWebEngineProfile::defaultProfile()->settings()->setAttribute(
     QWebEngineSettings::PluginsEnabled, pluginsEnable_);
-  //QWebEngineProfile::defaultProfile()->settings()->setMaximumPagesInCache(maxPagesInCache_);
   QWebEngineProfile::defaultProfile()->settings()->setAttribute(
     QWebEngineSettings::ErrorPageEnabled, false);
   //QWebEngineProfile::defaultProfile()->settings()->setOfflineStorageDefaultQuota(0);
@@ -2154,7 +2152,6 @@ void MainWindow::saveSettings()
   settings.setValue("externalBrowser", externalBrowser_);
   settings.setValue("javaScriptEnable", javaScriptEnable_);
   settings.setValue("pluginsEnable", pluginsEnable_);
-  settings.setValue("maxPagesInCache", maxPagesInCache_);
   settings.setValue("defaultZoomPages", defaultZoomPages_);
   settings.setValue("autoLoadImages", autoLoadImages_);
 
@@ -3113,7 +3110,6 @@ void MainWindow::showOptionDlg(int index)
   optionsDialog_->pluginsEnable_->setChecked(pluginsEnable_);
   optionsDialog_->defaultZoomPages_->setValue(defaultZoomPages_);
   optionsDialog_->openLinkInBackground_->setChecked(openLinkInBackground_);
-  optionsDialog_->maxPagesInCache_->setValue(maxPagesInCache_);
 
   settings.beginGroup("Settings");
 
@@ -3516,14 +3512,12 @@ void MainWindow::showOptionDlg(int index)
   javaScriptEnable_ = optionsDialog_->javaScriptEnable_->isChecked();
   pluginsEnable_ = optionsDialog_->pluginsEnable_->isChecked();
   openLinkInBackground_ = optionsDialog_->openLinkInBackground_->isChecked();
-  maxPagesInCache_ = optionsDialog_->maxPagesInCache_->value();
   defaultZoomPages_ = optionsDialog_->defaultZoomPages_->value();
 
   QWebEngineProfile::defaultProfile()->settings()->setAttribute(
         QWebEngineSettings::JavascriptEnabled, javaScriptEnable_);
   QWebEngineProfile::defaultProfile()->settings()->setAttribute(
         QWebEngineSettings::PluginsEnabled, pluginsEnable_);
-  // QWebEngineProfile::defaultProfile()->settings()->setMaximumPagesInCache(maxPagesInCache_);
 
   settings.beginGroup("Settings");
 

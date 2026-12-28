@@ -85,7 +85,6 @@ public:
   QCheckBox *openLinkInBackground_;
   LineEdit *userStyleBrowserEdit_;
 
-  QSpinBox *maxPagesInCache_;
   QGroupBox *diskCacheOn_;
   QSpinBox *maxDiskCache_;
   QLineEdit *dirDiskCacheEdit_;

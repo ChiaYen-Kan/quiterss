@@ -599,14 +599,6 @@ void OptionsDialog::createBrowserWidget()
           this, SLOT(selectionBrowser()));
 
   //! tab "History"
-  maxPagesInCache_ = new QSpinBox();
-  maxPagesInCache_->setRange(0, 20);
-
-  QHBoxLayout *historyLayout1 = new QHBoxLayout();
-  historyLayout1->addWidget(new QLabel(tr("Maximum pages in cache")));
-  historyLayout1->addWidget(maxPagesInCache_);
-  historyLayout1->addStretch();
-
   dirDiskCacheEdit_ = new LineEdit();
   dirDiskCacheButton_ = new QPushButton(tr("Browse..."));
 
@@ -654,7 +646,6 @@ void OptionsDialog::createBrowserWidget()
 
   QVBoxLayout *historyMainLayout = new QVBoxLayout();
   historyMainLayout->setContentsMargins(10, 10, 10, 10);
-  historyMainLayout->addLayout(historyLayout1);
   historyMainLayout->addWidget(diskCacheOn_);
   historyMainLayout->addSpacing(10);
   historyMainLayout->addWidget(new QLabel(tr("Cookies:")));

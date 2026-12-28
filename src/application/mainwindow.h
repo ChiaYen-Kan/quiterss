@@ -195,7 +195,6 @@ public:
   QString externalBrowser_;
   bool javaScriptEnable_;
   bool pluginsEnable_;
-  int maxPagesInCache_;
   int defaultZoomPages_;
 
   int browserPosition_;
