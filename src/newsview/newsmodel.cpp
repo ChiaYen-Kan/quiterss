@@ -213,6 +213,12 @@ QVariant NewsModel::data(const QModelIndex &index, int role) const
       return QColor(unreadNewsTextColor_);
 
     return QColor(textColor_);
+  } else if (role == Qt::TextAlignmentRole) {
+    if (QSqlTableModel::fieldIndex("read") == index.column()) {
+      return QVariant::fromValue(Qt::AlignHCenter | Qt::AlignVCenter);
+    } else if (QSqlTableModel::fieldIndex("starred") == index.column()) {
+      return QVariant::fromValue(Qt::AlignHCenter | Qt::AlignVCenter);
+    }
   }
   return QSqlTableModel::data(index, role);
 }

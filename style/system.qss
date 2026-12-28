@@ -1,112 +1,267 @@
-/* QuiteRSS System Style */
+/* ==========================================================================
+   QuiteRSS Stylesheet — Windows 11 Fluent Light (Complete Fixed Version)
+   ========================================================================== */
 
-#tabBar_ QTabWidget::tab-bar {
-	bottom: -1px;
+/* 1. Global & Colors */
+QMainWindow, QDialog {
+    background-color: #f3f3f3;
+    color: #1f1f1f;
+    font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft JhengHei UI", sans-serif;
+    font-size: 9.5pt;
 }
 
-#tabBarWidget {
-	border-bottom: 1px solid gray;
+QWidget {
+    color: #1f1f1f;
+    selection-background-color: #0067c0;
+    selection-color: #ffffff;
 }
 
-#feedsView_::item, #newsView_::item, #newsCategoriesTree_::item {
-	min-height: 20px;
+/* 2. Vertical Scrollbar */
+QScrollBar:vertical {
+    background: transparent;
+    width: 12px;
+    margin: 2px 0px;
+    border: none;
 }
 
-QToolBar {
-	border-style: none;
+QScrollBar::handle:vertical {
+    background: rgba(0, 0, 0, 0.28);
+    min-height: 28px;
+    border-radius: 3px;
+    margin: 0px 3px;
 }
 
-QHeaderView::down-arrow {
-	subcontrol-origin: padding;
-	subcontrol-position: center top;
-	image: url(:/images/images/sortIndicatorD.png);
+QScrollBar::handle:vertical:hover {
+    background: rgba(0, 0, 0, 0.48);
+    border-radius: 4px;
+    margin: 0px 2px;
 }
 
-QHeaderView::up-arrow {
-	subcontrol-origin: padding;
-	subcontrol-position: center top;
-	image: url(:/images/images/sortIndicatorA.png);
+QScrollBar::handle:vertical:pressed {
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 4px;
+    margin: 0px 2px;
 }
 
-#webViewProgress_ {
-	border: 1px solid #D5D5D5;
-	border-left: none;
-	border-right: none;
-	border-bottom: none;
-	text-align: center;
-	background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-								stop:0 #f9f9f9,
-								stop:0.4 #f1f1f1,
-								stop:0.6 #e9e9e9,
-								stop:1 #f1f1f1);
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical,
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    width: 0px;
+    height: 0px;
+    background: transparent;
+    border: none;
 }
 
-#webViewProgress_::chunk {
-	background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-								stop:0 #f1f1f1,
-								stop:0.4 #d9d9d9,
-								stop:0.6 #d1d1d1,
-								stop:1 #d9d9d9);
-	width: 10px;
+/* 3. Horizontal Scrollbar */
+QScrollBar:horizontal {
+    background: transparent;
+    height: 12px;
+    margin: 0px 2px;
+    border: none;
 }
 
-#contentLabel_ {
-	background-color: qlineargradient(x1:0, y1:0, x2:1, y2:1,
-										stop:0 #B8B8B8,
-										stop:0.5 #989898,
-										stop:0.9 #B8B8B8);
-	color: #FFFFFF;
+QScrollBar::handle:horizontal {
+    background: rgba(0, 0, 0, 0.28);
+    min-width: 28px;
+    border-radius: 3px;
+    margin: 3px 0px;
 }
 
-#categoriesTree {
-	padding: 1px;
+QScrollBar::handle:horizontal:hover {
+    background: rgba(0, 0, 0, 0.48);
+    border-radius: 4px;
+    margin: 2px 0px;
 }
 
-#categoriesTree::item, #fontTree::item,
-#languageFileList_::item, #filtersTree::item,
-#shortcutTree::item, #labelsTree_::item,
-#colorsTree_::item {
-	min-height: 20px;
+QScrollBar::handle:horizontal:pressed {
+    background: rgba(0, 0, 0, 0.65);
+    border-radius: 4px;
+    margin: 2px 0px;
 }
 
-#foldersTree_::item, #feedsTreeFR::item, #feedsTreeNotify_::item {
-	min-height: 18px;
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal,
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    width: 0px;
+    height: 0px;
+    background: transparent;
+    border: none;
 }
 
-QStatusBar #progressBar_{
-	margin-right: 5px;
+QAbstractScrollArea::corner {
+    background: transparent;
 }
 
-QMainWindow::separator {
-	border: none;
+/* 4. Splitter */
+QSplitter::handle {
+    background-color: #e5e5e5;
+}
+QSplitter::handle:horizontal { width: 1px; }
+QSplitter::handle:vertical   { height: 1px; }
+QSplitter::handle:hover { background-color: #0067c0; }
+
+/* 5. Tree & Article List */
+QTreeView, QListView, QTableView {
+    background-color: #ffffff;
+    alternate-background-color: #f9f9f9;
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+    outline: none;
+    padding: 4px;
 }
 
-#infoWidgetFR, #actionsWidgetFR {
-	background: white;
+QTreeView::item, QListView::item {
+    min-height: 26px;
+    padding: 2px 6px;
+    /* border-radius: 4px; */
 }
 
-#notificationWidget {
-	border: 1px solid #c0c0c0;
-	border-radius: 8px;
+QTreeView::item:hover, QListView::item:hover {
+    background-color: rgba(0, 0, 0, 0.04);
 }
 
-#titleNotification {
-	border-bottom: 1px solid #e0e0e0;
-	border-top-left-radius: 8px;
-	border-top-right-radius: 8px;
+QTreeView::item:selected, QListView::item:selected {
+    background-color: rgba(0, 103, 192, 0.12);
+    color: #1f1f1f;
 }
 
-#bottomNotification {
-	border-top: 1px solid #e0e0e0;
-	border-bottom-left-radius: 8px;
-	border-bottom-right-radius: 8px;
+QHeaderView::section {
+    background-color: #f9f9f9;
+    color: #444444;
+    min-width: 28px;
+    padding: 5px 6px;
+    border: none;
+    border-right: 1px solid #e5e5e5;
+    border-bottom: 1px solid #dcdcdc;
+    font-weight: 600;
 }
 
-#feedItemNotification {
-	border-bottom: 1px solid #c0c0c0;
+/* 6. Tab Bar (add QTabBar background color to fix dark gray/black bar on the right) */
+QTabWidget::pane {
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+    top: -1px;
 }
 
-#pushButtonNull {
-	border: none; 
-	padding: 0px;
+QTabBar {
+    background-color: #f3f3f3;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+QTabBar::tab {
+    background-color: #eaeaea;
+    color: #555555;
+    padding: 6px 14px;
+    margin-right: 2px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    border: 1px solid transparent;
+}
+
+QTabBar::tab:selected {
+    background-color: #f9f9f9;
+    color: #1f1f1f;
+    border-color: #e2e2e2;
+    border-bottom-color: #f9f9f9;
+}
+
+/* 7. Menu Bar & Tool Bar */
+QMenuBar, QToolBar {
+    background-color: #f3f3f3;
+    border: none;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+QMenuBar { padding: 2px; }
+QToolBar  { padding: 3px 6px; spacing: 4px; }
+
+QMenuBar::item {
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+QMenuBar::item:selected {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+QToolButton {
+    background-color: transparent;
+}
+
+QToolButton:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-color: #e0e0e0;
+}
+
+QToolButton:pressed, QToolButton:checked {
+    background-color: rgba(0, 0, 0, 0.10);
+}
+
+/* 8. Buttons & Dropdown Menus */
+QPushButton {
+    background-color: #fdfdfd;
+    color: #1f1f1f;
+    border: 1px solid #d9d9d9;
+    border-bottom: 1px solid #bfbfbf;
+    border-radius: 5px;
+    padding: 5px 14px;
+}
+
+QPushButton:hover { background-color: #f5f5f5; }
+QPushButton:pressed, QPushButton:open { background-color: #ebebeb; }
+
+QPushButton::menu-indicator {
+    subcontrol-origin: padding;
+    subcontrol-position: right center;
+    right: 6px;
+}
+
+/* 9. Input Fields & Combo Boxes */
+QLineEdit, QTextEdit, QPlainTextEdit, QComboBox {
+    background-color: #ffffff;
+    color: #1f1f1f;
+    border: 1px solid #d9d9d9;
+    border-bottom: 1px solid #8c8c8c;
+    border-radius: 5px;
+    padding: 4px 8px;
+}
+
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QComboBox:focus {
+    border-bottom: 2px solid #0067c0;
+}
+
+QComboBox { padding-right: 22px; }
+
+QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: right center;
+    width: 18px;
+    border: none;
+    background: transparent;
+}
+
+/* 10. Context Menu & Status Bar */
+QMenu {
+    background-color: #f9f9f9;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QMenu::item {
+    padding: 6px 24px 6px 12px;
+    border-radius: 4px;
+}
+
+QMenu::item:selected {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+QStatusBar {
+    background-color: #f3f3f3;
+    color: #5c5c5c;
+    border-top: 1px solid #e5e5e5;
 }

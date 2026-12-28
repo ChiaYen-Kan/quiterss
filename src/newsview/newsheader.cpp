@@ -95,9 +95,9 @@ void NewsHeader::init()
   moveSection(visualIndex(model_->fieldIndex("category")), 5);
   resizeSection(model_->fieldIndex("title"), 200);
 
-  resizeSection(model_->fieldIndex("starred"), 22);
-  resizeSection(model_->fieldIndex("feedId"), 22);
-  resizeSection(model_->fieldIndex("read"), 22);
+  resizeSection(model_->fieldIndex("starred"), 32);
+  resizeSection(model_->fieldIndex("feedId"), 32);
+  resizeSection(model_->fieldIndex("read"), 32);
 
   setSectionResizeMode(model_->fieldIndex("starred"), QHeaderView::Fixed);
   setSectionResizeMode(model_->fieldIndex("feedId"), QHeaderView::Fixed);
@@ -358,7 +358,7 @@ void NewsHeader::slotColumnVisible(QAction *action)
     if ((model_->fieldIndex("starred") == idx) ||
         (model_->fieldIndex("read") == idx) ||
         (model_->fieldIndex("feedId") == idx))
-      resizeSection(idx, 22);
+      resizeSection(idx, 32);
     else
       resizeSection(idx, 60);
   }
