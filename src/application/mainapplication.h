@@ -79,6 +79,8 @@ public:
   void proxyLoadSettings();
   void proxySaveSettings(const QNetworkProxy &proxy);
 
+  QWebEngineProfile *getWebEngineProfile();
+
 public slots:
   void receiveMessage(const QString &message);
   void quitApplication();
@@ -126,6 +128,8 @@ private:
   QWidget *closingWidget_;
 
   QNetworkProxy networkProxy_;
+
+  QWebEngineProfile *profile = nullptr;
 };
 
 #endif // MAINAPPLICATION_H

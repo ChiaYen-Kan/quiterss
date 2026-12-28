@@ -27,7 +27,7 @@ class WebPage : public QWebEnginePage
 {
   Q_OBJECT
 public:
-  explicit WebPage(QObject *parent);
+  explicit WebPage(QWebEngineProfile *profile, QObject *parent);
   virtual ~WebPage();
 
   void disconnectObjects();

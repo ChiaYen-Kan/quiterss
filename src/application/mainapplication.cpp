@@ -26,6 +26,7 @@
 #include "splashscreen.h"
 #include "updatefeeds.h"
 #include "VersionNo.h"
+#include <QWebEngineProfile>
 
 #if defined(Q_OS_WIN)
 #include <windows.h>
@@ -85,6 +86,8 @@ MainApplication::MainApplication(int &argc, char **argv)
   setProgressSplashScreen(60);
 
   loadSettings();
+  setDiskCache();
+
   qWarning() << "Run application 4";
   updateFeeds_ = new UpdateFeeds(mainWindow_);
   setProgressSplashScreen(90);
@@ -451,7 +454,6 @@ NetworkManager *MainApplication::networkManager()
 {
   if (!networkManager_) {
     networkManager_ = new NetworkManager(false);
-    setDiskCache();
   }
   return networkManager_;
 }
@@ -470,11 +472,10 @@ void MainApplication::setDiskCache()
   settings.beginGroup("Settings");
 
   bool useDiskCache = settings.value("useDiskCache", true).toBool();
-  if (useDiskCache) {
-    if (!diskCache_) {
-      diskCache_ = new QNetworkDiskCache(this);
-    }
 
+  auto profile = getWebEngineProfile();
+
+  if (useDiskCache) {
     QString diskCacheDirPath = settings.value("dirDiskCache", cacheDefaultDir()).toString();
     if (diskCacheDirPath.isEmpty()) diskCacheDirPath = cacheDefaultDir();
     diskCacheDirPath = absolutePath(diskCacheDirPath);
@@ -485,16 +486,18 @@ void MainApplication::setDiskCache()
       settings.setValue("cleanDiskCache", false);
     }
 
-    diskCache_->setCacheDirectory(diskCacheDirPath);
-    int maxDiskCache = settings.value("maxDiskCache", 50).toInt();
-    diskCache_->setMaximumCacheSize(maxDiskCache*1024*1024);
+    profile->setCachePath(diskCacheDirPath);
 
-    networkManager()->setCache(diskCache_);
+    int maxDiskCache = settings.value("maxDiskCache", 50).toInt();
+    profile->setHttpCacheMaximumSize(maxDiskCache*1024*1024);
+
+    profile->setHttpCacheType(QWebEngineProfile::DiskHttpCache);
+
   } else {
     if (diskCache_) {
-      diskCache_->setMaximumCacheSize(0);
-      diskCache_->clear();
+      profile->clearHttpCache();
     }
+    profile->setHttpCacheType(QWebEngineProfile::NoCache);
   }
 
   settings.endGroup();
@@ -627,4 +630,18 @@ void MainApplication::setProxy()
     QNetworkProxyFactory::setUseSystemConfiguration(true);
   else
     QNetworkProxy::setApplicationProxy(networkProxy_);
+}
+
+QWebEngineProfile *MainApplication::getWebEngineProfile()
+{
+  if (profile == nullptr)
+  {
+    profile = new QWebEngineProfile(QStringLiteral("quiterss"), this);
+
+    connect(profile, &QWebEngineProfile::clearHttpCacheCompleted, this, []() {
+      qDebug() << "HTTP cache clean up";
+    });
+  }
+
+  return profile;
 }

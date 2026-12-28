@@ -23,6 +23,7 @@
 #include <QDebug>
 #include <QDrag>
 #include <QMimeData>
+#include "mainapplication.h"
 
 WebView::WebView(QWidget *parent)
   : QWebEngineView(parent)
@@ -30,7 +31,9 @@ WebView::WebView(QWidget *parent)
   , isLoading_(false)
 {
 //  setContextMenuPolicy(Qt::CustomContextMenu);
-  auto page = new WebPage(this);
+  auto *profile = mainApp->getWebEngineProfile();
+
+  auto page = new WebPage(profile, this);
   setPage(page);
 
   QPalette pal(qApp->palette());

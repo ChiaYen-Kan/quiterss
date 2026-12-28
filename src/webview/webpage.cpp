@@ -24,8 +24,8 @@
 #include <QNetworkRequest>
 #include "WebView.h"
 
-WebPage::WebPage(QObject *parent)
-  : QWebEnginePage(parent)
+WebPage::WebPage(QWebEngineProfile *profile, QObject *parent)
+  : QWebEnginePage(profile, parent)
   , loadProgress_(-1)
 {
   action(QWebEnginePage::Forward)->setVisible(false);
@@ -76,13 +76,15 @@ QWebEnginePage *WebPage::createWindow(WebWindowType type)
 {
   Q_UNUSED(type);
 
-  auto page = new WebPage(this);
+  auto *profile = mainApp->getWebEngineProfile();
+
+  auto page = new WebPage(profile, this);
   page->isDummyPage = true;
 
   connect(page, &WebPage::linkClicked, this, [this, page](const QUrl& url) {
-     emit linkClicked(url);
-     page->deleteLater();
-   });
+    emit linkClicked(url);
+    page->deleteLater();
+  });
 
   return page;
 }
