@@ -1572,73 +1572,65 @@ bool NewsTabWidget::openUrl(const QUrl &url)
 void NewsTabWidget::slotFindText(const QString &text)
 {
   QString objectName = findText_->findGroup_->checkedAction()->objectName();
-  if (objectName == "findInBrowserAct") {
-      webView_->findText("", QFlags<QWebEnginePage::FindFlag>(0)); //QWebEnginePage::FindFlag::HighlightAllOccurrences);
-    // webView_->findText(text, QWebEnginePage::HighlightAllOccurrences);
-  } else {
-    int newsId = newsModel_->dataField(newsView_->currentIndex().row(), "id").toInt();
+  int newsId = newsModel_->dataField(newsView_->currentIndex().row(), "id").toInt();
 
-    QString filterStr;
-    switch (type_) {
-    case TabTypeUnread:
-    case TabTypeStar:
-    case TabTypeDel:
-    case TabTypeLabel:
-      filterStr = categoryFilterStr_;
-      break;
-    default:
-      filterStr = mainWindow_->newsFilterStr;
-    }
+  QString filterStr;
+  switch (type_) {
+  case TabTypeUnread:
+  case TabTypeStar:
+  case TabTypeDel:
+  case TabTypeLabel:
+    filterStr = categoryFilterStr_;
+    break;
+  default:
+    filterStr = mainWindow_->newsFilterStr;
+  }
 
-    if (!text.isEmpty()) {
-      QString findText = text;
-      findText = findText.replace("'", "''").toUpper();
-      if (objectName == "findTitleAct") {
-        filterStr.append(
-              QString(" AND UPPER(title) LIKE '%%1%'").arg(findText));
-      } else if (objectName == "findAuthorAct") {
-        filterStr.append(
-              QString(" AND UPPER(author_name) LIKE '%%1%'").arg(findText));
-      } else if (objectName == "findCategoryAct") {
-        filterStr.append(
-              QString(" AND UPPER(category) LIKE '%%1%'").arg(findText));
-      } else if (objectName == "findContentAct") {
-        filterStr.append(
-              QString(" AND (UPPER(content) LIKE '%%1%' OR UPPER(description) LIKE '%%1%')").
-              arg(findText));
-      } else if (objectName == "findLinkAct") {
-        filterStr.append(
-              QString(" AND link_href LIKE '%%1%'").
-              arg(findText));
-      } else {
-        filterStr.append(
-              QString(" AND (UPPER(title) LIKE '%%1%' OR UPPER(author_name) LIKE '%%1%' "
-                      "OR UPPER(category) LIKE '%%1%' OR UPPER(content) LIKE '%%1%' "
-                      "OR UPPER(description) LIKE '%%1%')").
-              arg(findText));
-      }
-    }
-
-    newsModel_->setFilter(filterStr);
-
-    QModelIndex index = newsModel_->index(0, newsModel_->fieldIndex("id"));
-    QModelIndexList indexList = newsModel_->match(index, Qt::EditRole, newsId);
-    if (indexList.count()) {
-      int newsRow = indexList.first().row();
-      newsView_->setCurrentIndex(newsModel_->index(newsRow, newsModel_->fieldIndex("title")));
+  if (!text.isEmpty()) {
+    QString findText = text;
+    findText = findText.replace("'", "''").toUpper();
+    if (objectName == "findTitleAct") {
+      filterStr.append(
+            QString(" AND UPPER(title) LIKE '%%1%'").arg(findText));
+    } else if (objectName == "findAuthorAct") {
+      filterStr.append(
+            QString(" AND UPPER(author_name) LIKE '%%1%'").arg(findText));
+    } else if (objectName == "findCategoryAct") {
+      filterStr.append(
+            QString(" AND UPPER(category) LIKE '%%1%'").arg(findText));
+    } else if (objectName == "findContentAct") {
+      filterStr.append(
+            QString(" AND (UPPER(content) LIKE '%%1%' OR UPPER(description) LIKE '%%1%')").
+            arg(findText));
+    } else if (objectName == "findLinkAct") {
+      filterStr.append(
+            QString(" AND link_href LIKE '%%1%'").
+            arg(findText));
     } else {
-      currentNewsIdOld = newsId;
-      hideWebContent();
+      filterStr.append(
+            QString(" AND (UPPER(title) LIKE '%%1%' OR UPPER(author_name) LIKE '%%1%' "
+                    "OR UPPER(category) LIKE '%%1%' OR UPPER(content) LIKE '%%1%' "
+                    "OR UPPER(description) LIKE '%%1%')").
+            arg(findText));
     }
+  }
+
+  newsModel_->setFilter(filterStr);
+
+  QModelIndex index = newsModel_->index(0, newsModel_->fieldIndex("id"));
+  QModelIndexList indexList = newsModel_->match(index, Qt::EditRole, newsId);
+  if (indexList.count()) {
+    int newsRow = indexList.first().row();
+    newsView_->setCurrentIndex(newsModel_->index(newsRow, newsModel_->fieldIndex("title")));
+  } else {
+    currentNewsIdOld = newsId;
+    hideWebContent();
   }
 }
 //----------------------------------------------------------------------------
 void NewsTabWidget::slotSelectFind()
 {
-  //webView_->findText("", QWebEnginePage::HighlightAllOccurrences);
-    webView_->findText("", QFlags<QWebEnginePage::FindFlag>(0));
-
-    slotFindText(findText_->text());
+  slotFindText(findText_->text());
 }
 
 void NewsTabWidget::setWebWidgetVisible()

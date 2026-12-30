@@ -57,7 +57,6 @@ private:
   QAction *findCategoryAct_;
   QAction *findContentAct_;
   QAction *findLinkAct_;
-  QAction *findInBrowserAct_;
 
   QLabel *findLabel_;
   QToolButton *findButton_;

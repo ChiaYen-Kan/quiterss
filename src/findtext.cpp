@@ -47,11 +47,6 @@ FindTextContent::FindTextContent(QWidget *parent)
   findLinkAct_->setIcon(QIcon(":/images/findInNews"));
   findLinkAct_->setCheckable(true);
 
-  findInBrowserAct_ = new QAction(this);
-  findInBrowserAct_->setObjectName("findInBrowserAct");
-  findInBrowserAct_->setIcon(QIcon(":/images/findText"));
-  findInBrowserAct_->setCheckable(true);
-
   findGroup_ = new QActionGroup(this);
   findGroup_->setExclusive(true);
   findGroup_->addAction(findInNewsAct_);
@@ -60,12 +55,10 @@ FindTextContent::FindTextContent(QWidget *parent)
   findGroup_->addAction(findCategoryAct_);
   findGroup_->addAction(findContentAct_);
   findGroup_->addAction(findLinkAct_);
-  findGroup_->addAction(findInBrowserAct_);
 
   findMenu_ = new QMenu(this);
   findMenu_->addActions(findGroup_->actions());
   findMenu_->insertSeparator(findTitleAct_);
-  findMenu_->insertSeparator(findInBrowserAct_);
 
   findButton_ = new QToolButton(this);
   findButton_->setFocusPolicy(Qt::NoFocus);
@@ -112,7 +105,6 @@ void FindTextContent::retranslateStrings()
   findCategoryAct_->setText(tr("Find in Categories"));
   findContentAct_->setText(tr("Find in Descriptions"));
   findLinkAct_->setText(tr("Find in Links"));
-  findInBrowserAct_->setText(tr("Find in Browser"));
   findLabel_->setText(findGroup_->checkedAction()->text());
   if (findLabel_->isVisible()) {
     findLabel_->hide();
@@ -176,11 +168,7 @@ void FindTextContent::slotMenuFind()
 
 void FindTextContent::slotSelectFind(QAction *act)
 {
-  if (act->objectName() == "findInBrowserAct") {
-    findButton_->setIcon(QIcon(":/images/selectFindInBrowser"));
-  } else {
-    findButton_->setIcon(QIcon(":/images/selectFindInNews"));
-  }
+  findButton_->setIcon(QIcon(":/images/selectFindInNews"));
   findLabel_->setText(act->text());
   emit signalSelectFind();
 }
