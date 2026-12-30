@@ -154,7 +154,9 @@ QTabBar {
 QTabBar::tab {
     background-color: #eaeaea;
     color: #555555;
-    padding: 6px 14px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 0px;
     margin-right: 2px;
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
