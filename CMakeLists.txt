@@ -43,7 +43,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # find pacakge
-set(QT6_MIN_VERSION 5.15.0)
+set(QT6_MIN_VERSION 6.12.0)
 find_package(Qt6 REQUIRED COMPONENTS
     Core
     Gui
