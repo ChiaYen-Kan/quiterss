@@ -139,6 +139,27 @@ QHeaderView::section {
 }
 
 /* 6. Tab Bar (add QTabBar background color to fix dark gray/black bar on the right) */
+
+#tabBar_::tab {
+    background-color: #eaeaea;
+    color: #555555;
+    border-bottom: none;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 0px;
+    padding-right: 0px;
+    margin: 0;
+    margin-top: 1px;
+    margin-right: -1px;
+}
+
+#tabBar_::tab:selected {
+    background-color: #f9f9f9;
+    color: #1f1f1f;
+    border-color: #e2e2e2;
+    border-bottom-color: #f9f9f9;
+}
+
 QTabWidget::pane {
     border: 1px solid #e2e2e2;
     border-radius: 6px;
@@ -154,10 +175,7 @@ QTabBar {
 QTabBar::tab {
     background-color: #eaeaea;
     color: #555555;
-    padding-top: 6px;
-    padding-bottom: 6px;
-    padding-left: 0px;
-    margin-right: 2px;
+    padding: 6px 14px;
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
     border: 1px solid transparent;
