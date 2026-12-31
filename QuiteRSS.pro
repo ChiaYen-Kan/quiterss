@@ -188,7 +188,6 @@ isEmpty(SYSTEMQTSA) {
   CONFIG += qtsingleapplication
 }
 
-include(3rdparty/qftp/qftp.pri)
 include(3rdparty/sqlite.pri)
 include(lang/lang.pri)
 include(3rdparty/qupzilla/qupzilla.pri)
