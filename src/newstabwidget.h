@@ -173,7 +173,6 @@ private:
   QFrame *lineWebWidget;
   QWidget *webWidget_;
   QProgressBar *webViewProgress_;
-  QLabel *webViewProgressLabel_;
 
   QAction *webHomePageAct_;
   QAction *webExternalBrowserAct_;

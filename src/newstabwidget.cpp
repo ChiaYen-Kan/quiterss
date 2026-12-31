@@ -314,14 +314,6 @@ void NewsTabWidget::createWebWidget()
   connect(this, SIGNAL(loadProgress(int)),
           webViewProgress_, SLOT(setValue(int)), Qt::QueuedConnection);
 
-  webViewProgressLabel_ = new QLabel(this);
-  webViewProgressLabel_->setObjectName("webViewProgressLabel_");
-  webViewProgressLabel_->setStyleSheet("background: none;");
-  QHBoxLayout *progressLayout = new QHBoxLayout();
-  progressLayout->setContentsMargins(0, 0, 0, 0);
-  progressLayout->addWidget(webViewProgressLabel_, 0, Qt::AlignLeft|Qt::AlignVCenter);
-  webViewProgress_->setLayout(progressLayout);
-
   //! Create web layout
   QVBoxLayout *webLayout = new QVBoxLayout();
   webLayout->setContentsMargins(0, 0, 0, 0);
@@ -1427,10 +1419,6 @@ void NewsTabWidget::slotLinkClicked(QUrl url)
 void NewsTabWidget::slotSetValue(int value)
 {
   emit loadProgress(value);
-    QString str = QString(" %1 kB / %2 kB").arg("0").arg("0");
-      // arg(webView_->page()->bytesReceived()/1000).
-      // arg(webView_->page()->totalBytes()/1000);
-  webViewProgressLabel_->setText(str);
 }
 //----------------------------------------------------------------------------
 void NewsTabWidget::slotLoadStarted()
@@ -1652,7 +1640,6 @@ void NewsTabWidget::setLabelNews(int labelId)
 
   auto replaceTableInnerHtml = [&toJsString](QWebEnginePage *page, const int tableId, const QString &innerHtml) {
     const QString selector = QStringLiteral("#labels%1").arg(tableId);
-    std::string s = selector.toStdString();
     const QString js = QStringLiteral(
       "(function() {"
       "  const el = document.querySelector(%1);"
@@ -1661,8 +1648,6 @@ void NewsTabWidget::setLabelNews(int labelId)
       "  return true;"
       "})();"
     ).arg(toJsString(selector), toJsString(innerHtml));
-
-    s = selector.toStdString();
 
     page->runJavaScript(js, [](const QVariant &res) {
       qDebug() << "Set label result : " << res.toBool();
