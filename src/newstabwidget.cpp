@@ -1642,8 +1642,35 @@ void NewsTabWidget::setWebWidgetVisible()
  *----------------------------------------------------------------------------*/
 void NewsTabWidget::setLabelNews(int labelId)
 {
-  QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(
-        newsModel_->fieldIndex("label"));
+  auto toJsString = [](const QString &value) {
+    QJsonObject obj;
+    obj.insert(QStringLiteral("v"), value);
+    const QByteArray json = QJsonDocument(obj).toJson(QJsonDocument::Compact);
+    const int colon = json.indexOf(':');
+    return QString::fromUtf8(json.mid(colon + 1, json.size() - colon - 2));
+  };
+
+  auto replaceTableInnerHtml = [&toJsString](QWebEnginePage *page, const int tableId, const QString &innerHtml) {
+    const QString selector = QStringLiteral("#labels%1").arg(tableId);
+    std::string s = selector.toStdString();
+    const QString js = QStringLiteral(
+      "(function() {"
+      "  const el = document.querySelector(%1);"
+      "  if (!el) return false;"
+      "  el.innerHTML = %2;"
+      "  return true;"
+      "})();"
+    ).arg(toJsString(selector), toJsString(innerHtml));
+
+    s = selector.toStdString();
+
+    page->runJavaScript(js, [](const QVariant &res) {
+      qDebug() << "Set label result : " << res.toBool();
+      Q_UNUSED(res);
+    });
+  };
+
+  QList<QModelIndex> indexes = newsView_->selectionModel()->selectedRows(newsModel_->fieldIndex("label"));
 
   int cnt = indexes.count();
   if (cnt == 0) return;
@@ -1665,35 +1692,8 @@ void NewsTabWidget::setLabelNews(int labelId)
     if ((newsId == currentNewsIdOld) &&
       (webView_->title() == "news_descriptions")) {
 
-      bool done = false;
-      bool element_exists = false;
-      webView_->page()->runJavaScript(QString("document.findElementById('labels%1') !== null").arg(newsId),
-                                                  [&](QVariant v){
-                                                    element_exists = v.value<bool>();
-                                                    done = true;
-                                                  });
-
-      while (!done) {}
-      if (element_exists)
-      {
-        webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages,true);
-        QString labelsString = getHtmlLabels(index.row());
-        webView_->page()->runJavaScript(QString("document.findElementById('labels%1').innerHTML = '%2'").arg(newsId).arg(labelsString));
-        webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, autoLoadImages_);
-      }
-
-/*
-      QWebFrame *frame = webView_->page()->mainFrame();
-      QWebElement document = frame->documentElement();
-      QWebElement element = document.findFirst(QString("table[id=labels%1]").arg(newsId));
-      if (!element.isNull()) {
-        webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages,true);
-        element.removeAllChildren();
-        QString labelsString = getHtmlLabels(index.row());
-        element.appendInside(labelsString);
-        webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, autoLoadImages_);
-      }
-*/
+      auto page = webView_->page();
+      replaceTableInnerHtml(page, newsId, getHtmlLabels(index.row()));
     }
 
     QSqlQuery q;
@@ -1732,32 +1732,8 @@ void NewsTabWidget::setLabelNews(int labelId)
 
       if ((newsId == currentNewsIdOld) &&
         (webView_->title() == "news_descriptions")) {
-        bool done = false;
-        bool element_exists = false;
-        webView_->page()->runJavaScript(QString("document.findElementById('labels%1') !== null").arg(newsId),
-                                                    [&](QVariant v){
-                                                      element_exists = v.value<bool>();
-                                                      done = true;
-                                                    });
-
-        while (!done) {}
-        if (element_exists)
-        {
-          webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages,true);
-          QString labelsString = getHtmlLabels(index.row());
-          webView_->page()->runJavaScript(QString("document.findElementById('labels%1').innerHTML = '%2'").arg(newsId).arg(labelsString));
-          webView_->settings()->setAttribute(QWebEngineSettings::AutoLoadImages, autoLoadImages_);
-        }
-/*
-        QWebFrame *frame = webView_->page()->mainFrame();
-        QWebElement document = frame->documentElement();
-        QWebElement element = document.findFirst(QString("table[id=labels%1]").arg(newsId));
-        if (!element.isNull()) {
-          element.removeAllChildren();
-          QString labelsString = getHtmlLabels(index.row());
-          element.appendInside(labelsString);
-        }
-*/
+        auto page = webView_->page();
+        replaceTableInnerHtml(page, newsId, getHtmlLabels(index.row()));
       }
 
       QSqlQuery q;
